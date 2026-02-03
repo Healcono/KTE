@@ -1,0 +1,94 @@
+import React from 'react';
+import FadeIn from './ui/FadeIn';
+import { Video, Clock, Building, ArrowLeft, CheckCircle2 } from 'lucide-react';
+
+const WorkshopsSection: React.FC = () => {
+  return (
+    <section id="workshops" className="container mx-auto px-6 py-12">
+      <FadeIn className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+        <div>
+          <h2 className="text-3xl font-bold text-slate-800 mb-2">کارگاه‌های آموزشی</h2>
+          <p className="text-slate-500">توانمندسازی پژوهشگران و اساتید با رویکرد نوین</p>
+        </div>
+        <div className="h-px flex-grow bg-slate-200 mx-8 hidden md:block"></div>
+      </FadeIn>
+
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        
+        {/* Active Workshop Card */}
+        <FadeIn delay={100} className="h-full">
+          <div className="bg-white border border-slate-100 rounded-[2.5rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 flex flex-col md:flex-row h-full group">
+            
+            {/* Left Side (Visual) */}
+            <div className="bg-slate-800 text-white p-10 flex flex-col justify-center items-center text-center md:w-2/5 relative overflow-hidden">
+               <div className="absolute inset-0 bg-emerald-600/10"></div>
+               <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-emerald-900/50 to-transparent"></div>
+               
+               <div className="mb-4 bg-white/10 p-4 rounded-full backdrop-blur-md relative z-10">
+                 <Video className="w-8 h-8 text-emerald-400" />
+               </div>
+               <span className="text-xs text-slate-400 mb-2 relative z-10">نوع برگزاری</span>
+               <span className="text-2xl font-bold mb-4 relative z-10">مجازی</span>
+               <div className="bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider rounded-full px-4 py-1 relative z-10 animate-pulse">
+                 ثبت‌نام فعال
+               </div>
+            </div>
+            
+            {/* Right Side (Content) */}
+            <div className="p-10 md:w-3/5 flex flex-col">
+              <h3 className="text-2xl font-bold text-slate-800 mb-4 leading-tight">کارگاه ترجمان دانش: <br/><span className="text-emerald-600">اصول و مفاهیم</span></h3>
+              <p className="text-sm text-slate-500 mb-6 leading-relaxed">
+                ویژه اساتید و دانشجویان گرانقدر <span className="text-emerald-700 font-bold">دانشگاه تربیت مدرس</span>
+              </p>
+              
+              <div className="space-y-3 mb-8 flex-grow">
+                <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  <Clock className="w-4 h-4 text-emerald-500" />
+                  ساعت ۱۳:۰۰ الی ۱۵:۰۰
+                </div>
+                <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  <Building className="w-4 h-4 text-emerald-500" />
+                  برگزارکننده: کارگروه ترجمان دانش
+                </div>
+              </div>
+
+              <a href="#" className="w-full bg-emerald-50 text-emerald-700 text-center py-4 rounded-2xl font-bold hover:bg-emerald-600 hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn">
+                ورود به تالار (اسکای‌روم)
+                <ArrowLeft className="w-4 h-4 group-hover/btn:-translate-x-1 transition-transform" />
+              </a>
+            </div>
+          </div>
+        </FadeIn>
+        
+        {/* Tools Section (Dark Card) */}
+        <FadeIn delay={200} className="h-full">
+          <div id="tools" className="bg-slate-900 rounded-[2.5rem] p-10 text-white flex flex-col justify-center h-full relative overflow-hidden border border-slate-800">
+             <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-600/20 rounded-full blur-[80px]"></div>
+             
+             <h3 className="text-2xl font-bold mb-8 italic relative z-10 flex items-center gap-2">
+                <span className="w-2 h-8 bg-emerald-500 rounded-full"></span>
+                ابزارهای تولید ترجمان دانش
+             </h3>
+             
+             <div className="grid grid-cols-2 gap-4 text-xs md:text-sm relative z-10">
+               {[
+                 'چک‌لیست نگارش پولی‌سی بریف',
+                 'قالب استخراج پیام کلیدی',
+                 'راهنمای اینفوگرافیک علمی',
+                 'ابزار تحلیل ذینفعان'
+               ].map((tool, idx) => (
+                 <div key={idx} className="p-5 border border-white/10 rounded-2xl hover:bg-white/5 hover:border-emerald-500/50 cursor-pointer transition-all duration-300 flex flex-col gap-2 group">
+                   <CheckCircle2 className="w-5 h-5 text-slate-500 group-hover:text-emerald-400 transition-colors" />
+                   <span className="text-slate-300 group-hover:text-white">{tool}</span>
+                 </div>
+               ))}
+             </div>
+          </div>
+        </FadeIn>
+
+      </div>
+    </section>
+  );
+};
+
+export default WorkshopsSection;

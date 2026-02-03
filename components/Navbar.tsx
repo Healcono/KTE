@@ -1,0 +1,77 @@
+import React, { useState } from 'react';
+import { Menu, X, Activity } from 'lucide-react';
+
+const Navbar: React.FC = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => setIsOpen(!isOpen);
+
+  const links = [
+    { name: 'مطالب آموزشی', href: '#edu' },
+    { name: 'چارچوب KTA', href: '#framework' },
+    { name: 'کارگاه‌ها', href: '#workshops' },
+    { name: 'فرم‌ها', href: '#forms' },
+    { name: 'درباره ما', href: '#about' },
+  ];
+
+  return (
+    <nav className="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-emerald-100 transition-all duration-300">
+      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
+        
+        {/* Logo Area */}
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-slate-800 rounded-xl flex items-center justify-center text-white font-bold shadow-lg transform hover:rotate-6 transition-transform duration-300">
+            <Activity className="w-6 h-6" />
+          </div>
+          <div className="flex flex-col">
+            <span className="text-xl font-black text-slate-800 leading-none">ترجمان دانش</span>
+            <span className="text-[10px] text-emerald-600 mt-1 uppercase tracking-widest font-bold">HealthCono</span>
+          </div>
+        </div>
+
+        {/* Desktop Menu */}
+        <ul className="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+          {links.map((link) => (
+            <li key={link.name}>
+              <a 
+                href={link.href} 
+                className="hover:text-emerald-600 transition-colors relative group py-2"
+              >
+                {link.name}
+                <span className="absolute bottom-0 right-0 w-0 h-0.5 bg-emerald-500 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Mobile Menu Button */}
+        <button 
+          onClick={toggleMenu} 
+          className="md:hidden text-slate-600 hover:text-emerald-600 transition-colors p-2"
+          aria-label="Toggle menu"
+        >
+          {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
+
+      {/* Mobile Menu Dropdown */}
+      <div className={`md:hidden overflow-hidden transition-all duration-300 bg-white border-b border-emerald-50 ${isOpen ? 'max-h-64' : 'max-h-0'}`}>
+        <ul className="flex flex-col px-6 py-4 space-y-4 text-sm font-medium text-slate-600">
+          {links.map((link) => (
+            <li key={link.name}>
+              <a 
+                href={link.href} 
+                onClick={() => setIsOpen(false)}
+                className="block hover:text-emerald-600 hover:bg-emerald-50 p-2 rounded-lg transition-colors"
+              >
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;
