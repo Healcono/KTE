@@ -1,14 +1,17 @@
 import React from 'react';
 import FadeIn from './ui/FadeIn';
-import { Video, Clock, Building, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { Video, Clock, Building, ArrowLeft, CheckCircle2, Download, Calendar, ExternalLink } from 'lucide-react';
 
 const WorkshopsSection: React.FC = () => {
+  const posterLink = "https://abrehamrahi.ir/o/public/ErvRjJk7/";
+  const joinLink = "https://vclass1.modares.ac.ir/rooms/csr-oiq-huv-y2s/join";
+
   return (
     <section id="workshops" className="container mx-auto px-6 py-12">
       <FadeIn className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
         <div>
           <h2 className="text-3xl font-bold text-slate-800 mb-2">کارگاه‌های آموزشی</h2>
-          <p className="text-slate-500">توانمندسازی پژوهشگران و اساتید با رویکرد نوین</p>
+          <p className="text-slate-500">توانمندسازی پژوهشگران و اساتید با رویکرد نوین ترجمان دانش</p>
         </div>
         <div className="h-px flex-grow bg-slate-200 mx-8 hidden md:block"></div>
       </FadeIn>
@@ -27,35 +30,59 @@ const WorkshopsSection: React.FC = () => {
                <div className="mb-4 bg-white/10 p-4 rounded-full backdrop-blur-md relative z-10">
                  <Video className="w-8 h-8 text-emerald-400" />
                </div>
-               <span className="text-xs text-slate-400 mb-2 relative z-10">نوع برگزاری</span>
-               <span className="text-2xl font-bold mb-4 relative z-10">مجازی</span>
-               <div className="bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider rounded-full px-4 py-1 relative z-10 animate-pulse">
-                 ثبت‌نام فعال
+               <span className="text-xs text-slate-400 mb-2 relative z-10">پلتفرم برگزاری</span>
+               <span className="text-2xl font-bold mb-4 relative z-10">سامانه مجازی (BBB)</span>
+               <div className="bg-blue-500 text-white text-[10px] font-bold uppercase tracking-wider rounded-full px-4 py-1 relative z-10">
+                 ورود آزاد (بدون ثبت‌نام)
                </div>
             </div>
             
             {/* Right Side (Content) */}
             <div className="p-10 md:w-3/5 flex flex-col">
-              <h3 className="text-2xl font-bold text-slate-800 mb-4 leading-tight">کارگاه ترجمان دانش: <br/><span className="text-emerald-600">اصول و مفاهیم</span></h3>
+              <h3 className="text-2xl font-bold text-slate-800 mb-4 leading-tight">
+                کارگاه تخصصی ترجمان دانش: <br/>
+                <span className="text-emerald-600">از پژوهش تا اثرگذاری</span>
+              </h3>
               <p className="text-sm text-slate-500 mb-6 leading-relaxed">
-                ویژه اساتید و دانشجویان گرانقدر <span className="text-emerald-700 font-bold">دانشگاه تربیت مدرس</span>
+                ویژه اساتید، دانشجویان و پژوهشگران گرانقدر <span className="text-emerald-700 font-bold">دانشگاه تربیت مدرس</span>
               </p>
               
               <div className="space-y-3 mb-8 flex-grow">
                 <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  <Calendar className="w-4 h-4 text-emerald-500" />
+                  چهارشنبه ۶ اسفند ۱۴۰۳
+                </div>
+                <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <Clock className="w-4 h-4 text-emerald-500" />
-                  ساعت ۱۳:۰۰ الی ۱۵:۰۰
+                  ساعت ۹:۰۰ الی ۱۱:۰۰ صبح
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <Building className="w-4 h-4 text-emerald-500" />
-                  برگزارکننده: کارگروه ترجمان دانش
+                  محل: تالار مجازی دانشکده علوم پزشکی
                 </div>
               </div>
 
-              <a href="#" className="w-full bg-emerald-50 text-emerald-700 text-center py-4 rounded-2xl font-bold hover:bg-emerald-600 hover:text-white transition-all duration-300 flex items-center justify-center gap-2 group/btn">
-                ورود به تالار (اسکای‌روم)
-                <ArrowLeft className="w-4 h-4 group-hover/btn:-translate-x-1 transition-transform" />
-              </a>
+              <div className="flex flex-col gap-3">
+                <a 
+                  href={joinLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-slate-900 text-white text-center py-4 rounded-2xl font-bold hover:bg-emerald-600 transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-lg"
+                >
+                  ورود به کلاس مجازی (BBB)
+                  <ExternalLink className="w-4 h-4 group-hover/btn:scale-110 transition-transform" />
+                </a>
+                
+                <a 
+                  href={posterLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full bg-emerald-50 text-emerald-700 text-center py-4 rounded-2xl font-bold hover:bg-emerald-100 transition-all duration-300 flex items-center justify-center gap-2 group/poster border border-emerald-100"
+                >
+                  <Download className="w-4 h-4 group-hover/poster:translate-y-0.5 transition-transform" />
+                  دریافت پوستر کارگاه
+                </a>
+              </div>
             </div>
           </div>
         </FadeIn>
@@ -67,19 +94,22 @@ const WorkshopsSection: React.FC = () => {
              
              <h3 className="text-2xl font-bold mb-8 italic relative z-10 flex items-center gap-2">
                 <span className="w-2 h-8 bg-emerald-500 rounded-full"></span>
-                ابزارهای تولید ترجمان دانش
+                جعبه‌ابزار کاربردی تولید محتوا
              </h3>
              
-             <div className="grid grid-cols-2 gap-4 text-xs md:text-sm relative z-10">
+             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm relative z-10">
                {[
-                 'چک‌لیست نگارش پولی‌سی بریف',
-                 'قالب استخراج پیام کلیدی',
-                 'راهنمای اینفوگرافیک علمی',
-                 'ابزار تحلیل ذینفعان'
+                 { t: 'چک‌لیست نگارش پولی‌سی بریف', d: 'فرمت استاندارد گزارش سیاستی' },
+                 { t: 'قالب استخراج پیام کلیدی', d: 'ساده‌سازی یافته‌های پیچیده' },
+                 { t: 'راهنمای اینفوگرافیک علمی', d: 'اصول بصری‌سازی شواهد' },
+                 { t: 'ابزار تحلیل ذینفعان', d: 'شناسایی کاربران نهایی دانش' }
                ].map((tool, idx) => (
                  <div key={idx} className="p-5 border border-white/10 rounded-2xl hover:bg-white/5 hover:border-emerald-500/50 cursor-pointer transition-all duration-300 flex flex-col gap-2 group">
-                   <CheckCircle2 className="w-5 h-5 text-slate-500 group-hover:text-emerald-400 transition-colors" />
-                   <span className="text-slate-300 group-hover:text-white">{tool}</span>
+                   <CheckCircle2 className="w-5 h-5 text-emerald-500 group-hover:scale-110 transition-all" />
+                   <div>
+                    <span className="text-slate-200 group-hover:text-white font-bold block">{tool.t}</span>
+                    <span className="text-[10px] text-slate-500 mt-1 block">{tool.d}</span>
+                   </div>
                  </div>
                ))}
              </div>

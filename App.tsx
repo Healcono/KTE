@@ -5,6 +5,7 @@ import EducationSection from './components/EducationSection';
 import FrameworkSection from './components/FrameworkSection';
 import WorkshopsSection from './components/WorkshopsSection';
 import FormsSection from './components/FormsSection';
+import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 
 const App: React.FC = () => {
@@ -17,6 +18,7 @@ const App: React.FC = () => {
         <FrameworkSection />
         <WorkshopsSection />
         <FormsSection />
+        <AboutSection />
       </main>
       <Footer />
     </div>
