@@ -65,8 +65,8 @@ const WorkshopsSection: React.FC = () => {
 
   return (
     <section id="workshops" className="container mx-auto px-6 py-12">
-      <FadeIn className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-        <div className="text-right">
+      <FadeIn className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4 text-right">
+        <div>
           <h2 className="text-3xl font-black text-slate-800 mb-2">کارگاه‌های آموزشی</h2>
           <p className="text-slate-500 font-light">توانمندسازی پژوهشگران و اساتید با رویکرد نوین ترجمان دانش</p>
         </div>
@@ -87,7 +87,7 @@ const WorkshopsSection: React.FC = () => {
                <div className="mb-4 bg-white/5 p-4 rounded-full backdrop-blur-md relative z-10 border border-white/10">
                  <Video className="w-8 h-8 text-emerald-400" />
                </div>
-               <span className="text-xs text-slate-400 mb-2 relative z-10 font-bold">پلتفرم برگزاری</span>
+               <span className="text-xs text-slate-400 mb-2 relative z-10 font-bold uppercase tracking-wider">پلتفرم برگزاری</span>
                <span className="text-2xl font-black mb-4 relative z-10">سامانه مجازی (BBB)</span>
                <div className="bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider rounded-full px-4 py-1 relative z-10 shadow-lg shadow-emerald-900/40">
                  ورود آزاد (بدون ثبت‌نام)
@@ -159,7 +159,7 @@ const WorkshopsSection: React.FC = () => {
                  <div 
                    key={tool.id} 
                    onClick={() => setSelectedTool(tool)}
-                   className="p-5 bg-slate-800/60 border border-white/10 rounded-2xl hover:bg-slate-800 hover:border-emerald-500/50 cursor-pointer transition-all duration-300 flex flex-col gap-2 group backdrop-blur-sm"
+                   className="p-5 bg-slate-800/40 border border-white/10 rounded-2xl hover:bg-slate-800 hover:border-emerald-500/60 hover:shadow-[0_0_15px_rgba(16,185,129,0.25)] cursor-pointer transition-all duration-300 flex flex-col gap-2 group backdrop-blur-md"
                  >
                    <CheckCircle2 className="w-5 h-5 text-emerald-500 group-hover:scale-110 transition-all" />
                    <div className="text-right">

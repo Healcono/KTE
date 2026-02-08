@@ -66,8 +66,8 @@ const DigitalLibrary: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {LIBRARY_ITEMS.map((item, idx) => (
             <FadeIn key={item.id} delay={idx * 100} direction="up">
-              <div className="group p-8 bg-slate-800/40 rounded-[2.5rem] border border-white/10 hover:bg-slate-800/60 hover:border-emerald-500/50 hover:-translate-y-2 transition-all duration-500 flex flex-col h-full backdrop-blur-sm">
-                <div className="w-14 h-14 bg-slate-700/50 rounded-2xl flex items-center justify-center text-emerald-400 mb-6 border border-white/5 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-500">
+              <div className="group p-8 bg-slate-800/40 rounded-[2.5rem] border border-white/10 hover:bg-slate-800/70 hover:border-emerald-500/60 hover:-translate-y-2 hover:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5),0_0_20px_rgba(16,185,129,0.15)] transition-all duration-500 flex flex-col h-full backdrop-blur-md">
+                <div className="w-14 h-14 bg-slate-700/50 rounded-2xl flex items-center justify-center text-emerald-400 mb-6 border border-white/5 group-hover:bg-emerald-600 group-hover:text-white group-hover:shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all duration-500">
                   <item.icon size={28} />
                 </div>
 
@@ -93,7 +93,7 @@ const DigitalLibrary: React.FC = () => {
           ))}
           
           <FadeIn delay={600} direction="up">
-            <div className="p-8 rounded-[2.5rem] border-2 border-dashed border-white/10 flex flex-col items-center justify-center text-center h-full bg-white/5 group hover:border-emerald-500/30 transition-all">
+            <div className="p-8 rounded-[2.5rem] border-2 border-dashed border-white/10 flex flex-col items-center justify-center text-center h-full bg-white/5 group hover:border-emerald-500/30 hover:bg-white/10 transition-all duration-300">
               <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-slate-500 mb-4 group-hover:scale-110 group-hover:text-emerald-400 transition-all">
                 <Library size={24} />
               </div>
