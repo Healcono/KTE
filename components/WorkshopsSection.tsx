@@ -14,7 +14,6 @@ interface ToolDetail {
   description: string;
   source: string;
   icon: any;
-  color: string;
 }
 
 const TOOLS_DATA: ToolDetail[] = [
@@ -25,7 +24,6 @@ const TOOLS_DATA: ToolDetail[] = [
     description: 'استفاده از مدل 1:3:25 برای تبدیل نتایج پیچیده به پیام‌های قابل درک: یک پیام در یک خط، سه نکته در یک صفحه، و گزارش کامل در ۲۵ صفحه.',
     source: 'بنیاد پژوهش‌های سلامت کانادا (CHSRF)',
     icon: Zap,
-    color: 'emerald'
   },
   {
     id: 2,
@@ -34,7 +32,6 @@ const TOOLS_DATA: ToolDetail[] = [
     description: 'شامل ۵ بخش حیاتی: خلاصه مدیریتی، بیان مسئله، بررسی گزینه‌ها، توصیه‌های سیاستی و منابع شواهد.',
     source: 'سازمان جهانی بهداشت (WHO) - شبکه EVIPNet',
     icon: ShieldCheck,
-    color: 'blue'
   },
   {
     id: 3,
@@ -43,16 +40,14 @@ const TOOLS_DATA: ToolDetail[] = [
     description: 'استفاده از ماتریس قدرت-علاقه (Mendelow) برای دسته‌بندی افراد تاثیرگذار و تعیین استراتژی تعامل با هر گروه.',
     source: 'منابع معتبر مدیریت پروژه و سلامت',
     icon: Target,
-    color: 'purple'
   },
   {
     id: 4,
     title: 'راهنمای اینفوگرافیک علمی',
     subtitle: 'بصری‌سازی شواهد',
-    description: 'رعایت اصل رمزگذاری دوگانه (متن و تصویر)، سلسله‌مراتب بصوی و ساده‌سازی نمودارها برای انتقال سریع دانش.',
+    description: 'رعایت اصل رمزگذاری دوگانه (متن و تصویر)، سلسله‌مراتب بصری و ساده‌سازی نمودارها برای انتقال سریع دانش.',
     source: 'انجمن پیشرفت علوم آمریکا (AAAS)',
     icon: BookOpen,
-    color: 'orange'
   }
 ];
 
@@ -189,21 +184,23 @@ const WorkshopsSection: React.FC = () => {
           ></div>
           
           <div className="relative bg-white w-full max-w-lg rounded-[3rem] shadow-2xl overflow-hidden animate-slideUp">
-            <div className={`p-8 bg-${selectedTool.color}-700 text-white relative`}>
+            {/* Consistent Brand Green Header */}
+            <div className="p-8 bg-slate-900 text-white relative border-b border-emerald-500/20">
               <button 
                 onClick={closeModal}
-                className="absolute top-6 left-6 p-2 hover:bg-white/20 rounded-full transition-colors"
+                className="absolute top-6 left-6 p-2 hover:bg-emerald-500/20 rounded-full transition-colors group/close"
               >
-                <X size={20} />
+                <X size={20} className="group-hover/close:text-emerald-400 transition-colors" />
               </button>
               
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/20">
-                  <selectedTool.icon size={32} className="text-white" />
+                {/* Unified Icon Container */}
+                <div className="w-16 h-16 bg-emerald-500/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.15)]">
+                  <selectedTool.icon size={32} className="text-emerald-500" />
                 </div>
                 <div className="text-right">
-                  <h3 className="text-2xl font-black">{selectedTool.title}</h3>
-                  <p className="text-white/70 text-sm font-bold">{selectedTool.subtitle}</p>
+                  <h3 className="text-2xl font-black text-white">{selectedTool.title}</h3>
+                  <p className="text-emerald-400 text-sm font-bold">{selectedTool.subtitle}</p>
                 </div>
               </div>
             </div>
@@ -220,7 +217,7 @@ const WorkshopsSection: React.FC = () => {
               </div>
 
               <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex items-start gap-4">
-                <div className="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-slate-400 shrink-0">
+                <div className="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-emerald-600 shrink-0">
                   <BookOpen size={18} />
                 </div>
                 <div>
@@ -234,7 +231,7 @@ const WorkshopsSection: React.FC = () => {
               <div className="mt-10">
                 <button 
                   onClick={closeModal}
-                  className="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-900/20"
+                  className="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-600 transition-all shadow-lg shadow-emerald-900/20"
                 >
                   متوجه شدم
                 </button>
