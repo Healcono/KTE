@@ -49,7 +49,7 @@ const TOOLS_DATA: ToolDetail[] = [
     id: 4,
     title: 'راهنمای اینفوگرافیک علمی',
     subtitle: 'بصری‌سازی شواهد',
-    description: 'رعایت اصل رمزگذاری دوگانه (متن و تصویر)، سلسله‌مراتب بصری و ساده‌سازی نمودارها برای انتقال سریع دانش.',
+    description: 'رعایت اصل رمزگذاری دوگانه (متن و تصویر)، سلسله‌مراتب بصوی و ساده‌سازی نمودارها برای انتقال سریع دانش.',
     source: 'انجمن پیشرفت علوم آمریکا (AAAS)',
     icon: BookOpen,
     color: 'orange'
@@ -124,7 +124,7 @@ const WorkshopsSection: React.FC = () => {
                   href={joinLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-slate-900 text-white text-center py-4 rounded-2xl font-bold hover:bg-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-lg"
+                  className="w-full bg-slate-900 text-white text-center py-4 rounded-2xl font-bold hover:bg-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-lg shadow-slate-900/10"
                 >
                   ورود به کلاس مجازی (BBB)
                   <ExternalLink className="w-4 h-4 group-hover/btn:scale-110 transition-transform" />
@@ -159,17 +159,17 @@ const WorkshopsSection: React.FC = () => {
                  <div 
                    key={tool.id} 
                    onClick={() => setSelectedTool(tool)}
-                   className="p-5 bg-slate-800/40 border border-white/10 rounded-2xl hover:bg-slate-800 hover:border-emerald-500/60 hover:shadow-[0_0_15px_rgba(16,185,129,0.25)] cursor-pointer transition-all duration-300 flex flex-col gap-2 group backdrop-blur-md"
+                   className="p-5 bg-slate-800/60 border border-emerald-500/20 rounded-2xl hover:bg-slate-800 hover:border-emerald-500/60 hover:translate-y-[-5px] hover:shadow-[0_15px_30px_-10px_rgba(0,0,0,0.6),0_0_20px_rgba(16,185,129,0.3)] shadow-[0_5px_15px_rgba(0,0,0,0.4),0_0_10px_rgba(16,185,129,0.1)] cursor-pointer transition-all duration-300 flex flex-col gap-2 group backdrop-blur-md"
                  >
                    <CheckCircle2 className="w-5 h-5 text-emerald-500 group-hover:scale-110 transition-all" />
                    <div className="text-right">
                     <span className="text-white group-hover:text-emerald-400 font-bold block transition-colors">{tool.title}</span>
-                    <span className="text-[10px] text-slate-500 mt-1 block font-medium">{tool.subtitle}</span>
+                    <span className="text-[10px] text-slate-400 mt-1 block font-medium">{tool.subtitle}</span>
                    </div>
                  </div>
                ))}
              </div>
-             <p className="mt-8 text-[10px] text-slate-500 relative z-10 italic text-right">
+             <p className="mt-8 text-[10px] text-slate-400 relative z-10 italic text-right">
                * برای مشاهده جزئیات علمی و منابع هر ابزار، روی کارت مربوطه کلیک کنید.
              </p>
           </div>
@@ -234,7 +234,7 @@ const WorkshopsSection: React.FC = () => {
               <div className="mt-10">
                 <button 
                   onClick={closeModal}
-                  className="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-700 transition-all shadow-lg"
+                  className="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-900/20"
                 >
                   متوجه شدم
                 </button>

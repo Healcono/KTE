@@ -84,7 +84,7 @@ const Hero: React.FC = () => {
             <div className="flex flex-wrap gap-4">
               <a 
                 href="#edu" 
-                className="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold shadow-lg hover:shadow-emerald-500/30 transition-all duration-300 flex items-center gap-2 group"
+                className="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold shadow-lg hover:shadow-emerald-500/40 transition-all duration-300 flex items-center gap-2 group"
               >
                 شروع یادگیری
                 <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
@@ -134,8 +134,8 @@ const Hero: React.FC = () => {
                   style={{ zIndex, opacity, transform }}
                 >
                   {card.type === 'logo' ? (
-                    <div className="w-full h-full bg-slate-800 rounded-[3rem] border border-white/10 shadow-2xl flex items-center justify-center overflow-hidden">
-                      <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 to-slate-900/40 opacity-50"></div>
+                    <div className="w-full h-full bg-slate-800 rounded-[3rem] border border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.15)] flex items-center justify-center overflow-hidden backdrop-blur-sm">
+                      <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/10 to-slate-900/60 opacity-50"></div>
                       <div className="text-center p-8 flex flex-col items-center relative z-10">
                         <div className="flex flex-col items-center gap-2 mb-6">
                           <BookOpen className="w-16 h-16 md:w-20 md:h-20 text-emerald-500 mb-2 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]" />
@@ -146,8 +146,8 @@ const Hero: React.FC = () => {
                       </div>
                     </div>
                   ) : (
-                    <div className="w-full h-full bg-emerald-950 rounded-[3rem] border border-white/10 shadow-2xl flex items-center justify-center overflow-hidden">
-                      <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+                    <div className="w-full h-full bg-slate-800/80 rounded-[3rem] border border-emerald-500/30 shadow-[0_0_20px_rgba(16,185,129,0.15)] flex items-center justify-center overflow-hidden backdrop-blur-md">
+                      <div className="absolute inset-0 bg-emerald-950/40 opacity-50"></div>
                       <div className="relative z-10 p-8 md:p-12 text-center flex flex-col items-center justify-center" dir="rtl">
                         <Quote className="w-10 h-10 md:w-12 md:h-12 text-emerald-400/30 mb-6 -scale-x-100" />
                         <p className="text-lg md:text-2xl font-black text-white leading-relaxed text-center">
