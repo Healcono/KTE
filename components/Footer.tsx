@@ -1,68 +1,93 @@
-
 import React from 'react';
-import { Mail, MapPin, Instagram, Linkedin, Send, BookOpen, Users, Phone } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Send, BookOpen, Users, ArrowLeft } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
-    <footer className="bg-slate-50 border-t border-slate-200 pt-16 pb-10 px-6">
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+    <footer className="bg-slate-900 text-slate-300 pt-20 pb-10 px-6 overflow-hidden relative">
+      {/* Decorative background element */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-l from-emerald-500 via-teal-400 to-emerald-500 opacity-50"></div>
+      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+      <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 mb-20">
         
-        {/* Brand Column */}
-        <div className="flex flex-col gap-6">
-          <div className="flex items-center gap-3">
-            <div className="relative w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-md">
-              <BookOpen size={16} className="absolute translate-y-[-2px]" />
-              <Users size={12} className="absolute translate-y-[6px]" />
+        {/* Column 1: About KTETMU */}
+        <div className="flex flex-col gap-8">
+          <div className="flex items-center gap-4">
+            <div className="relative w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-emerald-900/20">
+              <BookOpen size={20} className="absolute translate-y-[-2px]" />
+              <Users size={14} className="absolute translate-y-[8px]" />
             </div>
             <div className="flex flex-col">
-              <span className="text-lg font-black text-slate-800 leading-none">ترجمان دانش</span>
-              <span className="text-[10px] text-emerald-600 font-bold uppercase tracking-widest">KTE Platform</span>
+              <span className="text-2xl font-black text-white leading-none tracking-tight">KTETMU</span>
+              <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-[0.2em] mt-1">Knowledge Translation</span>
             </div>
           </div>
-          <p className="text-xs text-slate-500 leading-7 text-justify font-light max-w-sm">
-            ارتقای سلامت جامعه از طریق کاربردی‌سازی یافته‌های علمی و تبدیل شواهد به عمل در دانشکده علوم پزشکی دانشگاه تربیت مدرس.
+          <p className="text-sm leading-8 text-slate-400 text-justify font-light">
+            مأموریت کارگروه ترجمان دانش دانشگاه تربیت مدرس (KTETMU)، پر کردن شکاف میان یافته‌های پژوهشی و لایه‌های سیاست‌گذاری و بالین است تا دانش تولید شده به تغییری مثبت در سلامت جامعه منجر شود.
           </p>
         </div>
 
-        {/* Contact Column */}
-        <div className="flex flex-col gap-6">
-          <h4 className="font-black text-slate-800 text-sm uppercase tracking-widest border-r-2 border-emerald-500 pr-3">ارتباط با ما</h4>
-          <div className="space-y-3">
-            <p className="text-xs text-slate-600 flex items-center gap-3 hover:text-emerald-600 transition-colors cursor-pointer">
-              <Phone size={14} className="text-emerald-500" />
-              02182884546
-            </p>
-            <p className="text-xs text-slate-600 flex items-center gap-3 hover:text-emerald-600 transition-colors cursor-pointer">
-              <Mail size={14} className="text-emerald-500" />
-              ایمیل متعاقباً اعلام خواهد شد
-            </p>
-            <p className="text-xs text-slate-600 flex items-center gap-3 hover:text-emerald-600 transition-colors cursor-pointer">
-              <MapPin size={14} className="text-emerald-500" />
-              تهران، دانشگاه تربیت مدرس، دانشکده علوم پزشکی
-            </p>
-          </div>
+        {/* Column 2: Quick Links */}
+        <div className="flex flex-col gap-8">
+          <h4 className="font-black text-white text-sm uppercase tracking-widest flex items-center gap-3">
+            <span className="w-6 h-0.5 bg-emerald-500 rounded-full"></span>
+            دسترسی سریع
+          </h4>
+          <ul className="space-y-4">
+            {[
+              { name: 'صفحه اصلی', href: '#' },
+              { name: 'پروژه‌های اجرایی', href: '#projects' },
+              { name: 'منابع و کتابخانه', href: '#library' },
+              { name: 'کارگاه‌های آموزشی', href: '#workshops' }
+            ].map((link) => (
+              <li key={link.name}>
+                <a 
+                  href={link.href} 
+                  className="group flex items-center gap-2 text-sm text-slate-400 hover:text-emerald-400 transition-all duration-300"
+                >
+                  <ArrowLeft size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                  {link.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Socials & Links Column */}
-        <div className="flex flex-col gap-6">
-          <h4 className="font-black text-slate-800 text-sm uppercase tracking-widest border-r-2 border-emerald-500 pr-3">شبکه‌های اجتماعی</h4>
-          <div className="flex gap-4">
-            <a href="#" className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-emerald-600 hover:text-white transition-all shadow-sm">
-              <Instagram size={16} />
-            </a>
-            <a href="#" className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-blue-600 hover:text-white transition-all shadow-sm">
-              <Linkedin size={16} />
-            </a>
-            <a href="#" className="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 hover:bg-slate-900 hover:text-white transition-all shadow-sm">
-              <Send size={16} className="-rotate-45" />
-            </a>
+        {/* Column 3: Connect */}
+        <div className="flex flex-col gap-8">
+          <h4 className="font-black text-white text-sm uppercase tracking-widest flex items-center gap-3">
+            <span className="w-6 h-0.5 bg-emerald-500 rounded-full"></span>
+            ارتباط با ما
+          </h4>
+          <div className="space-y-5">
+            <p className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer">
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700">
+                <Linkedin size={18} />
+              </div>
+              <span>لینکدین کارگروه</span>
+            </p>
+            <p className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer">
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700">
+                <Send size={18} className="-rotate-45 translate-x-0.5" />
+              </div>
+              <span>کانال تلگرام</span>
+            </p>
+            <p className="text-sm flex items-center gap-4 text-slate-400 border-t border-slate-800 pt-5 mt-5">
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700">
+                <MapPin size={18} />
+              </div>
+              <span className="text-xs">تهران، دانشگاه تربیت مدرس، دانشکده علوم پزشکی</span>
+            </p>
           </div>
         </div>
       </div>
 
-      <div className="container mx-auto text-center border-t border-slate-200 pt-8">
-        <p className="text-[11px] text-slate-400 font-bold">
-          © ۲۰۲۶ | تربیت مدرس، دانشکده علوم پزشکی، کارگروه ترجمان دانش
+      <div className="container mx-auto text-center border-t border-slate-800 pt-10">
+        <p className="text-[11px] text-slate-500 font-bold tracking-widest uppercase">
+          Copyright © 2026 KTETMU - All Rights Reserved
+        </p>
+        <p className="text-[9px] text-slate-600 mt-2 font-medium">
+          تمامی حقوق مادی و معنوی این سامانه متعلق به کارگروه ترجمان دانش دانشگاه تربیت مدرس می‌باشد.
         </p>
       </div>
     </footer>
