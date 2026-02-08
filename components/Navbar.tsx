@@ -9,7 +9,7 @@ const Navbar: React.FC = () => {
 
   const links = [
     { name: 'مطالب آموزشی', href: '#edu' },
-    { name: 'دستیار هوشمند', href: '#framework' },
+    { name: 'چک‌لیست هوشمند', href: '#framework' },
     { name: 'کارگاه‌ها', href: '#workshops' },
     { name: 'درباره ما', href: '#about' },
   ];
@@ -19,10 +19,11 @@ const Navbar: React.FC = () => {
       <div className="container mx-auto px-6 py-4 flex justify-between items-center">
         
         {/* Logo Area: Book connected to people */}
-        <div className="flex items-center gap-3">
-          <div className="relative w-12 h-12 bg-gradient-to-br from-emerald-600 to-slate-800 rounded-xl flex items-center justify-center text-white shadow-lg transform hover:scale-105 transition-transform duration-300">
-            <BookOpen className="w-6 h-6 absolute translate-y-[-4px]" />
-            <Users className="w-4 h-4 absolute translate-y-[8px]" />
+        <div className="flex items-center gap-3 group cursor-pointer">
+          <div className="relative w-12 h-12 bg-slate-900 rounded-xl flex items-center justify-center text-white shadow-lg transition-all duration-500 group-hover:bg-emerald-600">
+            <BookOpen className="w-6 h-6 absolute -translate-y-1 transition-transform group-hover:scale-110" />
+            <div className="absolute bottom-1 w-5 h-0.5 bg-emerald-500/50 rounded-full"></div>
+            <Users className="w-4 h-4 absolute translate-y-2 text-emerald-400" />
           </div>
           <div className="flex flex-col">
             <span className="text-xl font-black text-slate-800 leading-none">ترجمان دانش</span>
@@ -31,7 +32,7 @@ const Navbar: React.FC = () => {
         </div>
 
         {/* Desktop Menu */}
-        <ul className="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+        <ul className="hidden md:flex gap-8 text-sm font-bold text-slate-600">
           {links.map((link) => (
             <li key={link.name}>
               <a 
@@ -57,7 +58,7 @@ const Navbar: React.FC = () => {
 
       {/* Mobile Menu Dropdown */}
       <div className={`md:hidden overflow-hidden transition-all duration-300 bg-white border-b border-emerald-50 ${isOpen ? 'max-h-64' : 'max-h-0'}`}>
-        <ul className="flex flex-col px-6 py-4 space-y-4 text-sm font-medium text-slate-600">
+        <ul className="flex flex-col px-6 py-4 space-y-4 text-sm font-bold text-slate-600">
           {links.map((link) => (
             <li key={link.name}>
               <a 

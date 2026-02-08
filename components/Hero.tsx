@@ -33,7 +33,7 @@ const Hero: React.FC = () => {
           </FadeIn>
 
           <FadeIn delay={200} direction="up">
-            <h1 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tight whitespace-nowrap">
               <span className="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-teal-200">پلی میان پژوهش و عمل</span>
             </h1>
           </FadeIn>
@@ -69,17 +69,13 @@ const Hero: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500 to-slate-900 rounded-[3rem] rotate-6 opacity-20 animate-pulse"></div>
                 <div className="absolute inset-0 bg-slate-800 rounded-[3rem] border border-slate-700 shadow-2xl flex items-center justify-center overflow-hidden">
                     <div className="text-center p-8 flex flex-col items-center">
-                        <div className="flex items-center gap-4 mb-6">
-                           <BookOpen className="w-16 h-16 text-emerald-500" />
-                           <div className="w-px h-12 bg-slate-700"></div>
-                           <Users className="w-16 h-16 text-teal-400" />
+                        <div className="flex flex-col items-center gap-2 mb-6">
+                           <BookOpen className="w-20 h-20 text-emerald-500 mb-2" />
+                           <div className="w-1 h-12 bg-gradient-to-b from-emerald-500 to-teal-400 rounded-full"></div>
+                           <Users className="w-20 h-20 text-teal-400" />
                         </div>
-                        <div className="text-6xl font-bold text-slate-700 mb-4 opacity-50 select-none uppercase tracking-tighter">KTA</div>
-                        <div className="text-lg text-emerald-500 font-mono">Knowledge To Action</div>
+                        <div className="text-lg text-emerald-500 font-mono font-bold">Knowledge To Action</div>
                     </div>
-                    {/* Decorative Circles */}
-                    <div className="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/30 rounded-full blur-2xl"></div>
-                    <div className="absolute bottom-10 left-10 w-24 h-24 bg-teal-400/20 rounded-full blur-xl"></div>
                 </div>
             </div>
         </FadeIn>

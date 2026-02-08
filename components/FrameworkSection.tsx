@@ -184,7 +184,7 @@ const FrameworkSection: React.FC = () => {
               KTE Framework & Assistant
             </span>
             <h2 className="text-3xl md:text-4xl font-bold mb-8 text-slate-800 leading-tight">
-              دستیار هوشمند انتخاب <br/>
+              چک‌لیست هوشمند انتخاب <br/>
               <span className="text-emerald-600">رویکرد ترجمان دانش</span>
             </h2>
             <p className="leading-loose text-slate-600 text-justify mb-8 font-light">

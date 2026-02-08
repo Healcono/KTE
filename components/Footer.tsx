@@ -61,8 +61,8 @@ const Footer: React.FC = () => {
       </div>
 
       <div className="container mx-auto text-center border-t border-slate-200 pt-8">
-        <p className="text-[9px] text-slate-400 uppercase tracking-widest font-bold">
-          © 2025 Tarbiat Modares University | Faculty of Medical Sciences | Knowledge Translation Unit
+        <p className="text-[11px] text-slate-400 font-bold">
+          © ۲۰۲۶ | تربیت مدرس، دانشکده علوم پزشکی، کارگروه ترجمان دانش
         </p>
       </div>
     </footer>
