@@ -1,3 +1,4 @@
+
 import React, { useState, useMemo } from 'react';
 import FadeIn from './ui/FadeIn';
 import { 
@@ -293,7 +294,7 @@ const FrameworkSection: React.FC = () => {
                       {(STRATEGIES as any)[recommendation].desc}
                     </p>
                     <div className="hidden print:block mt-8 pt-8 border-t border-slate-300 text-[10px] text-slate-500 text-center">
-                      تحلیل شده توسط دستیار هوشمند HealthCono - مرجع ترجمان دانش دکتر فاطمه زارعی
+                      تحلیل شده توسط سامانه تخصصی ترجمان دانش - دانشگاه تربیت مدرس
                     </div>
                   </div>
                 ) : (

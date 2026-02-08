@@ -1,5 +1,6 @@
+
 import React, { useState } from 'react';
-import { Menu, X, Activity } from 'lucide-react';
+import { Menu, X, BookOpen, Users } from 'lucide-react';
 
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,9 +9,8 @@ const Navbar: React.FC = () => {
 
   const links = [
     { name: 'مطالب آموزشی', href: '#edu' },
-    { name: 'چارچوب KTA', href: '#framework' },
+    { name: 'دستیار هوشمند', href: '#framework' },
     { name: 'کارگاه‌ها', href: '#workshops' },
-    { name: 'فرم‌ها', href: '#forms' },
     { name: 'درباره ما', href: '#about' },
   ];
 
@@ -18,14 +18,15 @@ const Navbar: React.FC = () => {
     <nav className="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-emerald-100 transition-all duration-300">
       <div className="container mx-auto px-6 py-4 flex justify-between items-center">
         
-        {/* Logo Area */}
+        {/* Logo Area: Book connected to people */}
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-gradient-to-br from-emerald-600 to-slate-800 rounded-xl flex items-center justify-center text-white font-bold shadow-lg transform hover:rotate-6 transition-transform duration-300">
-            <Activity className="w-6 h-6" />
+          <div className="relative w-12 h-12 bg-gradient-to-br from-emerald-600 to-slate-800 rounded-xl flex items-center justify-center text-white shadow-lg transform hover:scale-105 transition-transform duration-300">
+            <BookOpen className="w-6 h-6 absolute translate-y-[-4px]" />
+            <Users className="w-4 h-4 absolute translate-y-[8px]" />
           </div>
           <div className="flex flex-col">
             <span className="text-xl font-black text-slate-800 leading-none">ترجمان دانش</span>
-            <span className="text-[10px] text-emerald-600 mt-1 uppercase tracking-widest font-bold">HealthCono</span>
+            <span className="text-[10px] text-emerald-600 mt-1 uppercase tracking-widest font-bold">Knowledge Translation</span>
           </div>
         </div>
 
