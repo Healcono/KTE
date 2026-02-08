@@ -3,7 +3,7 @@ import FadeIn from './ui/FadeIn';
 import { 
   BookOpen, Target, Settings, ArrowLeft, 
   ChevronLeft, FileText, Share2, Bookmark,
-  CheckCircle2, Info, ExternalLink
+  CheckCircle2, Info, ExternalLink, Mic, Eye, Zap
 } from 'lucide-react';
 
 interface Article {
@@ -18,6 +18,50 @@ interface Article {
 
 const EducationSection: React.FC = () => {
   const [selectedArticleId, setSelectedArticleId] = useState<string | null>(null);
+  const [activeTool, setActiveTool] = useState<string | null>(null);
+
+  const toolDetails: Record<string, { title: string; desc: string; feature: string; example: string; icon: any; color: string }> = {
+    'policy-briefs': {
+      title: 'خلاصه‌های سیاستی (Policy Briefs)',
+      desc: 'این ابزار مخصوص مدیران ارشد و سیاست‌گذارانی است که فرصت خواندن مقالات طولانی را ندارند. خلاصه سیاستی بر «چه باید کرد؟» تمرکز دارد.',
+      feature: 'کوتاه (۲ تا ۴ صفحه)، زبان غیرفنی، تمرکز بر گزینه‌های اجرایی و هزینه‌-فایده.',
+      example: 'پژوهشی درباره نرخ بالای دیابت در یک استان انجام شده است. خلاصه سیاستی به استاندار پیشنهاد می‌دهد که «اجباری کردن برچسب کالری در رستوران‌ها» یا «افزایش مسیرهای دوچرخه‌سواری» می‌تواند تا ۱۵٪ هزینه‌های درمانی را کاهش دهد.',
+      icon: FileText,
+      color: 'bg-blue-50 text-blue-700 border-blue-200'
+    },
+    'decision-aids': {
+      title: 'ابزارهای کمک‌تصمیم‌گیری (Decision Aids)',
+      desc: 'این ابزارها برای استفاده در نقطه مراقبت (Point of Care) طراحی می‌شوند تا به پزشک و بیمار کمک کنند بهترین انتخاب را داشته باشند.',
+      feature: 'مقایسه گزینه‌های درمانی، بیان خطرات و مزایا به صورت احتمالات عددی ساده.',
+      example: 'یک بروشور تعاملی برای بیماری که بین «جراحی» و «فیزیوتراپی» برای دیسک کمر مردد است. این ابزار نرخ موفقیت و دوره نقاهت هر دو روش را در کنار هم نمایش می‌دهد.',
+      icon: Target,
+      color: 'bg-emerald-50 text-emerald-700 border-emerald-200'
+    },
+    'visuals': {
+      title: 'رسانه‌های بصری علمی (Visual Knowledge)',
+      desc: 'اینفوگرافیک‌ها و موشن‌گرافیک‌ها پیچیده‌ترین یافته‌های علمی را در چند ثانیه به ذهن مخاطب منتقل می‌کنند.',
+      feature: 'جذابیت بصری، استفاده از المان‌های گرافیکی به جای متن، قابلیت اشتراک‌گذاری بالا.',
+      example: 'به جای انتشار یک جدول پیچیده از عوارض واکسن، یک اینفوگرافیک طراحی می‌شود که میزان ایمنی واکسن را در مقایسه با خطرات بیماری به زبان تصویر نشان می‌دهد.',
+      icon: Share2,
+      color: 'bg-orange-50 text-orange-700 border-orange-200'
+    },
+    'toolkits': {
+      title: 'بسته‌های آموزشی (Toolkits)',
+      desc: 'تولکیت‌ها مجموعه‌ای از ابزارها (چک‌لیست‌ها، ویدیوها، فرم‌ها) هستند که به کادر درمان کمک می‌کنند یک پروتکل جدید را اجرا کنند.',
+      feature: 'کاربردی بودن (How-to guide) و تسهیل تغییر رفتار در محیط کار.',
+      example: 'بسته‌ای شامل پوستر مراحل شستشوی دست، چک‌لیست روزانه برای پرستاران و ویدیوی استریل کردن تجهیزات برای پیشگیری از عفونت بیمارستانی.',
+      icon: Settings,
+      color: 'bg-purple-50 text-purple-700 border-purple-200'
+    },
+    'podcasts': {
+      title: 'پادکست‌ها و محتوای شنیداری (Audio Science)',
+      desc: 'متخصصانی که وقت مطالعه ندارند، در مسیر رفت‌وآمد به محتوای صوتی گوش می‌دهند.',
+      feature: 'روایت‌گونه بودن، انتقال تجربه (Tacit Knowledge) در کنار دانش رسمی.',
+      example: 'مصاحبه صوتی با پژوهشگر اصلی یک طرح ملی درباره «چالش‌های اجرایی» طرح که در مقاله علمی چاپ نشده اما برای سایر مجریان حیاتی است.',
+      icon: Mic,
+      color: 'bg-rose-50 text-rose-700 border-rose-200'
+    }
+  };
 
   const articles: Article[] = [
     {
@@ -35,7 +79,7 @@ const EducationSection: React.FC = () => {
 
           <section>
             <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm">۱</span>
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۱</span>
               تعاریف و مبانی نظری
             </h3>
             <p className="mb-4">
@@ -62,7 +106,7 @@ const EducationSection: React.FC = () => {
 
           <section>
             <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm">۲</span>
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۲</span>
               تمایز مفهومی؛ KTE در برابر واژگان مشابه
             </h3>
             <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
@@ -97,62 +141,78 @@ const EducationSection: React.FC = () => {
 
           <section>
             <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm">۳</span>
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۳</span>
               راهبردهای عملیاتی در ترجمه دانش
             </h3>
             <div className="space-y-4">
               <div className="p-5 bg-slate-50 rounded-2xl">
-                <h4 className="font-black text-slate-800 mb-2">الف) رویکردهای زمانی</h4>
+                <h4 className="font-black text-slate-800 mb-2 underline decoration-emerald-500/30">الف) رویکردهای زمانی</h4>
                 <ul className="list-disc pr-5 space-y-2 text-sm">
                   <li><span className="font-bold">End-of-grant KT:</span> فعالیت‌هایی که پس از اتمام پروژه برای معرفی نتایج انجام می‌شود.</li>
                   <li><span className="font-bold">Integrated KT (iKT):</span> مشارکت دادن کاربران نهایی از لحظه نگارش پروپوزال.</li>
                 </ul>
               </div>
               <div className="p-5 bg-slate-50 rounded-2xl">
-                <h4 className="font-black text-slate-800 mb-2">ب) استراتژی‌های اجرایی</h4>
+                <h4 className="font-black text-slate-800 mb-2 underline decoration-emerald-500/30">ب) استراتژی‌های اجرایی</h4>
                 <ul className="list-disc pr-5 space-y-2 text-sm">
                   <li><span className="font-bold">Push (فشار):</span> پژوهشگر دانش را تولید و به سمت مخاطب هدایت می‌کند.</li>
-                  <li><span className="font-bold">Pull (ککش):</span> توانمندسازی مدیران برای جستجو و استفاده از شواهد.</li>
+                  <li><span className="font-bold">Pull (کشش):</span> توانمندسازی مدیران برای جستجو و استفاده از شواهد.</li>
                   <li><span className="font-bold">Exchange (تبادل):</span> ایجاد شبکه‌های نخبگانی برای تعامل مستمر.</li>
                 </ul>
               </div>
             </div>
           </section>
 
-          <section>
+          <section id="tools-detail">
             <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm">۴</span>
-              چارچوب‌ها و مدل‌های مرجع
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۴</span>
+              بروندادها و ابزارهای نوین در اکوسیستم KTE
             </h3>
-            <p className="mb-4 text-sm">مشهورترین مدل‌های اعتبارسنجی شده برای پیاده‌سازی علمی KTE:</p>
-            <div className="flex flex-wrap gap-2">
-              {['مدل KTA (Graham et al)', 'چارچوب PARIHS', 'مدل RE-AIM'].map((model, idx) => (
-                <span key={idx} className="px-4 py-2 bg-white border border-emerald-100 text-emerald-700 rounded-full text-xs font-bold shadow-sm">
-                  {model}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm">۵</span>
-              بروندادها و ابزارهای نوین KTE
-            </h3>
-            <p className="mb-4">برای اثرگذاری حداکثری، دانش باید به فرمت‌های زیر ترجمه شود:</p>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <p className="mb-6 text-sm">
+              در رویکرد KTE، مقاله تنها ماده خام است. برای اثرگذاری واقعی، دانش باید به فرمت‌های قابل هضم تبدیل شود. 
+              <span className="text-emerald-600 font-bold"> برای مشاهده جزئیات هر ابزار روی آن کلیک کنید:</span>
+            </p>
+            
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3 mb-8">
               {[
-                { t: 'Policy Briefs', icon: FileText },
-                { t: 'Decision Aids', icon: Target },
-                { t: 'Infographics', icon: Share2 },
-                { t: 'Toolkits', icon: Settings }
-              ].map((tool, i) => (
-                <div key={i} className="flex flex-col items-center justify-center p-4 rounded-2xl border border-slate-100 bg-white hover:border-emerald-500 transition-colors group">
-                  <tool.icon className="w-6 h-6 text-slate-400 group-hover:text-emerald-600 mb-2" />
-                  <span className="text-[10px] font-bold text-slate-600">{tool.t}</span>
-                </div>
+                { id: 'policy-briefs', t: 'Policy Briefs', icon: FileText },
+                { id: 'decision-aids', t: 'Decision Aids', icon: Target },
+                { id: 'visuals', t: 'Visuals', icon: Share2 },
+                { id: 'toolkits', t: 'Toolkits', icon: Settings },
+                { id: 'podcasts', t: 'Podcasts', icon: Mic }
+              ].map((tool) => (
+                <button 
+                  key={tool.id} 
+                  onClick={() => setActiveTool(activeTool === tool.id ? null : tool.id)}
+                  className={`flex flex-col items-center justify-center p-4 rounded-2xl border transition-all duration-300 group ${activeTool === tool.id ? 'bg-emerald-600 border-emerald-600 shadow-lg shadow-emerald-200 -translate-y-1' : 'bg-white border-slate-100 hover:border-emerald-500'}`}
+                >
+                  <tool.icon className={`w-6 h-6 mb-2 transition-colors ${activeTool === tool.id ? 'text-white' : 'text-slate-400 group-hover:text-emerald-600'}`} />
+                  <span className={`text-[10px] font-black tracking-tight ${activeTool === tool.id ? 'text-white' : 'text-slate-600'}`}>{tool.t}</span>
+                </button>
               ))}
             </div>
+
+            {activeTool && (
+              <div className={`p-6 rounded-[2rem] border animate-fadeIn transition-all duration-500 ${toolDetails[activeTool].color}`}>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-full bg-white/50 flex items-center justify-center">
+                    {React.createElement(toolDetails[activeTool].icon, { size: 20 })}
+                  </div>
+                  <h4 className="text-lg font-black">{toolDetails[activeTool].title}</h4>
+                </div>
+                <p className="text-sm mb-4 leading-relaxed font-medium">{toolDetails[activeTool].desc}</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="bg-white/40 p-4 rounded-xl">
+                    <span className="text-[10px] font-black uppercase text-slate-500 block mb-1">ویژگی بارز:</span>
+                    <p className="text-xs">{toolDetails[activeTool].feature}</p>
+                  </div>
+                  <div className="bg-white/40 p-4 rounded-xl">
+                    <span className="text-[10px] font-black uppercase text-slate-500 block mb-1">مثال عینی:</span>
+                    <p className="text-xs italic">{toolDetails[activeTool].example}</p>
+                  </div>
+                </div>
+              </div>
+            )}
           </section>
 
           <section className="pt-8 border-t border-slate-100">
@@ -221,7 +281,6 @@ const EducationSection: React.FC = () => {
               </FadeIn>
             ))}
             
-            {/* Future Placeholder Card */}
             <FadeIn delay={200} direction="up">
               <div className="h-full bg-slate-50 border-2 border-dashed border-slate-200 rounded-[2.5rem] flex flex-col items-center justify-center p-12 text-center group grayscale opacity-50">
                 <div className="w-16 h-16 bg-slate-200 rounded-full flex items-center justify-center mb-4">
@@ -236,7 +295,7 @@ const EducationSection: React.FC = () => {
       ) : (
         <FadeIn direction="none" className="max-w-4xl mx-auto">
           <button 
-            onClick={() => setSelectedArticleId(null)}
+            onClick={() => { setSelectedArticleId(null); setActiveTool(null); }}
             className="flex items-center gap-2 text-sm text-emerald-600 font-bold mb-8 hover:gap-4 transition-all"
           >
             <ArrowLeft size={18} className="rotate-180" />
