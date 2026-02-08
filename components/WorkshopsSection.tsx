@@ -66,9 +66,9 @@ const WorkshopsSection: React.FC = () => {
   return (
     <section id="workshops" className="container mx-auto px-6 py-12">
       <FadeIn className="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
-        <div>
-          <h2 className="text-3xl font-bold text-slate-800 mb-2">کارگاه‌های آموزشی</h2>
-          <p className="text-slate-500">توانمندسازی پژوهشگران و اساتید با رویکرد نوین ترجمان دانش</p>
+        <div className="text-right">
+          <h2 className="text-3xl font-black text-slate-800 mb-2">کارگاه‌های آموزشی</h2>
+          <p className="text-slate-500 font-light">توانمندسازی پژوهشگران و اساتید با رویکرد نوین ترجمان دانش</p>
         </div>
         <div className="h-px flex-grow bg-slate-200 mx-8 hidden md:block"></div>
       </FadeIn>
@@ -80,41 +80,41 @@ const WorkshopsSection: React.FC = () => {
           <div className="bg-white border border-slate-100 rounded-[2.5rem] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 flex flex-col md:flex-row h-full group">
             
             {/* Left Side (Visual) */}
-            <div className="bg-slate-800 text-white p-10 flex flex-col justify-center items-center text-center md:w-2/5 relative overflow-hidden">
+            <div className="bg-slate-900 text-white p-10 flex flex-col justify-center items-center text-center md:w-2/5 relative overflow-hidden">
                <div className="absolute inset-0 bg-emerald-600/10"></div>
                <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-emerald-900/50 to-transparent"></div>
                
-               <div className="mb-4 bg-white/10 p-4 rounded-full backdrop-blur-md relative z-10">
+               <div className="mb-4 bg-white/5 p-4 rounded-full backdrop-blur-md relative z-10 border border-white/10">
                  <Video className="w-8 h-8 text-emerald-400" />
                </div>
-               <span className="text-xs text-slate-400 mb-2 relative z-10">پلتفرم برگزاری</span>
-               <span className="text-2xl font-bold mb-4 relative z-10">سامانه مجازی (BBB)</span>
-               <div className="bg-blue-500 text-white text-[10px] font-bold uppercase tracking-wider rounded-full px-4 py-1 relative z-10">
+               <span className="text-xs text-slate-400 mb-2 relative z-10 font-bold">پلتفرم برگزاری</span>
+               <span className="text-2xl font-black mb-4 relative z-10">سامانه مجازی (BBB)</span>
+               <div className="bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider rounded-full px-4 py-1 relative z-10 shadow-lg shadow-emerald-900/40">
                  ورود آزاد (بدون ثبت‌نام)
                </div>
             </div>
             
             {/* Right Side (Content) */}
-            <div className="p-10 md:w-3/5 flex flex-col">
-              <h3 className="text-2xl font-bold text-slate-800 mb-4 leading-tight">
+            <div className="p-10 md:w-3/5 flex flex-col text-right">
+              <h3 className="text-2xl font-black text-slate-800 mb-4 leading-tight">
                 کارگاه تخصصی ترجمان دانش: <br/>
                 <span className="text-emerald-600">از پژوهش تا اثرگذاری</span>
               </h3>
-              <p className="text-sm text-slate-500 mb-6 leading-relaxed">
+              <p className="text-sm text-slate-500 mb-6 leading-relaxed font-light">
                 ویژه اساتید، دانشجویان و پژوهشگران گرانقدر <span className="text-emerald-700 font-bold">دانشگاه تربیت مدرس</span>
               </p>
               
               <div className="space-y-3 mb-8 flex-grow">
                 <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <Calendar className="w-4 h-4 text-emerald-500" />
+                  <Calendar className="w-4 h-4 text-emerald-600" />
                   چهارشنبه ۶ اسفند ۱۴۰۳
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <Clock className="w-4 h-4 text-emerald-500" />
+                  <Clock className="w-4 h-4 text-emerald-600" />
                   ساعت ۹:۰۰ الی ۱۱:۰۰ صبح
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <Building className="w-4 h-4 text-emerald-500" />
+                  <Building className="w-4 h-4 text-emerald-600" />
                   محل: تالار مجازی دانشکده علوم پزشکی
                 </div>
               </div>
@@ -124,7 +124,7 @@ const WorkshopsSection: React.FC = () => {
                   href={joinLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full bg-slate-900 text-white text-center py-4 rounded-2xl font-bold hover:bg-emerald-600 transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-lg"
+                  className="w-full bg-slate-900 text-white text-center py-4 rounded-2xl font-bold hover:bg-emerald-700 transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-lg"
                 >
                   ورود به کلاس مجازی (BBB)
                   <ExternalLink className="w-4 h-4 group-hover/btn:scale-110 transition-transform" />
@@ -146,10 +146,10 @@ const WorkshopsSection: React.FC = () => {
         
         {/* Tools Section (Dark Card) */}
         <FadeIn delay={200} className="h-full">
-          <div id="tools" className="bg-slate-900 rounded-[2.5rem] p-10 text-white flex flex-col justify-center h-full relative overflow-hidden border border-slate-800">
-             <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-600/20 rounded-full blur-[80px]"></div>
+          <div id="tools" className="bg-slate-900 rounded-[2.5rem] p-10 text-white flex flex-col justify-center h-full relative overflow-hidden border border-white/5 shadow-2xl">
+             <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-600/10 rounded-full blur-[80px]"></div>
              
-             <h3 className="text-2xl font-bold mb-8 italic relative z-10 flex items-center gap-2">
+             <h3 className="text-2xl font-black mb-8 italic relative z-10 flex items-center gap-3">
                 <span className="w-2 h-8 bg-emerald-500 rounded-full"></span>
                 جعبه‌ابزار کاربردی تولید محتوا
              </h3>
@@ -159,17 +159,17 @@ const WorkshopsSection: React.FC = () => {
                  <div 
                    key={tool.id} 
                    onClick={() => setSelectedTool(tool)}
-                   className="p-5 border border-white/10 rounded-2xl hover:bg-white/5 hover:border-emerald-500/50 cursor-pointer transition-all duration-300 flex flex-col gap-2 group"
+                   className="p-5 bg-slate-800/60 border border-white/10 rounded-2xl hover:bg-slate-800 hover:border-emerald-500/50 cursor-pointer transition-all duration-300 flex flex-col gap-2 group backdrop-blur-sm"
                  >
                    <CheckCircle2 className="w-5 h-5 text-emerald-500 group-hover:scale-110 transition-all" />
-                   <div>
-                    <span className="text-slate-200 group-hover:text-white font-bold block">{tool.title}</span>
-                    <span className="text-[10px] text-slate-500 mt-1 block">{tool.subtitle}</span>
+                   <div className="text-right">
+                    <span className="text-white group-hover:text-emerald-400 font-bold block transition-colors">{tool.title}</span>
+                    <span className="text-[10px] text-slate-500 mt-1 block font-medium">{tool.subtitle}</span>
                    </div>
                  </div>
                ))}
              </div>
-             <p className="mt-8 text-[10px] text-slate-500 relative z-10 italic">
+             <p className="mt-8 text-[10px] text-slate-500 relative z-10 italic text-right">
                * برای مشاهده جزئیات علمی و منابع هر ابزار، روی کارت مربوطه کلیک کنید.
              </p>
           </div>
@@ -183,16 +183,13 @@ const WorkshopsSection: React.FC = () => {
           className="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-fadeIn"
           dir="rtl"
         >
-          {/* Backdrop */}
           <div 
-            className="absolute inset-0 bg-slate-900/60 backdrop-blur-md"
+            className="absolute inset-0 bg-slate-950/80 backdrop-blur-md"
             onClick={closeModal}
           ></div>
           
-          {/* Modal Content */}
           <div className="relative bg-white w-full max-w-lg rounded-[3rem] shadow-2xl overflow-hidden animate-slideUp">
-            {/* Header / Icon Area */}
-            <div className={`p-8 bg-${selectedTool.color}-600 text-white relative`}>
+            <div className={`p-8 bg-${selectedTool.color}-700 text-white relative`}>
               <button 
                 onClick={closeModal}
                 className="absolute top-6 left-6 p-2 hover:bg-white/20 rounded-full transition-colors"
@@ -201,23 +198,23 @@ const WorkshopsSection: React.FC = () => {
               </button>
               
               <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center">
+                <div className="w-16 h-16 bg-white/10 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/20">
                   <selectedTool.icon size={32} className="text-white" />
                 </div>
-                <div>
+                <div className="text-right">
                   <h3 className="text-2xl font-black">{selectedTool.title}</h3>
                   <p className="text-white/70 text-sm font-bold">{selectedTool.subtitle}</p>
                 </div>
               </div>
             </div>
 
-            <div className="p-10">
+            <div className="p-10 text-right">
               <div className="mb-8">
-                <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
-                  <Info size={14} className="text-emerald-500" />
+                <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <Info size={14} className="text-emerald-600" />
                   شرح و کاربرد علمی
                 </h4>
-                <p className="text-slate-700 leading-loose text-justify font-light">
+                <p className="text-slate-600 leading-loose text-justify font-light">
                   {selectedTool.description}
                 </p>
               </div>
@@ -234,10 +231,10 @@ const WorkshopsSection: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-10 flex gap-4">
+              <div className="mt-10">
                 <button 
                   onClick={closeModal}
-                  className="flex-grow py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-slate-800 transition-all shadow-lg"
+                  className="w-full py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-700 transition-all shadow-lg"
                 >
                   متوجه شدم
                 </button>

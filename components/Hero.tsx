@@ -58,9 +58,9 @@ const Hero: React.FC = () => {
       <div className="absolute top-0 left-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-teal-600/20 rounded-full blur-3xl translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
 
-      <div className="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+      <div className="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center text-right">
         
-        <div className="text-right">
+        <div className="order-2 md:order-1">
           <FadeIn delay={100} direction="up">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-900/30 border border-emerald-500/30 text-emerald-300 text-xs font-bold mb-6 backdrop-blur-sm">
               <GraduationCap className="w-4 h-4" />
@@ -69,7 +69,7 @@ const Hero: React.FC = () => {
           </FadeIn>
 
           <FadeIn delay={200} direction="up">
-            <h1 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tight">
+            <h1 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tight text-white">
               <span className="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-teal-200">پلی میان پژوهش و عمل</span>
             </h1>
           </FadeIn>
@@ -84,7 +84,7 @@ const Hero: React.FC = () => {
             <div className="flex flex-wrap gap-4">
               <a 
                 href="#edu" 
-                className="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl font-bold shadow-lg hover:shadow-emerald-500/30 transition-all duration-300 flex items-center gap-2 group"
+                className="px-8 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold shadow-lg hover:shadow-emerald-500/30 transition-all duration-300 flex items-center gap-2 group"
               >
                 شروع یادگیری
                 <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
@@ -100,13 +100,11 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Hero Visual: Stacked Card Carousel */}
-        <FadeIn delay={600} direction="left" className="hidden md:flex justify-center items-center h-[500px]">
-          <div className="relative w-full max-w-sm aspect-square">
+        <div className="order-1 md:order-2 flex justify-center items-center h-[400px] md:h-[500px]">
+          <FadeIn delay={600} direction="left" className="relative w-full max-w-xs md:max-w-sm aspect-square">
             {CARDS.map((card, index) => {
-              // Calculate relative position in stack
               const pos = (index - currentIndex + CARDS.length) % CARDS.length;
               
-              // Define styles based on position
               let zIndex = 0;
               let opacity = 0;
               let transform = 'translateX(-100px) scale(0.8)';
@@ -123,7 +121,7 @@ const Hero: React.FC = () => {
                 zIndex = 10;
                 opacity = 0.4;
                 transform = 'translateX(60px) scale(0.9)';
-              } else if (pos === CARDS.length - 1) { // Just left front (sliding out)
+              } else if (pos === CARDS.length - 1) { // Sliding out
                 zIndex = 40;
                 opacity = 0;
                 transform = 'translateX(-150px) scale(1.05) rotate(-5deg)';
@@ -136,25 +134,23 @@ const Hero: React.FC = () => {
                   style={{ zIndex, opacity, transform }}
                 >
                   {card.type === 'logo' ? (
-                    /* Front Card Content (Logo) */
-                    <div className="w-full h-full bg-slate-800 rounded-[3rem] border border-slate-700 shadow-2xl flex items-center justify-center overflow-hidden">
+                    <div className="w-full h-full bg-slate-800 rounded-[3rem] border border-white/10 shadow-2xl flex items-center justify-center overflow-hidden">
                       <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 to-slate-900/40 opacity-50"></div>
                       <div className="text-center p-8 flex flex-col items-center relative z-10">
                         <div className="flex flex-col items-center gap-2 mb-6">
-                          <BookOpen className="w-20 h-20 text-emerald-500 mb-2 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]" />
+                          <BookOpen className="w-16 h-16 md:w-20 md:h-20 text-emerald-500 mb-2 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]" />
                           <div className="w-1 h-12 bg-gradient-to-b from-emerald-500 to-teal-400 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
-                          <Users className="w-20 h-20 text-teal-400 drop-shadow-[0_0_15px_rgba(45,212,191,0.3)]" />
+                          <Users className="w-16 h-16 md:w-20 md:h-20 text-teal-400 drop-shadow-[0_0_15px_rgba(45,212,191,0.3)]" />
                         </div>
-                        <div className="text-lg text-emerald-500 font-mono font-bold tracking-widest uppercase">Knowledge To Action</div>
+                        <div className="text-base md:text-lg text-emerald-500 font-mono font-bold tracking-widest uppercase">Knowledge To Action</div>
                       </div>
                     </div>
                   ) : (
-                    /* Quote Card Content */
-                    <div className="w-full h-full bg-emerald-900 rounded-[3rem] border border-emerald-500/30 shadow-2xl flex items-center justify-center overflow-hidden">
+                    <div className="w-full h-full bg-emerald-950 rounded-[3rem] border border-white/10 shadow-2xl flex items-center justify-center overflow-hidden">
                       <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
-                      <div className="relative z-10 p-12 text-center flex flex-col items-center justify-center" dir="rtl">
-                        <Quote className="w-12 h-12 text-emerald-400/30 mb-6 -scale-x-100" />
-                        <p className="text-xl md:text-2xl font-black text-white leading-relaxed text-center">
+                      <div className="relative z-10 p-8 md:p-12 text-center flex flex-col items-center justify-center" dir="rtl">
+                        <Quote className="w-10 h-10 md:w-12 md:h-12 text-emerald-400/30 mb-6 -scale-x-100" />
+                        <p className="text-lg md:text-2xl font-black text-white leading-relaxed text-center">
                           {card.content}
                         </p>
                       </div>
@@ -163,8 +159,8 @@ const Hero: React.FC = () => {
                 </div>
               );
             })}
-          </div>
-        </FadeIn>
+          </FadeIn>
+        </div>
 
       </div>
     </header>

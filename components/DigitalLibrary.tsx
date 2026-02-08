@@ -51,11 +51,14 @@ const LIBRARY_ITEMS: LibraryItem[] = [
 
 const DigitalLibrary: React.FC = () => {
   return (
-    <section id="library" className="py-24 bg-white">
-      <div className="container mx-auto px-6">
+    <section id="library" className="py-24 bg-slate-900 text-white relative overflow-hidden">
+      {/* Subtle background glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-900/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+      <div className="container mx-auto px-6 relative z-10">
         <FadeIn className="text-right mb-16 border-r-4 border-emerald-500 pr-6">
-          <h2 className="text-3xl md:text-4xl font-black text-slate-800 mb-4">کتابخانه دیجیتال</h2>
-          <p className="text-slate-500 max-w-2xl font-light">
+          <h2 className="text-3xl md:text-4xl font-black text-white mb-4">کتابخانه دیجیتال</h2>
+          <p className="text-slate-400 max-w-2xl font-light leading-relaxed">
             دسترسی به گلچینی از معتبرترین منابع، کتابچه‌ها و مقالات تخصصی در حوزه ترجمان و تبادل دانش (KTE).
           </p>
         </FadeIn>
@@ -63,23 +66,23 @@ const DigitalLibrary: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {LIBRARY_ITEMS.map((item, idx) => (
             <FadeIn key={item.id} delay={idx * 100} direction="up">
-              <div className="group p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100 hover:bg-white hover:shadow-2xl hover:shadow-emerald-100/50 hover:-translate-y-2 transition-all duration-500 flex flex-col h-full">
-                <div className="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-emerald-600 mb-6 shadow-sm group-hover:bg-emerald-600 group-hover:text-white transition-all duration-500">
+              <div className="group p-8 bg-slate-800/40 rounded-[2.5rem] border border-white/10 hover:bg-slate-800/60 hover:border-emerald-500/50 hover:-translate-y-2 transition-all duration-500 flex flex-col h-full backdrop-blur-sm">
+                <div className="w-14 h-14 bg-slate-700/50 rounded-2xl flex items-center justify-center text-emerald-400 mb-6 border border-white/5 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-500">
                   <item.icon size={28} />
                 </div>
 
-                <h3 className="text-xl font-bold text-slate-800 mb-3 group-hover:text-emerald-700 transition-colors">
+                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors">
                   {item.title}
                 </h3>
                 
-                <p className="text-sm text-slate-500 leading-relaxed mb-8 font-light flex-grow">
+                <p className="text-sm text-slate-400 leading-relaxed mb-8 font-light flex-grow">
                   {item.description}
                 </p>
 
-                <div className="pt-6 border-t border-slate-200">
+                <div className="pt-6 border-t border-white/5">
                   <a 
                     href={item.link} 
-                    className="flex items-center gap-2 text-xs font-bold text-emerald-600 hover:gap-4 transition-all"
+                    className="flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:gap-4 transition-all"
                   >
                     مشاهده منبع
                     <ExternalLink size={14} className="opacity-70" />
@@ -89,14 +92,13 @@ const DigitalLibrary: React.FC = () => {
             </FadeIn>
           ))}
           
-          {/* Decorative CTA card to maintain grid balance or encourage participation */}
           <FadeIn delay={600} direction="up">
-            <div className="p-8 rounded-[2.5rem] border-2 border-dashed border-emerald-100 flex flex-col items-center justify-center text-center h-full bg-emerald-50/20 group">
-              <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 mb-4 group-hover:scale-110 transition-transform">
+            <div className="p-8 rounded-[2.5rem] border-2 border-dashed border-white/10 flex flex-col items-center justify-center text-center h-full bg-white/5 group hover:border-emerald-500/30 transition-all">
+              <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-slate-500 mb-4 group-hover:scale-110 group-hover:text-emerald-400 transition-all">
                 <Library size={24} />
               </div>
-              <h3 className="text-sm font-bold text-emerald-800">پیشنهاد منبع جدید</h3>
-              <p className="text-[10px] text-emerald-600/70 mt-2 px-4">منبع مفیدی در اختیار دارید؟ با ما به اشتراک بگذارید.</p>
+              <h3 className="text-sm font-bold text-slate-300">پیشنهاد منبع جدید</h3>
+              <p className="text-[10px] text-slate-500 mt-2 px-4">منبع مفیدی در اختیار دارید؟ با ما به اشتراک بگذارید.</p>
             </div>
           </FadeIn>
         </div>
