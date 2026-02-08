@@ -1,10 +1,67 @@
-import React from 'react';
+
+import React, { useState } from 'react';
 import FadeIn from './ui/FadeIn';
-import { Video, Clock, Building, ArrowLeft, CheckCircle2, Download, Calendar, ExternalLink } from 'lucide-react';
+import { 
+  Video, Clock, Building, ArrowLeft, CheckCircle2, 
+  Download, Calendar, ExternalLink, X, BookOpen, 
+  Info, ShieldCheck, Target, Zap
+} from 'lucide-react';
+
+interface ToolDetail {
+  id: number;
+  title: string;
+  subtitle: string;
+  description: string;
+  source: string;
+  icon: any;
+  color: string;
+}
+
+const TOOLS_DATA: ToolDetail[] = [
+  {
+    id: 1,
+    title: 'قالب استخراج پیام کلیدی',
+    subtitle: 'مدل 1:3:25',
+    description: 'استفاده از مدل 1:3:25 برای تبدیل نتایج پیچیده به پیام‌های قابل درک: یک پیام در یک خط، سه نکته در یک صفحه، و گزارش کامل در ۲۵ صفحه.',
+    source: 'بنیاد پژوهش‌های سلامت کانادا (CHSRF)',
+    icon: Zap,
+    color: 'emerald'
+  },
+  {
+    id: 2,
+    title: 'چک‌لیست پولی‌سی بریف',
+    subtitle: 'فرمت استاندارد WHO',
+    description: 'شامل ۵ بخش حیاتی: خلاصه مدیریتی، بیان مسئله، بررسی گزینه‌ها، توصیه‌های سیاستی و منابع شواهد.',
+    source: 'سازمان جهانی بهداشت (WHO) - شبکه EVIPNet',
+    icon: ShieldCheck,
+    color: 'blue'
+  },
+  {
+    id: 3,
+    title: 'ابزار تحلیل ذینفعان',
+    subtitle: 'ماتریس قدرت-علاقه',
+    description: 'استفاده از ماتریس قدرت-علاقه (Mendelow) برای دسته‌بندی افراد تاثیرگذار و تعیین استراتژی تعامل با هر گروه.',
+    source: 'منابع معتبر مدیریت پروژه و سلامت',
+    icon: Target,
+    color: 'purple'
+  },
+  {
+    id: 4,
+    title: 'راهنمای اینفوگرافیک علمی',
+    subtitle: 'بصری‌سازی شواهد',
+    description: 'رعایت اصل رمزگذاری دوگانه (متن و تصویر)، سلسله‌مراتب بصری و ساده‌سازی نمودارها برای انتقال سریع دانش.',
+    source: 'انجمن پیشرفت علوم آمریکا (AAAS)',
+    icon: BookOpen,
+    color: 'orange'
+  }
+];
 
 const WorkshopsSection: React.FC = () => {
+  const [selectedTool, setSelectedTool] = useState<ToolDetail | null>(null);
   const posterLink = "https://abrehamrahi.ir/o/public/ErvRjJk7/";
   const joinLink = "https://vclass1.modares.ac.ir/rooms/csr-oiq-huv-y2s/join";
+
+  const closeModal = () => setSelectedTool(null);
 
   return (
     <section id="workshops" className="container mx-auto px-6 py-12">
@@ -98,25 +155,97 @@ const WorkshopsSection: React.FC = () => {
              </h3>
              
              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm relative z-10">
-               {[
-                 { t: 'چک‌لیست نگارش پولی‌سی بریف', d: 'فرمت استاندارد گزارش سیاستی' },
-                 { t: 'قالب استخراج پیام کلیدی', d: 'ساده‌سازی یافته‌های پیچیده' },
-                 { t: 'راهنمای اینفوگرافیک علمی', d: 'اصول بصری‌سازی شواهد' },
-                 { t: 'ابزار تحلیل ذینفعان', d: 'شناسایی کاربران نهایی دانش' }
-               ].map((tool, idx) => (
-                 <div key={idx} className="p-5 border border-white/10 rounded-2xl hover:bg-white/5 hover:border-emerald-500/50 cursor-pointer transition-all duration-300 flex flex-col gap-2 group">
+               {TOOLS_DATA.map((tool) => (
+                 <div 
+                   key={tool.id} 
+                   onClick={() => setSelectedTool(tool)}
+                   className="p-5 border border-white/10 rounded-2xl hover:bg-white/5 hover:border-emerald-500/50 cursor-pointer transition-all duration-300 flex flex-col gap-2 group"
+                 >
                    <CheckCircle2 className="w-5 h-5 text-emerald-500 group-hover:scale-110 transition-all" />
                    <div>
-                    <span className="text-slate-200 group-hover:text-white font-bold block">{tool.t}</span>
-                    <span className="text-[10px] text-slate-500 mt-1 block">{tool.d}</span>
+                    <span className="text-slate-200 group-hover:text-white font-bold block">{tool.title}</span>
+                    <span className="text-[10px] text-slate-500 mt-1 block">{tool.subtitle}</span>
                    </div>
                  </div>
                ))}
              </div>
+             <p className="mt-8 text-[10px] text-slate-500 relative z-10 italic">
+               * برای مشاهده جزئیات علمی و منابع هر ابزار، روی کارت مربوطه کلیک کنید.
+             </p>
           </div>
         </FadeIn>
 
       </div>
+
+      {/* Modern Tool Detail Modal */}
+      {selectedTool && (
+        <div 
+          className="fixed inset-0 z-[100] flex items-center justify-center p-6 animate-fadeIn"
+          dir="rtl"
+        >
+          {/* Backdrop */}
+          <div 
+            className="absolute inset-0 bg-slate-900/60 backdrop-blur-md"
+            onClick={closeModal}
+          ></div>
+          
+          {/* Modal Content */}
+          <div className="relative bg-white w-full max-w-lg rounded-[3rem] shadow-2xl overflow-hidden animate-slideUp">
+            {/* Header / Icon Area */}
+            <div className={`p-8 bg-${selectedTool.color}-600 text-white relative`}>
+              <button 
+                onClick={closeModal}
+                className="absolute top-6 left-6 p-2 hover:bg-white/20 rounded-full transition-colors"
+              >
+                <X size={20} />
+              </button>
+              
+              <div className="flex items-center gap-4">
+                <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center">
+                  <selectedTool.icon size={32} className="text-white" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-black">{selectedTool.title}</h3>
+                  <p className="text-white/70 text-sm font-bold">{selectedTool.subtitle}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-10">
+              <div className="mb-8">
+                <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-4 flex items-center gap-2">
+                  <Info size={14} className="text-emerald-500" />
+                  شرح و کاربرد علمی
+                </h4>
+                <p className="text-slate-700 leading-loose text-justify font-light">
+                  {selectedTool.description}
+                </p>
+              </div>
+
+              <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 flex items-start gap-4">
+                <div className="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center text-slate-400 shrink-0">
+                  <BookOpen size={18} />
+                </div>
+                <div>
+                  <h4 className="text-[10px] font-black text-slate-400 uppercase mb-1">منبع معتبر علمی:</h4>
+                  <p className="text-xs font-bold text-slate-800 leading-relaxed">
+                    {selectedTool.source}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-10 flex gap-4">
+                <button 
+                  onClick={closeModal}
+                  className="flex-grow py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-slate-800 transition-all shadow-lg"
+                >
+                  متوجه شدم
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
