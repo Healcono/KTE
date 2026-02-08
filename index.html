@@ -26,6 +26,39 @@
       ::-webkit-scrollbar-thumb:hover {
         background: #047857; 
       }
+
+      /* Print Styles */
+      @media print {
+        nav, footer, .no-print, button, .print-hide {
+          display: none !important;
+        }
+        body {
+          background: white !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        .container {
+          width: 100% !important;
+          max-width: none !important;
+          padding: 0 !important;
+        }
+        #framework {
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        .print-area {
+          border: none !important;
+          box-shadow: none !important;
+          display: block !important;
+        }
+        .custom-scrollbar {
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        .accordion-content {
+          display: block !important;
+        }
+      }
     </style>
     <script type="importmap">
     {
