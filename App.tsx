@@ -1,12 +1,15 @@
+
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import EducationSection from './components/EducationSection';
 import FrameworkSection from './components/FrameworkSection';
+import ProjectsSection from './components/ProjectsSection';
 import WorkshopsSection from './components/WorkshopsSection';
 import FormsSection from './components/FormsSection';
 import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
+import BackToTop from './components/ui/BackToTop';
 
 const App: React.FC = () => {
   return (
@@ -16,11 +19,13 @@ const App: React.FC = () => {
         <Hero />
         <EducationSection />
         <FrameworkSection />
+        <ProjectsSection />
         <WorkshopsSection />
         <FormsSection />
         <AboutSection />
       </main>
       <Footer />
+      <BackToTop />
     </div>
   );
 };

@@ -10,6 +10,7 @@ const Navbar: React.FC = () => {
   const links = [
     { name: 'مطالب آموزشی', href: '#edu' },
     { name: 'چک‌لیست هوشمند', href: '#framework' },
+    { name: 'پروژه‌ها', href: '#projects' },
     { name: 'کارگاه‌ها', href: '#workshops' },
     { name: 'درباره ما', href: '#about' },
   ];
@@ -57,7 +58,7 @@ const Navbar: React.FC = () => {
       </div>
 
       {/* Mobile Menu Dropdown */}
-      <div className={`md:hidden overflow-hidden transition-all duration-300 bg-white border-b border-emerald-50 ${isOpen ? 'max-h-64' : 'max-h-0'}`}>
+      <div className={`md:hidden overflow-hidden transition-all duration-300 bg-white border-b border-emerald-50 ${isOpen ? 'max-h-80' : 'max-h-0'}`}>
         <ul className="flex flex-col px-6 py-4 space-y-4 text-sm font-bold text-slate-600">
           {links.map((link) => (
             <li key={link.name}>
