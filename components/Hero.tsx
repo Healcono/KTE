@@ -3,31 +3,41 @@ import React, { useState, useEffect } from 'react';
 import FadeIn from './ui/FadeIn';
 import { ChevronLeft, GraduationCap, BookOpen, Users, Quote } from 'lucide-react';
 
-const QUOTES = [
-  "دانش به تنهایی قدرت نیست، به کار بستن دانش قدرت است.",
-  "ترجمان دانش؛ پلی برای پر کردن شکاف میان پژوهش و عمل.",
-  "پژوهش معتبر، زمانی ارزشمند است که به سفره مردم برسد.",
-  "ما یافته‌های پیچیده علمی را به زبان ساده برای تغییر در جامعه ترجمه می‌کنیم.",
-  "از قفسه کتابخانه‌ها تا صحنه سیاست‌گذاری؛ همراه با ترجمان دانش."
+const CARDS = [
+  {
+    type: 'logo',
+    content: null
+  },
+  {
+    type: 'quote',
+    content: "دانش به تنهایی قدرت نیست، به کار بستن دانش قدرت است."
+  },
+  {
+    type: 'quote',
+    content: "ترجمان دانش؛ پلی برای پر کردن شکاف میان پژوهش و عمل."
+  },
+  {
+    type: 'quote',
+    content: "پژوهش معتبر، زمانی ارزشمند است که به سفره مردم برسد."
+  },
+  {
+    type: 'quote',
+    content: "ما یافته‌های پیچیده علمی را به زبان ساده برای تغییر در جامعه ترجمه می‌کنیم."
+  },
+  {
+    type: 'quote',
+    content: "از قفسه کتابخانه‌ها تا صحنه سیاست‌گذاری؛ همراه با ترجمان دانش."
+  }
 ];
 
 const Hero: React.FC = () => {
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [currentQuoteIndex, setCurrentQuoteIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
-    const flipInterval = setInterval(() => {
-      setIsFlipped(prev => {
-        const nextState = !prev;
-        // If we are about to show the back side, pick the next quote
-        if (nextState) {
-          setCurrentQuoteIndex(curr => (curr + 1) % QUOTES.length);
-        }
-        return nextState;
-      });
-    }, 15000);
-
-    return () => clearInterval(flipInterval);
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % CARDS.length);
+    }, 8000); // Shuffle every 8 seconds
+    return () => clearInterval(interval);
   }, []);
 
   return (
@@ -89,62 +99,70 @@ const Hero: React.FC = () => {
           </FadeIn>
         </div>
 
-        {/* Hero Visual: 3D Flip Card */}
-        <FadeIn delay={600} direction="left" className="hidden md:flex justify-center">
-          <div 
-            className="relative w-full max-w-md aspect-square group"
-            style={{ perspective: '1000px' }}
-          >
-            <div 
-              className={`relative w-full h-full transition-transform duration-1000 ease-in-out`}
-              style={{ 
-                transformStyle: 'preserve-3d',
-                transform: isFlipped ? 'rotateY(180deg)' : 'none'
-              }}
-              onMouseEnter={() => setIsFlipped(true)}
-              onMouseLeave={() => setIsFlipped(false)}
-            >
-              {/* Card Front */}
-              <div 
-                className="absolute inset-0 bg-slate-800 rounded-[3rem] border border-slate-700 shadow-2xl flex items-center justify-center overflow-hidden"
-                style={{ backfaceVisibility: 'hidden' }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 to-slate-900/40 opacity-50"></div>
-                <div className="text-center p-8 flex flex-col items-center relative z-10">
-                  <div className="flex flex-col items-center gap-2 mb-6">
-                    <BookOpen className="w-20 h-20 text-emerald-500 mb-2 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]" />
-                    <div className="w-1 h-12 bg-gradient-to-b from-emerald-500 to-teal-400 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
-                    <Users className="w-20 h-20 text-teal-400 drop-shadow-[0_0_15px_rgba(45,212,191,0.3)]" />
-                  </div>
-                  <div className="text-lg text-emerald-500 font-mono font-bold tracking-widest">Knowledge To Action</div>
-                </div>
-              </div>
+        {/* Hero Visual: Stacked Card Carousel */}
+        <FadeIn delay={600} direction="left" className="hidden md:flex justify-center items-center h-[500px]">
+          <div className="relative w-full max-w-sm aspect-square">
+            {CARDS.map((card, index) => {
+              // Calculate relative position in stack
+              const pos = (index - currentIndex + CARDS.length) % CARDS.length;
+              
+              // Define styles based on position
+              let zIndex = 0;
+              let opacity = 0;
+              let transform = 'translateX(-100px) scale(0.8)';
+              
+              if (pos === 0) { // Front
+                zIndex = 30;
+                opacity = 1;
+                transform = 'translateX(0) scale(1)';
+              } else if (pos === 1) { // Middle
+                zIndex = 20;
+                opacity = 0.8;
+                transform = 'translateX(30px) scale(0.95)';
+              } else if (pos === 2) { // Back visible
+                zIndex = 10;
+                opacity = 0.4;
+                transform = 'translateX(60px) scale(0.9)';
+              } else if (pos === CARDS.length - 1) { // Just left front (sliding out)
+                zIndex = 40;
+                opacity = 0;
+                transform = 'translateX(-150px) scale(1.05) rotate(-5deg)';
+              }
 
-              {/* Card Back */}
-              <div 
-                className="absolute inset-0 bg-emerald-900 rounded-[3rem] border border-emerald-500/30 shadow-2xl flex items-center justify-center overflow-hidden"
-                style={{ 
-                  backfaceVisibility: 'hidden', 
-                  transform: 'rotateY(180deg)'
-                }}
-              >
-                <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
-                <div className="relative z-10 p-12 text-center flex flex-col items-center justify-center" dir="rtl">
-                  <Quote className="w-12 h-12 text-emerald-400/30 mb-6 -scale-x-100" />
-                  <p className="text-2xl md:text-3xl font-black text-white leading-relaxed text-center animate-fadeIn transition-all duration-700">
-                    {QUOTES[currentQuoteIndex]}
-                  </p>
-                  <div className="mt-8 flex gap-1.5">
-                    {QUOTES.map((_, idx) => (
-                      <div 
-                        key={idx} 
-                        className={`h-1 rounded-full transition-all duration-500 ${idx === currentQuoteIndex ? 'w-8 bg-emerald-400' : 'w-2 bg-emerald-900/50'}`}
-                      />
-                    ))}
-                  </div>
+              return (
+                <div
+                  key={index}
+                  className="absolute inset-0 transition-all duration-1000 ease-in-out"
+                  style={{ zIndex, opacity, transform }}
+                >
+                  {card.type === 'logo' ? (
+                    /* Front Card Content (Logo) */
+                    <div className="w-full h-full bg-slate-800 rounded-[3rem] border border-slate-700 shadow-2xl flex items-center justify-center overflow-hidden">
+                      <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500/20 to-slate-900/40 opacity-50"></div>
+                      <div className="text-center p-8 flex flex-col items-center relative z-10">
+                        <div className="flex flex-col items-center gap-2 mb-6">
+                          <BookOpen className="w-20 h-20 text-emerald-500 mb-2 drop-shadow-[0_0_15px_rgba(16,185,129,0.3)]" />
+                          <div className="w-1 h-12 bg-gradient-to-b from-emerald-500 to-teal-400 rounded-full shadow-[0_0_10px_rgba(16,185,129,0.5)]"></div>
+                          <Users className="w-20 h-20 text-teal-400 drop-shadow-[0_0_15px_rgba(45,212,191,0.3)]" />
+                        </div>
+                        <div className="text-lg text-emerald-500 font-mono font-bold tracking-widest uppercase">Knowledge To Action</div>
+                      </div>
+                    </div>
+                  ) : (
+                    /* Quote Card Content */
+                    <div className="w-full h-full bg-emerald-900 rounded-[3rem] border border-emerald-500/30 shadow-2xl flex items-center justify-center overflow-hidden">
+                      <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+                      <div className="relative z-10 p-12 text-center flex flex-col items-center justify-center" dir="rtl">
+                        <Quote className="w-12 h-12 text-emerald-400/30 mb-6 -scale-x-100" />
+                        <p className="text-xl md:text-2xl font-black text-white leading-relaxed text-center">
+                          {card.content}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </FadeIn>
 
