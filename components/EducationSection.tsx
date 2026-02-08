@@ -3,7 +3,8 @@ import FadeIn from './ui/FadeIn';
 import { 
   BookOpen, Target, Settings, ArrowLeft, 
   ChevronLeft, FileText, Share2, Bookmark,
-  CheckCircle2, Info, ExternalLink, Mic, Eye, Zap
+  CheckCircle2, Info, ExternalLink, Mic, Eye, Zap,
+  Users, Layout, MessageSquare
 } from 'lucide-react';
 
 interface Article {
@@ -156,7 +157,7 @@ const EducationSection: React.FC = () => {
                 <h4 className="font-black text-slate-800 mb-2 underline decoration-emerald-500/30">ب) استراتژی‌های اجرایی</h4>
                 <ul className="list-disc pr-5 space-y-2 text-sm">
                   <li><span className="font-bold">Push (فشار):</span> پژوهشگر دانش را تولید و به سمت مخاطب هدایت می‌کند.</li>
-                  <li><span className="font-bold">Pull (کشش):</span> توانمندسازی مدیران برای جستجو و استفاده از شواهد.</li>
+                  <li><span className="font-bold">Pull (ککش):</span> توانمندسازی مدیران برای جستجو و استفاده از شواهد.</li>
                   <li><span className="font-bold">Exchange (تبادل):</span> ایجاد شبکه‌های نخبگانی برای تعامل مستمر.</li>
                 </ul>
               </div>
@@ -236,6 +237,155 @@ const EducationSection: React.FC = () => {
           </section>
         </div>
       )
+    },
+    {
+      id: 'beyond-paper',
+      title: 'از پژوهش تا پدیده؛ چرا تولید مقاله به تنهایی کافی نیست؟',
+      category: 'تحلیل راهبردی',
+      date: 'اسفند ۱۴۰۲',
+      icon: Zap,
+      summary: 'در ادبیات علوم سلامت، اصطلاحی به نام دره مرگ وجود دارد؛ نقطه‌ای که نتایج درخشان پژوهش‌ها در کتابخانه‌ها دفن می‌شوند.',
+      content: (
+        <div className="space-y-10 text-slate-700 leading-loose text-justify">
+          <div className="p-6 bg-slate-900 text-white rounded-[2rem] flex flex-col md:flex-row gap-6 items-center">
+            <div className="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center shrink-0">
+              <Info className="w-8 h-8 text-white" />
+            </div>
+            <div>
+              <h4 className="font-bold text-emerald-400 mb-2 italic">نویسنده: کارگروه ترجمان دانش</h4>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                در ادبیات علوم سلامت، اصطلاحی به نام «دره مرگ» (The Valley of Death) وجود دارد؛ نقطه‌ای که در آن نتایج درخشان پژوهش‌ها هرگز به دست مصرف‌کننده نهایی نمی‌رسند.
+              </p>
+            </div>
+          </div>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۱</span>
+              شکاف میان دانستن و توانستن (The Know-Do Gap)
+            </h3>
+            <p className="mb-4">
+              تحقیقات نشان می‌دهد که به طور متوسط <span className="text-emerald-600 font-bold">۱۷ سال</span> طول می‌کشد تا تنها <span className="text-emerald-600 font-bold">۱۴ درصد</span> از اکتشافات علمی به مراقبت‌های معمول بالینی وارد شوند. این اتلاف زمان و سرمایه، ضرورت وجود پلتفرم‌های ترجمان دانش را بیش از پیش نمایان می‌کند.
+            </p>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۲</span>
+              مدل دانش تا عمل (Knowledge-to-Action Framework)
+            </h3>
+            <p className="mb-6">معتبرترین مدل برای آموزش ترجمان دانش، مدل Graham است که از دو بخش اصلی تشکیل شده است:</p>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="p-6 bg-emerald-50 rounded-3xl border border-emerald-100">
+                <div className="flex items-center gap-3 mb-3">
+                  <Layout className="text-emerald-600" size={20} />
+                  <h4 className="font-bold text-emerald-800">حلقه خلق دانش</h4>
+                </div>
+                <p className="text-xs leading-loose">جایی که داده‌های خام تصفیه شده و به محصولات کاربردی (مانند گایدلاین‌ها) تبدیل می‌شوند.</p>
+              </div>
+              <div className="p-6 bg-blue-50 rounded-3xl border border-blue-100">
+                <div className="flex items-center gap-3 mb-3">
+                  <Target className="text-blue-600" size={20} />
+                  <h4 className="font-bold text-blue-800">چرخه عمل</h4>
+                </div>
+                <p className="text-xs leading-loose">فرایندی ۷ مرحله‌ای برای تطبیق دانش با بافت بومی، شناسایی موانع و پایش تغییرات.</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۳</span>
+              شناسایی موانع؛ چرا دانش ترجمه نمی‌شود؟
+            </h3>
+            <div className="space-y-3">
+              {[
+                { l: 'سطح فردی', d: 'پزشک یا مدیری که وقت کافی برای مطالعه یا مهارت نقد مقاله را ندارد.' },
+                { l: 'سطح سازمانی', d: 'نبود بودجه برای اجرای پروتکل‌های جدید یا مقاومت در برابر تغییر.' },
+                { l: 'سطح سیستمیک', d: 'نبود ارتباط موثر میان دانشگاه و صنعت/وزارتخانه.' }
+              ].map((b, i) => (
+                <div key={i} className="flex gap-4 p-4 border border-slate-100 rounded-2xl hover:bg-slate-50 transition-colors">
+                  <div className="w-2 h-2 rounded-full bg-emerald-400 mt-2 shrink-0"></div>
+                  <div>
+                    <span className="font-bold text-sm block mb-1 text-slate-800">{b.l}:</span>
+                    <p className="text-xs text-slate-500 leading-relaxed">{b.d}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۴</span>
+              مهارت‌های کلیدی برای یک «کارگزار دانش»
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { t: 'ترکیب (Synthesis)', i: Layout, d: 'استخراج پیام کلیدی از صدها مقاله' },
+                { t: 'ساده‌سازی', i: MessageSquare, d: 'تبدیل آمار پیچیده به زبان قابل فهم' },
+                { t: 'شبکه‌سازی', i: Users, d: 'برقراری ارتباط میان دانشمندان و ذینفعان' },
+                { t: 'داستان‌سرایی', i: Share2, d: 'ارائه آمارها برای تحریک تصمیم‌گیری' }
+              ].map((skill, i) => (
+                <div key={i} className="p-4 bg-white border border-slate-100 rounded-2xl text-center shadow-sm hover:shadow-md transition-shadow">
+                  <skill.i className="mx-auto mb-3 text-emerald-500" size={24} />
+                  <h5 className="text-[10px] font-black text-slate-800 mb-1">{skill.t}</h5>
+                  <p className="text-[9px] text-slate-400 leading-tight">{skill.d}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۵</span>
+              چک‌لیست ارزیابی فعالیت‌های ترجمان دانش
+            </h3>
+            <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+              <table className="w-full text-sm">
+                <thead className="bg-slate-900 text-white">
+                  <tr>
+                    <th className="p-4 text-right font-bold">سوال ارزیابی</th>
+                    <th className="p-4 text-center font-bold">وضعیت</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 bg-white">
+                  {[
+                    'آیا ذی‌نفعان (بیمار/مدیر) در طراحی پروپوزال نقش داشتند؟',
+                    'آیا پیام اصلی پژوهش در یک پاراگراف ساده قابل بیان است؟',
+                    'آیا محصولی غیر از مقاله (مانند پادکست یا اینفوگرافیک) تولید شده است؟',
+                    'آیا بودجه‌ای برای انتشار و توزیع یافته‌ها در نظر گرفته شده است؟'
+                  ].map((q, i) => (
+                    <tr key={i}>
+                      <td className="p-4 text-slate-700">{q}</td>
+                      <td className="p-4 text-center">
+                        <div className="w-5 h-5 border-2 border-emerald-500 rounded mx-auto cursor-pointer hover:bg-emerald-50 transition-colors"></div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="pt-8 border-t border-slate-100">
+             <h4 className="text-lg font-bold text-slate-900 mb-4">منابع پیشنهادی</h4>
+             <ul className="space-y-3">
+               {[
+                 'Graham, I. D., et al. (2006). "Lost in knowledge translation: Time for a map?".',
+                 'Canadian Institutes of Health Research (CIHR). (2016). "About Knowledge Translation".',
+                 'Straus, S. E., et al. (2013). Knowledge Translation in Health Care: Moving from Evidence to Practice.',
+                 'World Health Organization (WHO). (2022). "KSP Guide: Evidence-informed policy-making".'
+               ].map((src, i) => (
+                 <li key={i} className="flex items-start gap-2 text-[11px] text-slate-500 font-light">
+                   <ExternalLink size={12} className="shrink-0 mt-1 text-emerald-600" />
+                   {src}
+                 </li>
+               ))}
+             </ul>
+          </section>
+        </div>
+      )
     }
   ];
 
@@ -263,7 +413,7 @@ const EducationSection: React.FC = () => {
                   </div>
                   <div className="flex flex-col">
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-[10px] font-bold uppercase">{article.category}</span>
+                      <span className="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-[10px] font-bold uppercase tracking-tighter">{article.category}</span>
                       <span className="text-[10px] text-slate-400">{article.date}</span>
                     </div>
                     <h3 className="text-xl font-bold text-slate-800 mb-3 group-hover:text-emerald-700 transition-colors leading-snug">
@@ -313,7 +463,7 @@ const EducationSection: React.FC = () => {
                   {selectedArticle.title}
                 </h1>
                 <div className="flex items-center gap-6 text-slate-400 text-xs font-light">
-                  <span className="flex items-center gap-2"><FileText size={14} /> زمان مطالعه: ۸ دقیقه</span>
+                  <span className="flex items-center gap-2"><FileText size={14} /> زمان مطالعه: ۱۰ دقیقه</span>
                   <span className="flex items-center gap-2"><CheckCircle2 size={14} /> تأیید شده توسط دپارتمان</span>
                 </div>
               </div>
