@@ -5,7 +5,7 @@ import { ChevronLeft, GraduationCap, BookOpen, Users } from 'lucide-react';
 
 const Hero: React.FC = () => {
   return (
-    <header className="relative overflow-hidden bg-slate-900 text-white min-h-[90vh] flex items-center">
+    <header className="relative overflow-hidden bg-slate-900 text-white min-h-screen flex items-center pt-20">
       {/* Background Elements */}
       <div className="absolute inset-0 opacity-10">
         <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +33,7 @@ const Hero: React.FC = () => {
           </FadeIn>
 
           <FadeIn delay={200} direction="up">
-            <h1 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tight whitespace-nowrap">
+            <h1 className="text-4xl md:text-6xl font-black mb-8 leading-tight tracking-tight">
               <span className="text-transparent bg-clip-text bg-gradient-to-l from-emerald-400 to-teal-200">پلی میان پژوهش و عمل</span>
             </h1>
           </FadeIn>
@@ -63,7 +63,7 @@ const Hero: React.FC = () => {
           </FadeIn>
         </div>
 
-        {/* Hero Visual: Book connected to people */}
+        {/* Hero Visual */}
         <FadeIn delay={600} direction="left" className="hidden md:flex justify-center">
             <div className="relative w-full max-w-md aspect-square">
                 <div className="absolute inset-0 bg-gradient-to-tr from-emerald-500 to-slate-900 rounded-[3rem] rotate-6 opacity-20 animate-pulse"></div>

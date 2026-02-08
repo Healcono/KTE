@@ -5,6 +5,7 @@ import Hero from './components/Hero';
 import EducationSection from './components/EducationSection';
 import FrameworkSection from './components/FrameworkSection';
 import ProjectsSection from './components/ProjectsSection';
+import DigitalLibrary from './components/DigitalLibrary';
 import WorkshopsSection from './components/WorkshopsSection';
 import FormsSection from './components/FormsSection';
 import AboutSection from './components/AboutSection';
@@ -20,6 +21,7 @@ const App: React.FC = () => {
         <EducationSection />
         <FrameworkSection />
         <ProjectsSection />
+        <DigitalLibrary />
         <WorkshopsSection />
         <FormsSection />
         <AboutSection />
