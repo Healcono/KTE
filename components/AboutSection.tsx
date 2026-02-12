@@ -31,7 +31,7 @@ const AboutSection: React.FC = () => {
       featured: false
     },
     { 
-      name: 'دکتر محمد خالقی', 
+      name: 'دکتر سجاد خالدی', 
       role: 'عضو کارگروه', 
       desc: 'عضو هیئت علمی گروه علوم تشریح، دانشکده علوم پزشکی.',
       icon: Users,
