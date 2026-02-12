@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
 import FadeIn from './ui/FadeIn';
-import { Layout, BookOpen, FileText, ExternalLink, Globe } from 'lucide-react';
+import { Layout, BookOpen, FileText, ExternalLink, Globe, Video } from 'lucide-react';
 
 type Category = 'همه' | 'وب‌سایت' | 'آموزشی' | 'سیاست‌گذاری';
 
@@ -90,7 +90,7 @@ const ProjectsSection: React.FC = () => {
           </div>
         </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
           {filteredProjects.map((project, idx) => (
             <FadeIn key={project.id} delay={idx * 50} direction="up">
               <div className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 group">
@@ -117,6 +117,29 @@ const ProjectsSection: React.FC = () => {
             </FadeIn>
           ))}
         </div>
+
+        {/* Video Section */}
+        <FadeIn delay={300} direction="up">
+          <div className="max-w-4xl mx-auto text-center">
+             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-6 border border-emerald-200">
+                <Video size={16} />
+                <span>گزارش تصویری</span>
+             </div>
+             <h3 className="text-2xl md:text-3xl font-black text-slate-800 mb-8">معرفی دستاوردهای ترجمان دانش</h3>
+             
+             <div className="bg-white p-3 rounded-[2.5rem] shadow-2xl shadow-emerald-900/5 border border-slate-100">
+                <div className="relative w-full rounded-[2rem] overflow-hidden bg-slate-100">
+                    <span style={{ display: 'block', paddingTop: '57%' }}></span>
+                    <iframe 
+                        src="https://www.aparat.com/video/video/embed/videohash/w95cn52/vt/frame" 
+                        allowFullScreen={true}
+                        className="absolute top-0 left-0 w-full h-full"
+                    ></iframe>
+                </div>
+             </div>
+          </div>
+        </FadeIn>
+
       </div>
     </section>
   );
