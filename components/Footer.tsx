@@ -1,5 +1,6 @@
+
 import React from 'react';
-import { Mail, MapPin, Linkedin, Send, BookOpen, Users, ArrowLeft } from 'lucide-react';
+import { Mail, MapPin, Linkedin, Send, BookOpen, Users, ArrowLeft, Instagram } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
@@ -25,6 +26,9 @@ const Footer: React.FC = () => {
           <p className="text-sm leading-8 text-slate-400 text-justify font-light">
             مأموریت کارگروه ترجمان دانش دانشگاه تربیت مدرس (KTETMU)، پر کردن شکاف میان یافته‌های پژوهشی و لایه‌های سیاست‌گذاری و بالین است تا دانش تولید شده به تغییری مثبت در سلامت جامعه منجر شود.
           </p>
+          <div className="flex items-center gap-2 text-xs text-emerald-500 font-bold bg-emerald-900/20 p-3 rounded-xl border border-emerald-900/50 self-start">
+            <span>توسعه‌دهنده: دکتر فاطمه زارعی</span>
+          </div>
         </div>
 
         {/* Column 2: Quick Links */}
@@ -60,23 +64,31 @@ const Footer: React.FC = () => {
             ارتباط با ما
           </h4>
           <div className="space-y-5">
-            <p className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer">
-              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700">
-                <Linkedin size={18} />
+            <a href="mailto:healcono@gmail.com" className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group">
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-500 transition-all">
+                <Mail size={18} />
               </div>
-              <span>لینکدین کارگروه</span>
-            </p>
-            <p className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer">
-              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700">
-                <Send size={18} className="-rotate-45 translate-x-0.5" />
+              <div className="flex flex-col">
+                <span className="text-xs text-slate-500">پست الکترونیک</span>
+                <span className="font-bold">healcono@gmail.com</span>
               </div>
-              <span>کانال تلگرام</span>
-            </p>
+            </a>
+
+            <div className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group">
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-500 transition-all">
+                <Instagram size={18} />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-slate-500">شبکه‌های اجتماعی</span>
+                <span className="font-bold" dir="ltr">@healthcono</span>
+              </div>
+            </div>
+
             <p className="text-sm flex items-center gap-4 text-slate-400 border-t border-slate-800 pt-5 mt-5">
-              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700">
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 shrink-0">
                 <MapPin size={18} />
               </div>
-              <span className="text-xs">تهران، دانشگاه تربیت مدرس، دانشکده علوم پزشکی</span>
+              <span className="text-xs leading-relaxed">تهران، دانشگاه تربیت مدرس، دانشکده علوم پزشکی</span>
             </p>
           </div>
         </div>
