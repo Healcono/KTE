@@ -156,12 +156,15 @@ const AboutSection: React.FC = () => {
                 <p className="text-sm text-slate-500 mb-6 leading-relaxed">
                   ما از همکاری با تمامی پژوهشگران، دانشجویان و مدیران حوزه سلامت که دغدغه «کاربردی‌سازی دانش» را دارند، استقبال می‌کنیم.
                 </p>
-                <div className="flex flex-col gap-3">
-                  <a href="tel:02182884546" className="px-8 py-3 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-600 transition-colors shadow-lg flex items-center gap-2">
-                    <Phone size={16} />
+                <div className="flex flex-col gap-3 w-full max-w-xs">
+                  <a href="tel:02182884546" className="w-full px-6 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-600 transition-colors shadow-lg flex items-center justify-center gap-3">
+                    <Phone size={18} />
                     02182884546
                   </a>
-                  <p className="text-xs text-slate-400 mt-2">ایمیل سازمانی متعاقباً اعلام خواهد شد.</p>
+                  <a href="mailto:kte@modares.ac.ir" className="w-full px-6 py-4 bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-2xl font-bold hover:bg-emerald-100 transition-colors shadow-md flex items-center justify-center gap-3">
+                    <Mail size={18} />
+                    kte@modares.ac.ir
+                  </a>
                 </div>
               </div>
             </FadeIn>
