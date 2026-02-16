@@ -31,9 +31,16 @@ const AboutSection: React.FC = () => {
       featured: false
     },
     { 
-      name: 'دکتر سجاد خالدی', 
+      name: 'دکتر ساجد خالدی', 
       role: 'عضو کارگروه', 
       desc: 'عضو هیئت علمی گروه علوم تشریح، دانشکده علوم پزشکی.',
+      icon: Users,
+      featured: false
+    },
+    { 
+      name: 'دکتر سید خرمی', 
+      role: 'عضو کارگروه', 
+      desc: 'عضو هیئت علمی گروه ویروس شناسی ، دانشکده علوم پزشکی.',
       icon: Users,
       featured: false
     }
