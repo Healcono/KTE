@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import FadeIn from './ui/FadeIn';
-import { Book, FileText, Library, Image, Info, ExternalLink, X } from 'lucide-react';
+import { Book, FileText, Library, Info, ExternalLink, X } from 'lucide-react';
 
 interface LibraryItem {
   id: number;
@@ -232,13 +232,6 @@ const LIBRARY_ITEMS: LibraryItem[] = [
         ))}
       </div>
     )
-  },
-  {
-    id: 4,
-    title: 'بصری‌سازی شواهد علمی',
-    description: 'اصول طراحی اینفوگرافیک و استفاده از رسانه‌های بصری برای انتقال پیام‌های بهداشتی.',
-    icon: Image,
-    link: '#'
   },
   {
     id: 5,

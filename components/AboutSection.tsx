@@ -3,42 +3,42 @@ import FadeIn from './ui/FadeIn';
 import { 
   Users, Target, Eye, BookOpen, 
   ShieldCheck, Network, GraduationCap, 
-  UserCheck, HeartPulse, Building2, Mail, Instagram
+  UserCheck, Building2
 } from 'lucide-react';
 
 const AboutSection: React.FC = () => {
   const councilMembers = [
     { 
       name: 'دکتر فاطمه زارعی', 
-      role: 'مسئول کارگروه و توسعه‌دهنده', 
+      role: 'مسئول واحد و توسعه‌دهنده', 
       desc: 'متخصص آموزش و ارتقای سلامت، عضو هیئت علمی دانشکده علوم پزشکی دانشگاه تربیت مدرس.',
       icon: UserCheck,
-      featured: true
+      featured: false
     },
     { 
       name: 'دکتر محمد آشتیانی', 
-      role: 'عضو کارگروه', 
+      role: 'عضو واحد', 
       desc: 'عضو هیئت علمی گروه فیزیک پزشکی، دانشکده علوم پزشکی.',
       icon: Users,
       featured: false
     },
     { 
       name: 'دکتر سکینه شکوهیان', 
-      role: 'عضو کارگروه', 
+      role: 'عضو واحد', 
       desc: 'عضو هیئت علمی گروه بهداشت محیط، دانشکده علوم پزشکی.',
       icon: Users,
       featured: false
     },
     { 
       name: 'دکتر ساجد خالدی', 
-      role: 'عضو کارگروه', 
+      role: 'عضو واحد', 
       desc: 'عضو هیئت علمی گروه علوم تشریح، دانشکده علوم پزشکی.',
       icon: Users,
       featured: false
     },
     { 
-      name: 'دکتر سید خرمی', 
-      role: 'عضو کارگروه', 
+      name: 'دکتر محمود سید خرمی', 
+      role: 'عضو واحد', 
       desc: 'عضو هیئت علمی گروه ویروس شناسی ، دانشکده علوم پزشکی.',
       icon: Users,
       featured: false
@@ -84,7 +84,7 @@ const AboutSection: React.FC = () => {
           <div className="inline-flex items-center gap-3 mb-6 bg-emerald-50 px-6 py-3 rounded-full border border-emerald-100">
             <Building2 size={24} className="text-emerald-600" />
             <div>
-              <h2 className="text-xl font-black text-slate-800">درباره کارگروه ترجمان دانش (KTE)</h2>
+              <h2 className="text-xl font-black text-slate-800">درباره واحد ترجمان دانش (KTE)</h2>
             </div>
           </div>
           <p className="text-emerald-600 font-bold mb-8 block">دانشکده علوم پزشکی دانشگاه تربیت مدرس</p>
@@ -96,13 +96,13 @@ const AboutSection: React.FC = () => {
         {/* Council Members Area */}
         <div className="mb-24">
           <FadeIn className="flex items-center gap-4 mb-10">
-            <h3 className="text-2xl font-black text-slate-800">اعضای شورای مرکزی کارگروه</h3>
+            <h3 className="text-2xl font-black text-slate-800">اعضای شورای مرکزی واحد</h3>
             <div className="h-px flex-grow bg-slate-100"></div>
           </FadeIn>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
             {councilMembers.map((member, idx) => (
-              <FadeIn key={idx} delay={idx * 100} direction="up" className="h-full">
+              <FadeIn key={idx} delay={idx * 100} direction="up" className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(20%-20px)]">
                 <div className={`p-8 rounded-[2.5rem] h-full border transition-all duration-500 group ${member.featured ? 'bg-slate-900 text-white border-slate-900 shadow-xl shadow-slate-200' : 'bg-white text-slate-800 border-slate-100 hover:border-emerald-200 hover:shadow-lg'}`}>
                   <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500 ${member.featured ? 'bg-emerald-500 text-white' : 'bg-emerald-50 text-emerald-600'}`}>
                     <member.icon size={28} />
@@ -120,60 +120,41 @@ const AboutSection: React.FC = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           
           {/* Mission & Goals Content */}
-          <FadeIn direction="right">
-            <h3 className="text-2xl font-black text-slate-800 mb-8 flex items-center gap-3">
-              <Target className="text-emerald-600" />
-              مأموریت و اهداف ما
-            </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {missions.map((mission, idx) => (
-                <div key={idx} className="p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-md transition-all group">
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-all group-hover:rotate-6 ${mission.color}`}>
-                    <mission.icon size={24} />
-                  </div>
-                  <h5 className="font-black text-slate-800 mb-2">{mission.title}</h5>
-                  <p className="text-xs text-slate-500 leading-relaxed font-light">{mission.desc}</p>
+          <FadeIn direction="right" className="lg:col-span-2">
+            <div className="grid lg:grid-cols-2 gap-16">
+              <div>
+                <h3 className="text-2xl font-black text-slate-800 mb-8 flex items-center gap-3">
+                  <Target className="text-emerald-600" />
+                  مأموریت و اهداف ما
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {missions.map((mission, idx) => (
+                    <div key={idx} className="p-6 rounded-3xl bg-slate-50 border border-slate-100 hover:bg-white hover:shadow-md transition-all group">
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-all group-hover:rotate-6 ${mission.color}`}>
+                        <mission.icon size={24} />
+                      </div>
+                      <h5 className="font-black text-slate-800 mb-2">{mission.title}</h5>
+                      <p className="text-xs text-slate-500 leading-relaxed font-light">{mission.desc}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              {/* Vision */}
+              <div className="space-y-8">
+                <div className="p-10 rounded-[3rem] bg-emerald-600 text-white relative overflow-hidden shadow-2xl shadow-emerald-200 h-full flex flex-col justify-center">
+                  <div className="absolute -top-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+                  <h3 className="text-2xl font-black mb-6 flex items-center gap-3">
+                    <Eye />
+                    چشم‌انداز
+                  </h3>
+                  <p className="text-lg leading-loose font-light italic">
+                    تبدیل شدن به مرجع علمی و اجرایی ترجمان دانش در سطح کشور، به گونه‌ای که هیچ تصمیم کلانی در حوزه سلامت بدون استناد به شواهد علمی متقن و ترجمه شده اتخاذ نگردد.
+                  </p>
+                </div>
+              </div>
             </div>
           </FadeIn>
-
-          {/* Vision & CTA */}
-          <div className="space-y-8">
-            <FadeIn direction="left" delay={200}>
-              <div className="p-10 rounded-[3rem] bg-emerald-600 text-white relative overflow-hidden shadow-2xl shadow-emerald-200">
-                <div className="absolute -top-10 -left-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
-                <h3 className="text-2xl font-black mb-6 flex items-center gap-3">
-                  <Eye />
-                  چشم‌انداز
-                </h3>
-                <p className="text-lg leading-loose font-light italic">
-                  تبدیل شدن به مرجع علمی و اجرایی ترجمان دانش در سطح کشور، به گونه‌ای که هیچ تصمیم کلانی در حوزه سلامت بدون استناد به شواهد علمی متقن و ترجمه شده اتخاذ نگردد.
-                </p>
-              </div>
-            </FadeIn>
-
-            <FadeIn direction="left" delay={400}>
-              <div className="p-10 rounded-[3rem] border-2 border-dashed border-slate-200 flex flex-col items-center text-center">
-                <HeartPulse className="text-rose-500 mb-4 animate-pulse" size={40} />
-                <h4 className="text-xl font-black text-slate-800 mb-3">ارتباط با ما</h4>
-                <p className="text-sm text-slate-500 mb-6 leading-relaxed">
-                  ما از همکاری با تمامی پژوهشگران، دانشجویان و مدیران حوزه سلامت که دغدغه «کاربردی‌سازی دانش» را دارند، استقبال می‌کنیم.
-                </p>
-                <div className="flex flex-col gap-3 w-full max-w-xs">
-                  <a href="mailto:healcono@gmail.com" className="w-full px-6 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-600 transition-colors shadow-lg flex items-center justify-center gap-3">
-                    <Mail size={18} />
-                    healcono@gmail.com
-                  </a>
-                  <a href="https://instagram.com/healthcono" className="w-full px-6 py-4 bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-2xl font-bold hover:bg-emerald-100 transition-colors shadow-md flex items-center justify-center gap-3">
-                    <Instagram size={18} />
-                    @healthcono
-                  </a>
-                </div>
-              </div>
-            </FadeIn>
-          </div>
-
         </div>
 
       </div>

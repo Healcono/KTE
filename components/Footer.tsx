@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Mail, MapPin, BookOpen, Users, ArrowLeft, Instagram } from 'lucide-react';
+import { Mail, MapPin, BookOpen, Users, ArrowLeft } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Footer: React.FC = () => {
@@ -30,11 +30,8 @@ const Footer: React.FC = () => {
             </div>
           </motion.div>
           <p className="text-sm leading-8 text-slate-400 text-justify font-light">
-            مأموریت کارگروه ترجمان دانش دانشگاه تربیت مدرس (KTETMU)، پر کردن شکاف میان یافته‌های پژوهشی و لایه‌های سیاست‌گذاری و بالین است تا دانش تولید شده به تغییری مثبت در سلامت جامعه منجر شود.
+            مأموریت واحد ترجمان دانش دانشگاه تربیت مدرس (KTETMU)، پر کردن شکاف میان یافته‌های پژوهشی و لایه‌های سیاست‌گذاری و بالین است تا دانش تولید شده به تغییری مثبت در سلامت جامعه منجر شود.
           </p>
-          <div className="flex items-center gap-2 text-xs text-emerald-500 font-bold bg-emerald-900/20 p-3 rounded-xl border border-emerald-900/50 self-start">
-            <span>توسعه‌دهنده: دکتر فاطمه زارعی</span>
-          </div>
         </div>
 
         {/* Column 2: Quick Links */}
@@ -76,7 +73,7 @@ const Footer: React.FC = () => {
           </h4>
           <div className="space-y-5">
             <motion.a 
-              href="mailto:healcono@gmail.com" 
+              href="mailto:kte@modares.ac.ir" 
               className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group"
               whileHover={{ x: 5 }}
             >
@@ -85,7 +82,7 @@ const Footer: React.FC = () => {
               </div>
               <div className="flex flex-col">
                 <span className="text-xs text-slate-500">پست الکترونیک</span>
-                <span className="font-bold">healcono@gmail.com</span>
+                <span className="font-bold">kte@modares.ac.ir</span>
               </div>
             </motion.a>
 
@@ -94,11 +91,11 @@ const Footer: React.FC = () => {
               whileHover={{ x: 5 }}
             >
               <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-500 transition-all">
-                <Instagram size={18} />
+                <Users size={18} />
               </div>
               <div className="flex flex-col">
-                <span className="text-xs text-slate-500">شبکه‌های اجتماعی</span>
-                <span className="font-bold" dir="ltr">@healthcono</span>
+                <span className="text-xs text-slate-500">تلفن تماس</span>
+                <span className="font-bold" dir="ltr">021-82884546</span>
               </div>
             </motion.div>
 
@@ -106,7 +103,10 @@ const Footer: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 shrink-0">
                 <MapPin size={18} />
               </div>
-              <span className="text-xs leading-relaxed">تهران، دانشگاه تربیت مدرس، دانشکده علوم پزشکی</span>
+              <div className="flex flex-col gap-1">
+                <span className="text-xs leading-relaxed">تهران، دانشگاه تربیت مدرس،</span>
+                <span className="text-xs leading-relaxed">دانشکده علوم پزشکی</span>
+              </div>
             </div>
           </div>
         </div>
@@ -117,7 +117,7 @@ const Footer: React.FC = () => {
           Copyright © 2026 KTETMU - All Rights Reserved
         </p>
         <p className="text-[9px] text-slate-600 mt-2 font-medium">
-          تمامی حقوق مادی و معنوی این سامانه متعلق به کارگروه ترجمان دانش دانشگاه تربیت مدرس می‌باشد.
+          تمامی حقوق مادی و معنوی این سامانه متعلق به واحد ترجمان دانش دانشگاه تربیت مدرس می‌باشد.
         </p>
       </div>
     </footer>
