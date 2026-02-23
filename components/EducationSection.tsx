@@ -5,7 +5,7 @@ import FadeIn from './ui/FadeIn';
 import { 
   BookOpen, Target, Settings, ArrowLeft, 
   ChevronLeft, FileText, Share2, Bookmark,
-  CheckCircle2, Info, ExternalLink, Mic, Zap,
+  CheckCircle2, Info, ExternalLink, Mic, Zap, Clock,
   Users, Layout, MessageSquare, PenTool, Video, Globe, Smartphone, MousePointer2,
   GraduationCap
 } from 'lucide-react';
@@ -496,6 +496,319 @@ const EducationSection: React.FC = () => {
                 </tbody>
               </table>
             </div>
+          </section>
+        </div>
+      )
+    },
+    {
+      id: 'content-toolkit',
+      title: 'قالب استخراج پیام کلیدی (مدل 1:3:25)',
+      category: 'ابزارها',
+      date: 'اردیبهشت ۱۴۰۳',
+      icon: Zap,
+      summary: 'مدل ۱:۳:۲۵ یک ساختار استاندارد برای خلاصه‌سازی گزارش‌های پژوهشی است که توسط بنیاد پژوهش‌های سلامت کانادا ابداع شده است.',
+      content: (
+        <div className="space-y-8 text-slate-700 leading-loose text-justify">
+          <div className="bg-emerald-50 border-r-4 border-emerald-500 p-6 rounded-l-xl">
+            <h3 className="text-xl font-bold text-emerald-800 mb-2">مدل ۱:۳:۲۵؛ هنر انتقال پیام علمی به زبان تصمیم‌سازان</h3>
+            <p className="text-slate-600">
+              در دنیای امروز، مشکل کمبود اطلاعات نیست؛ بلکه انفجار اطلاعات است. مدیران و سیاست‌گذاران زمان کافی برای مطالعه صدها صفحه گزارش پژوهشی را ندارند. «بنیاد پژوهش‌های سلامت کانادا» (CHSRF) که امروزه با نام CFHI شناخته می‌شود، برای حل این چالش، فرمول طلایی ۱:۳:۲۵ را ابداع کرد. این مدل، ساختاری سلسله‌مراتبی برای بسته‌بندی اطلاعات است تا اطمینان حاصل شود که پیام کلیدی پژوهش، بدون از دست رفتن دقت علمی، به گوش مخاطب می‌رسد.
+            </p>
+          </div>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۱</span>
+              ساختار سه‌گانه مدل ۱:۳:۲۵
+            </h3>
+            <p className="mb-6">این مدل گزارش نهایی پژوهش را به سه بخش مجزا اما مرتبط تقسیم می‌کند:</p>
+            
+            <div className="space-y-6">
+              <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <h4 className="text-lg font-bold text-emerald-700 mb-2">۱. یک پیام کلیدی در یک خط (One Page, One Line)</h4>
+                <p className="text-sm text-slate-600 mb-4">
+                  این بخش، "تِم" اصلی پژوهش است. در این لایه، شما باید بتوانید عصاره تمام پژوهش خود را در قالب یک یا دو جمله شفاف و ترغیب‌کننده بیان کنید. این پیام باید به سوال «خب که چه؟» (So what?) پاسخ دهد.
+                </p>
+                <div className="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                  <span className="font-bold text-xs text-slate-500 block mb-1">هدف:</span>
+                  <p className="text-sm font-medium text-slate-800">جلب توجه آنی و انتقال نتیجه نهایی.</p>
+                </div>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <h4 className="text-lg font-bold text-emerald-700 mb-2">۲. سه نکته کلیدی در یک صفحه (Three Pages or Three Points)</h4>
+                <p className="text-sm text-slate-600 mb-4">
+                  در این سطح، شما حدود ۳ تا ۶ نکته اصلی که از شواهد استخراج شده‌اند را در حداکثر یک صفحه ارائه می‌دهید. این بخش شامل یافته‌های محوری، توصیه‌ها و پیامدهای اجرایی است.
+                </p>
+                <div className="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                  <span className="font-bold text-xs text-slate-500 block mb-1">هدف:</span>
+                  <p className="text-sm font-medium text-slate-800">ارائه استدلال‌های لازم برای مدیرانی که می‌خواهند بدانند «چرا» و «چگونه».</p>
+                </div>
+              </div>
+
+              <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                <h4 className="text-lg font-bold text-emerald-700 mb-2">۳. گزارش کامل در ۲۵ صفحه (Twenty-Five Pages)</h4>
+                <p className="text-sm text-slate-600 mb-4">
+                  این بدنه اصلی گزارش علمی شماست. شامل متدولوژی (روش تحقیق)، بررسی ادبیات، تحلیل داده‌ها، جداول آماری و جزئیات دقیق یافته‌ها.
+                </p>
+                <div className="bg-slate-50 p-3 rounded-lg border border-slate-100">
+                  <span className="font-bold text-xs text-slate-500 block mb-1">هدف:</span>
+                  <p className="text-sm font-medium text-slate-800">اثبات اعتبار علمی و فراهم کردن منبع برای متخصصانی که نیاز به بررسی دقیق جزئیات دارند.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۲</span>
+              چرا این مدل موثر است؟ (تحلیل علمی)
+            </h3>
+            <p className="text-slate-600 bg-blue-50 p-4 rounded-xl border border-blue-100">
+              از منظر روانشناسی شناختی، این مدل با «بار شناختی» (Cognitive Load) مقابله می‌کند. با ارائه اطلاعات در لایه‌های مختلف، مغز مخاطب ابتدا چارچوب کلی را دریافت کرده و سپس در صورت نیاز، به سراغ جزئیات می‌رود. این روش باعث افزایش «نرخ جذب دانش» در سازمان‌ها می‌شود.
+            </p>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۳</span>
+              مثال کاربردی: کاهش نرخ بازگشت مجدد بیماران به بیمارستان
+            </h3>
+            <p className="mb-4">فرض کنید پژوهشی درباره تاثیر مراقبت‌های پس از ترخیص بر سلامت بیماران قلبی انجام داده‌اید. گزارش شما با مدل ۱:۳:۲۵ به این صورت ارائه می‌شود:</p>
+            
+            <div className="space-y-4">
+              <div className="flex gap-4 items-start">
+                <div className="w-24 shrink-0 font-bold text-emerald-600 text-sm bg-emerald-50 px-2 py-1 rounded text-center">سطح ۱</div>
+                <p className="text-sm font-bold text-slate-800">"ارائه مشاوره تلفنی ۴۸ ساعت پس از ترخیص، نرخ بستری مجدد بیماران قلبی را تا ۲۰٪ کاهش می‌دهد."</p>
+              </div>
+              
+              <div className="flex gap-4 items-start">
+                <div className="w-24 shrink-0 font-bold text-emerald-600 text-sm bg-emerald-50 px-2 py-1 rounded text-center">سطح ۳</div>
+                <ul className="text-sm text-slate-700 list-disc list-inside space-y-1">
+                  <li>بیشترین ریسک بازگشت در ۳ روز اول پس از ترخیص است.</li>
+                  <li>آموزش رژیم غذایی و دارویی در تماس تلفنی، خطاهای دارویی بیماران را به حداقل می‌رساند.</li>
+                  <li>هزینه اجرای این طرح ۱۰ برابر کمتر از هزینه بستری مجدد یک بیمار است.</li>
+                </ul>
+              </div>
+
+              <div className="flex gap-4 items-start">
+                <div className="w-24 shrink-0 font-bold text-emerald-600 text-sm bg-emerald-50 px-2 py-1 rounded text-center">سطح ۲۵</div>
+                <p className="text-sm text-slate-600">تحلیل آماری روی ۱۰۰۰ بیمار، متغیرهای کنترل، مقایسه گروه‌های گواه و آزمایش، و جداول رگرسیون.</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۴</span>
+              مزایای پیاده‌سازی در پروژه‌های دانشگاهی و صنعتی
+            </h3>
+            <div className="grid md:grid-cols-3 gap-4">
+              <div className="p-4 border border-slate-100 rounded-xl bg-white text-center">
+                <Target className="mx-auto text-emerald-500 mb-2" size={24} />
+                <h4 className="font-bold text-sm mb-1">افزایش تاثیرگذاری</h4>
+                <p className="text-xs text-slate-500">وقتی پیام شما شفاف باشد، احتمال تبدیل شدن پژوهش به «سیاست اجرایی» بیشتر می‌شود.</p>
+              </div>
+              <div className="p-4 border border-slate-100 rounded-xl bg-white text-center">
+                <Clock className="mx-auto text-emerald-500 mb-2" size={24} />
+                <h4 className="font-bold text-sm mb-1">صرفه‌جویی در زمان</h4>
+                <p className="text-xs text-slate-500">مخاطب در ۳۰ ثانیه اول می‌فهمد که گزارش درباره چیست.</p>
+              </div>
+              <div className="p-4 border border-slate-100 rounded-xl bg-white text-center">
+                <Users className="mx-auto text-emerald-500 mb-2" size={24} />
+                <h4 className="font-bold text-sm mb-1">تخصص‌گرایی</h4>
+                <p className="text-xs text-slate-500">اجازه می‌دهد هر مخاطب (از وزیر تا یک دانشجو) به سطح مورد نیاز خود دسترسی پیدا کند.</p>
+              </div>
+            </div>
+          </section>
+
+          <section className="bg-emerald-950 text-white p-6 rounded-[2rem]">
+            <h5 className="text-xs font-bold text-emerald-400 mb-4 uppercase tracking-widest">منابع پیشنهادی برای مطالعه بیشتر:</h5>
+            <ul className="space-y-3 text-xs text-slate-300" dir="ltr">
+              <li className="flex items-start gap-2">
+                <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
+                Canadian Foundation for Healthcare Improvement (CFHI)
+              </li>
+              <li className="flex items-start gap-2">
+                <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
+                World Health Organization (WHO): راهنمای "Evidence-Informed Policy-making"
+              </li>
+              <li className="flex items-start gap-2">
+                <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
+                Lomas, J. (2000). Using 'linkage and exchange' to move research into policy at the Canadian Health Services Research Foundation. Health Affairs.
+              </li>
+            </ul>
+          </section>
+        </div>
+      )
+    },
+    {
+      id: 'mendelow-matrix',
+      title: 'ماتریس قدرت-علاقه؛ قطب‌نمای مدیریت ذینفعان (مدل مندلو)',
+      category: 'ابزارها',
+      date: 'خرداد ۱۴۰۳',
+      icon: Target,
+      summary: 'در هر پروژه یا سازمان، افرادی وجود دارند که می‌توانند بر موفقیت یا شکست آن تأثیر بگذارند. ماتریس مندلو راهکاری هوشمندانه برای دسته‌بندی ذینفعان است.',
+      content: (
+        <div className="space-y-8 text-slate-700 leading-loose text-justify">
+          <div className="bg-emerald-50 border-r-4 border-emerald-500 p-6 rounded-l-xl">
+            <h3 className="text-xl font-bold text-emerald-800 mb-2">مدیریت ذینفعان با مدل مندلو</h3>
+            <p className="text-slate-600">
+              در هر پروژه یا سازمان، افرادی وجود دارند که می‌توانند بر موفقیت یا شکست آن تأثیر بگذارند. اما سوال اینجاست: وقت و انرژی محدود مدیر را باید صرف چه کسانی کرد؟ «آبری ال. مندلو» (Aubrey L. Mendelow) با ارائه این ماتریس، راهکاری هوشمندانه برای دسته‌بندی ذینفعان بر اساس دو ویژگی حیاتی ارائه داد.
+            </p>
+          </div>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۱</span>
+              دو ویژگی حیاتی ذینفعان
+            </h3>
+            <div className="grid md:grid-cols-2 gap-4">
+              <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                <h4 className="font-bold text-emerald-700 mb-1">۱. قدرت (Power)</h4>
+                <p className="text-sm text-slate-600">میزان توانایی ذینفع در متوقف کردن یا پیش بردن پروژه.</p>
+              </div>
+              <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm">
+                <h4 className="font-bold text-emerald-700 mb-1">۲. علاقه (Interest)</h4>
+                <p className="text-sm text-slate-600">میزان تمایل یا حساسیت ذینفع نسبت به خروجی‌ها و نتایج پروژه.</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۲</span>
+              تحلیل چهار ربع ماتریس مندلو
+            </h3>
+            <p className="mb-6">با ترکیب این دو شاخص، چهار گروه اصلی ایجاد می‌شود که برای هر کدام باید استراتژی متفاوتی اتخاذ کرد:</p>
+            
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-rose-50 border border-rose-100 rounded-2xl p-5 relative overflow-hidden">
+                <div className="absolute top-0 right-0 bg-rose-200 text-rose-800 text-[10px] font-bold px-2 py-1 rounded-bl-lg">قدرت بالا / علاقه بالا</div>
+                <h4 className="font-bold text-rose-800 mt-4 mb-2">بازیگران کلیدی (Key Players)</h4>
+                <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+                  این افراد مهم‌ترین متحدان یا خطرناک‌ترین منتقدان شما هستند. آن‌ها هم قدرت تصمیم‌گیری دارند و هم مستقیماً از نتایج متأثر می‌شوند.
+                </p>
+                <div className="bg-white/60 p-2 rounded-lg">
+                  <span className="font-bold text-xs text-rose-700 block">استراتژی: تعامل نزدیک (Manage Closely)</span>
+                  <p className="text-[10px] text-slate-500">مشارکت در تمام مراحل و جلب رضایت کامل.</p>
+                </div>
+              </div>
+
+              <div className="bg-orange-50 border border-orange-100 rounded-2xl p-5 relative overflow-hidden">
+                <div className="absolute top-0 right-0 bg-orange-200 text-orange-800 text-[10px] font-bold px-2 py-1 rounded-bl-lg">قدرت بالا / علاقه پایین</div>
+                <h4 className="font-bold text-orange-800 mt-4 mb-2">راضی نگه داشتن (Keep Satisfied)</h4>
+                <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+                  قدرت تأثیرگذاری زیادی دارند اما درگیر جزئیات نیستند. اگر نادیده گرفته شوند، ممکن است خطرناک شوند.
+                </p>
+                <div className="bg-white/60 p-2 rounded-lg">
+                  <span className="font-bold text-xs text-orange-700 block">استراتژی: راضی نگه داشتن</span>
+                  <p className="text-[10px] text-slate-500">ارائه اطلاعات کافی برای جلوگیری از غافلگیری، بدون خسته کردن با جزئیات.</p>
+                </div>
+              </div>
+
+              <div className="bg-blue-50 border border-blue-100 rounded-2xl p-5 relative overflow-hidden">
+                <div className="absolute top-0 right-0 bg-blue-200 text-blue-800 text-[10px] font-bold px-2 py-1 rounded-bl-lg">قدرت پایین / علاقه بالا</div>
+                <h4 className="font-bold text-blue-800 mt-4 mb-2">مطلع نگه داشتن (Keep Informed)</h4>
+                <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+                  قدرت اجرایی ندارند اما پیگیر هستند (مثل کاربران نهایی). می‌توانند حامیان معنوی باشند یا لابی‌گری کنند.
+                </p>
+                <div className="bg-white/60 p-2 rounded-lg">
+                  <span className="font-bold text-xs text-blue-700 block">استراتژی: مطلع نگه داشتن</span>
+                  <p className="text-[10px] text-slate-500">ارسال خبرنامه و برگزاری جلسات برای حس مشارکت.</p>
+                </div>
+              </div>
+
+              <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 relative overflow-hidden">
+                <div className="absolute top-0 right-0 bg-slate-200 text-slate-700 text-[10px] font-bold px-2 py-1 rounded-bl-lg">قدرت پایین / علاقه پایین</div>
+                <h4 className="font-bold text-slate-700 mt-4 mb-2">حداقل تلاش (Minimal Effort)</h4>
+                <p className="text-xs text-slate-600 mb-3 leading-relaxed">
+                  کمترین تأثیر و کمترین حساسیت را دارند.
+                </p>
+                <div className="bg-white/60 p-2 rounded-lg">
+                  <span className="font-bold text-xs text-slate-600 block">استراتژی: نظارت (Monitor)</span>
+                  <p className="text-[10px] text-slate-500">رصد وضعیت برای تغییر احتمالی استراتژی در آینده.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۳</span>
+              مثال کاربردی: راه‌اندازی سامانه سلامت هوشمند
+            </h3>
+            <p className="mb-4">فرض کنید می‌خواهید اپلیکیشن جامع سلامت الکترونیک را در یک منطقه پیاده‌سازی کنید. دسته‌بندی ذینفعان:</p>
+            <ul className="space-y-3">
+              <li className="flex gap-3 items-start bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                <div className="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></div>
+                <div>
+                  <span className="font-bold text-slate-800 text-sm">وزارت بهداشت (قدرت بالا / علاقه بالا):</span>
+                  <p className="text-xs text-slate-600 mt-1">بودجه و مجوز دست آن‌هاست. باید در تمام جلسات طراحی حضور داشته باشند.</p>
+                </div>
+              </li>
+              <li className="flex gap-3 items-start bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                <div className="w-2 h-2 rounded-full bg-orange-500 mt-2 shrink-0"></div>
+                <div>
+                  <span className="font-bold text-slate-800 text-sm">نهادهای نظارتی (قدرت بالا / علاقه پایین):</span>
+                  <p className="text-xs text-slate-600 mt-1">فقط می‌خواهند قوانین رعایت شود. ارسال گزارش‌های دوره‌ای کافی است.</p>
+                </div>
+              </li>
+              <li className="flex gap-3 items-start bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                <div className="w-2 h-2 rounded-full bg-blue-500 mt-2 shrink-0"></div>
+                <div>
+                  <span className="font-bold text-slate-800 text-sm">بیماران و پرستاران (قدرت پایین / علاقه بالا):</span>
+                  <p className="text-xs text-slate-600 mt-1">استفاده‌کنندگان اصلی هستند. باید با نظرسنجی و آموزش همراه شوند.</p>
+                </div>
+              </li>
+              <li className="flex gap-3 items-start bg-white p-3 rounded-xl border border-slate-100 shadow-sm">
+                <div className="w-2 h-2 rounded-full bg-slate-400 mt-2 shrink-0"></div>
+                <div>
+                  <span className="font-bold text-slate-800 text-sm">تأمین‌کنندگان لوازم اداری (قدرت پایین / علاقه پایین):</span>
+                  <p className="text-xs text-slate-600 mt-1">صرفاً رصد می‌شوند تا در صورت نیاز تماس گرفته شود.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۴</span>
+              چرا باید از این ابزار استفاده کرد؟
+            </h3>
+            <div className="bg-emerald-50 p-6 rounded-2xl border border-emerald-100">
+              <p className="text-slate-700 text-sm leading-loose mb-4">
+                تحقیقات علمی نشان می‌دهد که اکثر شکست‌های پروژه‌های بزرگ نه به دلیل نقص فنی، بلکه به دلیل عدم مدیریت صحیح انتظارات ذینفعان رخ می‌دهد. ماتریس مندلو به مدیران کمک می‌کند تا:
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="bg-white p-3 rounded-xl text-center shadow-sm">
+                  <span className="text-emerald-600 font-bold text-sm block mb-1">توزیع منابع</span>
+                  <span className="text-[10px] text-slate-500">زمان و بودجه</span>
+                </div>
+                <div className="bg-white p-3 rounded-xl text-center shadow-sm">
+                  <span className="text-emerald-600 font-bold text-sm block mb-1">پیشگیری</span>
+                  <span className="text-[10px] text-slate-500">از مقاومت‌های احتمالی</span>
+                </div>
+                <div className="bg-white p-3 rounded-xl text-center shadow-sm">
+                  <span className="text-emerald-600 font-bold text-sm block mb-1">بهینه‌سازی</span>
+                  <span className="text-[10px] text-slate-500">ارتباطات سازمانی</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="bg-emerald-950 text-white p-6 rounded-[2rem]">
+            <h5 className="text-xs font-bold text-emerald-400 mb-4 uppercase tracking-widest">منابع برای مطالعه بیشتر:</h5>
+            <ul className="space-y-3 text-xs text-slate-300" dir="ltr">
+              <li className="flex items-start gap-2">
+                <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
+                Mendelow, A.L. (1981). "Environmental Scanning: The Termination of the Form". Proceedings of the International Conference on Information Systems.
+              </li>
+              <li className="flex items-start gap-2">
+                <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
+                Johnson, G., Scholes, K. and Whittington, R. (2008) Exploring Corporate Strategy: Text and Cases. 8th Edition, Prentice Hall, Harlow.
+              </li>
+            </ul>
           </section>
         </div>
       )
