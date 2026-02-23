@@ -5,7 +5,7 @@ import FadeIn from './ui/FadeIn';
 import { 
   BookOpen, Target, Settings, ArrowLeft, 
   ChevronLeft, FileText, Share2, Bookmark,
-  CheckCircle2, Info, ExternalLink, Mic, Zap, Clock,
+  CheckCircle2, Info, ExternalLink, Mic, Zap, Clock, PieChart,
   Users, Layout, MessageSquare, PenTool, Video, Globe, Smartphone, MousePointer2,
   GraduationCap
 } from 'lucide-react';
@@ -807,6 +807,176 @@ const EducationSection: React.FC = () => {
               <li className="flex items-start gap-2">
                 <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
                 Johnson, G., Scholes, K. and Whittington, R. (2008) Exploring Corporate Strategy: Text and Cases. 8th Edition, Prentice Hall, Harlow.
+              </li>
+            </ul>
+          </section>
+        </div>
+      )
+    },
+    {
+      id: 'visualizing-evidence',
+      title: 'بصری‌سازی شواهد؛ هنر تبدیل داده به دانش (Visualizing Evidence)',
+      category: 'مهارت‌ها',
+      date: 'تیر ۱۴۰۳',
+      icon: PieChart,
+      summary: 'بصری‌سازی شواهد تنها به معنای «زیباسازی» داده‌ها نیست، بلکه فرآیندی علمی برای کاهش بار ذهنی مخاطب و افزایش سرعت انتقال پیام است.',
+      content: (
+        <div className="space-y-8 text-slate-700 leading-loose text-justify">
+          <div className="bg-emerald-50 border-r-4 border-emerald-500 p-6 rounded-l-xl">
+            <h3 className="text-xl font-bold text-emerald-800 mb-2">بصری‌سازی شواهد؛ فراتر از زیبایی</h3>
+            <p className="text-slate-600">
+              بصری‌سازی شواهد تنها به معنای «زیباسازی» داده‌ها نیست، بلکه فرآیندی علمی برای کاهش بار ذهنی مخاطب و افزایش سرعت انتقال پیام است. طبق استانداردهای انجمن پیشرفت علوم آمریکا (AAAS)، یک اینفوگرافیک علمی موفق باید بتواند شواهد پیچیده را به گونه‌ای نمایش دهد که حتی برای مخاطب غیرمتخصص نیز در کمترین زمان ممکن قابل درک باشد.
+            </p>
+          </div>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۱</span>
+              اصول بنیادین علمی در طراحی بصری
+            </h3>
+            <p className="mb-6">برای اینکه یک نمودار یا اینفوگرافیک از نظر علمی معتبر و از نظر شناختی موثر باشد، رعایت سه اصل زیر الزامی است:</p>
+            
+            <div className="space-y-4">
+              <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+                <h4 className="font-bold text-emerald-700 mb-2 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  ۱. نظریه رمزگذاری دوگانه (Dual Coding Theory)
+                </h4>
+                <p className="text-sm text-slate-600 mb-3">
+                  این نظریه بیان می‌کند که مغز اطلاعات را از دو کانال مجزا (تصویری و کلامی) دریافت می‌کند. وقتی متن و تصویر با هم ترکیب می‌شوند، یادگیری و یادآوری به شدت افزایش می‌یابد.
+                </p>
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  <span className="font-bold text-xs text-slate-500 block mb-1">کاربرد:</span>
+                  <p className="text-xs text-slate-700">به جای نوشتن یک پاراگراف طولانی درباره "رشد جمعیت"، از یک نمودار خطی در کنار یک جمله کوتاه و کلیدی استفاده کنید.</p>
+                </div>
+              </div>
+
+              <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+                <h4 className="font-bold text-emerald-700 mb-2 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  ۲. سلسله‌مراتب بصری (Visual Hierarchy)
+                </h4>
+                <p className="text-sm text-slate-600 mb-3">
+                  چشم انسان به صورت ناخودآگاه ابتدا به عناصر بزرگتر، پررنگ‌تر و بالاتر نگاه می‌کند.
+                </p>
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  <span className="font-bold text-xs text-slate-500 block mb-1">کاربرد:</span>
+                  <p className="text-xs text-slate-700">مهم‌ترین یافته پژوهش خود را با بزرگترین فونت یا درخشان‌ترین رنگ در مرکز یا بالای صفحه قرار دهید. اطلاعات حاشیه‌ای و متدولوژی را در ابعاد کوچکتر ارائه دهید.</p>
+                </div>
+              </div>
+
+              <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
+                <h4 className="font-bold text-emerald-700 mb-2 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  ۳. ساده‌سازی و حذف «نویز» (Signal-to-Noise Ratio)
+                </h4>
+                <p className="text-sm text-slate-600 mb-3">
+                  در نمودارهای علمی، هر عنصری که به درک داده کمک نمی‌کند (مانند سایه‌های سه‌بعدی اضافه، رنگ‌های بیش از حد و خطوط شبکه شلوغ) باید حذف شود.
+                </p>
+                <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                  <span className="font-bold text-xs text-slate-500 block mb-1">کاربرد:</span>
+                  <p className="text-xs text-slate-700">از اصل «کمتر، بیشتر است» (Less is More) پیروی کنید تا سیگنال اصلی (داده) در میان نویزهای گرافیکی گم نشود.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۲</span>
+              مراحل گام‌به‌گام طراحی یک اینفوگرافیک علمی موثر
+            </h3>
+            <div className="grid md:grid-cols-3 gap-4">
+              <div className="p-4 bg-indigo-50 rounded-2xl border border-indigo-100 text-center">
+                <div className="w-8 h-8 bg-indigo-200 rounded-full flex items-center justify-center mx-auto mb-3 text-indigo-800 font-black text-sm">1</div>
+                <h4 className="font-bold text-indigo-900 text-sm mb-2">تعریف پیام واحد</h4>
+                <p className="text-xs text-indigo-700">بر اساس مدل ۱:۳:۲۵، ابتدا مشخص کنید «پیام یک‌خطی» شما چیست.</p>
+              </div>
+              <div className="p-4 bg-purple-50 rounded-2xl border border-purple-100 text-center">
+                <div className="w-8 h-8 bg-purple-200 rounded-full flex items-center justify-center mx-auto mb-3 text-purple-800 font-black text-sm">2</div>
+                <h4 className="font-bold text-purple-900 text-sm mb-2">انتخاب نمودار صحیح</h4>
+                <p className="text-xs text-purple-700">برای مقایسه «میله‌ای»، برای روند «خطی» و برای سهم از کل «دایره‌ای» (با احتیاط).</p>
+              </div>
+              <div className="p-4 bg-rose-50 rounded-2xl border border-rose-100 text-center">
+                <div className="w-8 h-8 bg-rose-200 rounded-full flex items-center justify-center mx-auto mb-3 text-rose-800 font-black text-sm">3</div>
+                <h4 className="font-bold text-rose-900 text-sm mb-2">داستان‌سرایی با داده</h4>
+                <p className="text-xs text-rose-700">مخاطب را از یک نقطه شروع (مشکل) به نقطه پایان (راه حل) هدایت کنید.</p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۳</span>
+              مثال کاربردی: نمایش تاثیر واکسیناسیون بر سلامت عمومی
+            </h3>
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+              <p className="mb-4 text-sm text-slate-600">به جای انتشار یک جدول آماری خشک، یک اینفوگرافیک علمی به این شکل طراحی می‌شود:</p>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <Layout className="text-emerald-500" size={20} />
+                    <span className="font-bold text-sm text-slate-800">بخش بصری:</span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg">
+                    یک نقشه حرارتی (Heat Map) که نشان می‌دهد با شروع واکسیناسیون، نقاط قرمز (بیماری) به نقاط سبز (سلامت) تبدیل می‌شوند.
+                  </p>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-3">
+                    <FileText className="text-emerald-500" size={20} />
+                    <span className="font-bold text-sm text-slate-800">بخش متنی:</span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg">
+                    جمله‌ای کوتاه مانند «کاهش ۹۰ درصدی موارد ابتلا پس از اجرای طرح».
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4 pt-4 border-t border-slate-100 flex items-center gap-2 text-emerald-700 font-bold text-xs">
+                <Clock size={16} />
+                نتیجه: مخاطب در کمتر از ۵ ثانیه متوجه «اثربخشی» مداخله می‌شود.
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+              <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۴</span>
+              چرا AAAS بر بصری‌سازی تاکید دارد؟
+            </h3>
+            <div className="bg-emerald-950 text-white p-6 rounded-2xl">
+              <p className="text-sm mb-4 italic text-emerald-200">انجمن پیشرفت علوم آمریکا معتقد است که «داده‌ای که دیده نشود، وجود ندارد».</p>
+              <ul className="space-y-3 text-xs text-slate-300">
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+                  افزایش استناد (Citation) به مقالات علمی می‌شود.
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+                  اعتماد عمومی به علم را از طریق شفاف‌سازی فرآیندها جلب می‌کند.
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+                  تصمیم‌گیری‌های سیاسی را بر پایه شواهدِ ملموس سرعت می‌بخشد.
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section className="bg-slate-50 p-6 rounded-[2rem] border border-slate-200">
+            <h5 className="text-xs font-bold text-slate-500 mb-4 uppercase tracking-widest">منابع برای مطالعه بیشتر:</h5>
+            <ul className="space-y-3 text-xs text-slate-600" dir="ltr">
+              <li className="flex items-start gap-2">
+                <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
+                AAAS Communication Toolkit
+              </li>
+              <li className="flex items-start gap-2">
+                <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
+                Tufte, E. R. (2001). The Visual Display of Quantitative Information.
+              </li>
+              <li className="flex items-start gap-2">
+                <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
+                Knaflic, C. N. (2015). Storytelling with Data.
               </li>
             </ul>
           </section>
