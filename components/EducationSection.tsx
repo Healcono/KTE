@@ -5,7 +5,7 @@ import FadeIn from './ui/FadeIn';
 import { 
   BookOpen, Target, Settings, ArrowLeft, 
   ChevronLeft, FileText, Share2, Bookmark,
-  CheckCircle2, Info, ExternalLink, Mic, Eye, Zap,
+  CheckCircle2, Info, ExternalLink, Mic, Zap,
   Users, Layout, MessageSquare, PenTool, Video, Globe, Smartphone, MousePointer2,
   GraduationCap
 } from 'lucide-react';
@@ -200,7 +200,7 @@ const EducationSection: React.FC = () => {
             <p className="text-sm leading-relaxed mb-6">
               ترجمه و تبادل دانش (KTE) حلقه مفقوده در زنجیره ارزش پژوهش‌های سلامت است. گذار از «پژوهش برای پژوهش» به سمت «پژوهش برای تاثیرگذاری»، نیازمند تغییر پارادایم در دانشگاه‌ها و سازمان‌های بهداشتی است تا شواهد علمی به جای بایگانی شدن در کتابخانه‌ها، به ابزاری برای نجات جان انسان‌ها تبدیل شوند.
             </p>
-            <div className="bg-slate-900 text-white p-6 rounded-[2rem]">
+            <div className="bg-emerald-950 text-white p-6 rounded-[2rem]">
                <h5 className="text-xs font-bold text-emerald-400 mb-3 uppercase tracking-widest">منابع پیشنهادی برای مطالعه:</h5>
                <ul className="space-y-2 text-[11px] text-slate-300">
                  <li className="flex items-center gap-2">
@@ -226,7 +226,7 @@ const EducationSection: React.FC = () => {
       summary: 'در ادبیات علوم سلامت، اصطلاحی به نام دره مرگ وجود دارد؛ نقطه‌ای که نتایج درخشان پژوهش‌ها در کتابخانه‌ها دفن می‌شوند.',
       content: (
         <div className="space-y-10 text-slate-700 leading-loose text-justify">
-          <div className="p-6 bg-slate-900 text-white rounded-[2rem] flex flex-col md:flex-row gap-6 items-center">
+          <div className="p-6 bg-emerald-950 text-white rounded-[2rem] flex flex-col md:flex-row gap-6 items-center">
             <div className="w-16 h-16 bg-emerald-500 rounded-2xl flex items-center justify-center shrink-0">
               <Info className="w-8 h-8 text-white" />
             </div>
@@ -322,7 +322,7 @@ const EducationSection: React.FC = () => {
             </h3>
             <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
               <table className="w-full text-sm">
-                <thead className="bg-slate-900 text-white">
+                <thead className="bg-emerald-950 text-white">
                   <tr>
                     <th className="p-4 text-right font-bold">سوال ارزیابی</th>
                     <th className="p-4 text-center font-bold">وضعیت</th>
@@ -468,7 +468,7 @@ const EducationSection: React.FC = () => {
             </div>
           </section>
 
-          <section className="bg-slate-900 text-white p-8 rounded-[3rem]">
+          <section className="bg-emerald-950 text-white p-8 rounded-[3rem]">
             <h3 className="text-xl font-bold mb-6 text-emerald-400">جدول انتخاب ابزار بر اساس محصول دانش</h3>
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-right">
@@ -564,7 +564,7 @@ const EducationSection: React.FC = () => {
           </button>
 
           <div className="bg-white rounded-[3rem] shadow-2xl border border-slate-100 overflow-hidden">
-            <div className="bg-slate-900 p-12 text-white relative">
+            <div className="bg-emerald-950 p-12 text-white relative">
               <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl"></div>
               <div className="relative z-10">
                 <span className="inline-block px-4 py-1.5 bg-emerald-600 text-white rounded-full text-[10px] font-black mb-6 uppercase tracking-widest">

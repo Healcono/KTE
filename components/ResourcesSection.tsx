@@ -1,7 +1,7 @@
 
 import React from 'react';
 import FadeIn from './ui/FadeIn';
-import { Book, FileText, Library, ExternalLink, ArrowLeft } from 'lucide-react';
+import { Book, FileText, Library, ArrowLeft } from 'lucide-react';
 
 interface Resource {
   id: number;

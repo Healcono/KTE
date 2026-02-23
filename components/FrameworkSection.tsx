@@ -3,7 +3,7 @@ import React, { useState, useMemo } from 'react';
 import FadeIn from './ui/FadeIn';
 import { 
   CheckCircle2, Info, Lightbulb, ArrowLeft, 
-  Zap, Target, RotateCcw, Printer, Download
+  Zap, Target, RotateCcw, Printer
 } from 'lucide-react';
 
 interface Option {
@@ -220,7 +220,7 @@ const FrameworkSection: React.FC = () => {
             <div className="bg-white rounded-[2.5rem] shadow-2xl shadow-slate-200 border border-slate-100 overflow-hidden print:border-none print:shadow-none">
               
               {/* Panel Header */}
-              <div className="bg-slate-900 p-8 text-white flex justify-between items-center">
+              <div className="bg-emerald-950 p-8 text-white flex justify-between items-center">
                 <div>
                   <h3 className="text-xl font-bold flex items-center gap-2">
                     <CheckCircle2 className="text-emerald-400" />

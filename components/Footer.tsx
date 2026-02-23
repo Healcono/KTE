@@ -1,6 +1,7 @@
 
 import React from 'react';
-import { Mail, MapPin, Linkedin, Send, BookOpen, Users, ArrowLeft, Instagram } from 'lucide-react';
+import { Mail, MapPin, BookOpen, Users, ArrowLeft, Instagram } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 const Footer: React.FC = () => {
   return (
@@ -13,7 +14,12 @@ const Footer: React.FC = () => {
         
         {/* Column 1: About KTETMU */}
         <div className="flex flex-col gap-8">
-          <div className="flex items-center gap-4">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="flex items-center gap-4"
+          >
             <div className="relative w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-emerald-900/20">
               <BookOpen size={20} className="absolute translate-y-[-2px]" />
               <Users size={14} className="absolute translate-y-[8px]" />
@@ -22,7 +28,7 @@ const Footer: React.FC = () => {
               <span className="text-2xl font-black text-white leading-none tracking-tight">KTETMU</span>
               <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-[0.2em] mt-1">Knowledge Translation</span>
             </div>
-          </div>
+          </motion.div>
           <p className="text-sm leading-8 text-slate-400 text-justify font-light">
             مأموریت کارگروه ترجمان دانش دانشگاه تربیت مدرس (KTETMU)، پر کردن شکاف میان یافته‌های پژوهشی و لایه‌های سیاست‌گذاری و بالین است تا دانش تولید شده به تغییری مثبت در سلامت جامعه منجر شود.
           </p>
@@ -43,8 +49,13 @@ const Footer: React.FC = () => {
               { name: 'پروژه‌های اجرایی', href: '#projects' },
               { name: 'منابع و کتابخانه', href: '#library' },
               { name: 'کارگاه‌های آموزشی', href: '#workshops' }
-            ].map((link) => (
-              <li key={link.name}>
+            ].map((link, i) => (
+              <motion.li 
+                key={link.name}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.1 }}
+              >
                 <a 
                   href={link.href} 
                   className="group flex items-center gap-2 text-sm text-slate-400 hover:text-emerald-400 transition-all duration-300"
@@ -52,7 +63,7 @@ const Footer: React.FC = () => {
                   <ArrowLeft size={14} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
                   {link.name}
                 </a>
-              </li>
+              </motion.li>
             ))}
           </ul>
         </div>
@@ -64,7 +75,11 @@ const Footer: React.FC = () => {
             ارتباط با ما
           </h4>
           <div className="space-y-5">
-            <a href="mailto:healcono@gmail.com" className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group">
+            <motion.a 
+              href="mailto:healcono@gmail.com" 
+              className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group"
+              whileHover={{ x: 5 }}
+            >
               <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-500 transition-all">
                 <Mail size={18} />
               </div>
@@ -72,9 +87,12 @@ const Footer: React.FC = () => {
                 <span className="text-xs text-slate-500">پست الکترونیک</span>
                 <span className="font-bold">healcono@gmail.com</span>
               </div>
-            </a>
+            </motion.a>
 
-            <div className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group">
+            <motion.div 
+              className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group"
+              whileHover={{ x: 5 }}
+            >
               <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-500 transition-all">
                 <Instagram size={18} />
               </div>
@@ -82,14 +100,14 @@ const Footer: React.FC = () => {
                 <span className="text-xs text-slate-500">شبکه‌های اجتماعی</span>
                 <span className="font-bold" dir="ltr">@healthcono</span>
               </div>
-            </div>
+            </motion.div>
 
-            <p className="text-sm flex items-center gap-4 text-slate-400 border-t border-slate-800 pt-5 mt-5">
+            <div className="text-sm flex items-center gap-4 text-slate-400 border-t border-slate-800 pt-5 mt-5">
               <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 shrink-0">
                 <MapPin size={18} />
               </div>
               <span className="text-xs leading-relaxed">تهران، دانشگاه تربیت مدرس، دانشکده علوم پزشکی</span>
-            </p>
+            </div>
           </div>
         </div>
       </div>

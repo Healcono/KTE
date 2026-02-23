@@ -1,17 +1,16 @@
-
 import React from 'react';
 import FadeIn from './ui/FadeIn';
 import { 
-  Users, Target, Eye, Award, BookOpen, 
-  ShieldCheck, Network, Zap, GraduationCap, 
-  UserCheck, HeartPulse, Building2, Phone, Mail
+  Users, Target, Eye, BookOpen, 
+  ShieldCheck, Network, GraduationCap, 
+  UserCheck, HeartPulse, Building2, Mail, Instagram
 } from 'lucide-react';
 
 const AboutSection: React.FC = () => {
   const councilMembers = [
     { 
       name: 'دکتر فاطمه زارعی', 
-      role: 'مسئول کارگروه', 
+      role: 'مسئول کارگروه و توسعه‌دهنده', 
       desc: 'متخصص آموزش و ارتقای سلامت، عضو هیئت علمی دانشکده علوم پزشکی دانشگاه تربیت مدرس.',
       icon: UserCheck,
       featured: true
@@ -81,16 +80,14 @@ const AboutSection: React.FC = () => {
       <div className="container mx-auto px-6 relative z-10">
         
         {/* Header Area */}
-        <FadeIn className="max-w-4xl mb-20">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-lg">
-              <Building2 size={24} />
-            </div>
+        <FadeIn className="max-w-4xl mb-20 mx-auto text-center">
+          <div className="inline-flex items-center gap-3 mb-6 bg-emerald-50 px-6 py-3 rounded-full border border-emerald-100">
+            <Building2 size={24} className="text-emerald-600" />
             <div>
-              <h2 className="text-3xl md:text-4xl font-black text-slate-800">درباره کارگروه ترجمان دانش (KTE)</h2>
-              <p className="text-emerald-600 font-bold mt-1">دانشکده علوم پزشکی دانشگاه تربیت مدرس</p>
+              <h2 className="text-xl font-black text-slate-800">درباره کارگروه ترجمان دانش (KTE)</h2>
             </div>
           </div>
+          <p className="text-emerald-600 font-bold mb-8 block">دانشکده علوم پزشکی دانشگاه تربیت مدرس</p>
           <p className="text-lg text-slate-600 leading-loose text-justify font-light">
             در نظام‌های سلامت مدرن، تولید دانش تنها نیمی از مسیر است؛ نیمه دوم و حیاتی‌تر، رساندن این دانش به دست کسانی است که می‌توانند از آن برای بهبود کیفیت زندگی انسان‌ها استفاده کنند. ما بر این باوریم که نتایج پژوهش‌های ارزشمند نباید در قفسه کتابخانه‌ها محدود بماند.
           </p>
@@ -164,13 +161,13 @@ const AboutSection: React.FC = () => {
                   ما از همکاری با تمامی پژوهشگران، دانشجویان و مدیران حوزه سلامت که دغدغه «کاربردی‌سازی دانش» را دارند، استقبال می‌کنیم.
                 </p>
                 <div className="flex flex-col gap-3 w-full max-w-xs">
-                  <a href="tel:02182884546" className="w-full px-6 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-600 transition-colors shadow-lg flex items-center justify-center gap-3">
-                    <Phone size={18} />
-                    02182884546
-                  </a>
-                  <a href="mailto:kte@modares.ac.ir" className="w-full px-6 py-4 bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-2xl font-bold hover:bg-emerald-100 transition-colors shadow-md flex items-center justify-center gap-3">
+                  <a href="mailto:healcono@gmail.com" className="w-full px-6 py-4 bg-slate-900 text-white rounded-2xl font-bold hover:bg-emerald-600 transition-colors shadow-lg flex items-center justify-center gap-3">
                     <Mail size={18} />
-                    kte@modares.ac.ir
+                    healcono@gmail.com
+                  </a>
+                  <a href="https://instagram.com/healthcono" className="w-full px-6 py-4 bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-2xl font-bold hover:bg-emerald-100 transition-colors shadow-md flex items-center justify-center gap-3">
+                    <Instagram size={18} />
+                    @healthcono
                   </a>
                 </div>
               </div>

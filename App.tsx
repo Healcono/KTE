@@ -8,6 +8,7 @@ import ProjectsSection from './components/ProjectsSection';
 import DigitalLibrary from './components/DigitalLibrary';
 import WorkshopsSection from './components/WorkshopsSection';
 import FormsSection from './components/FormsSection';
+import GlossarySection from './components/GlossarySection';
 import AboutSection from './components/AboutSection';
 import Footer from './components/Footer';
 import BackToTop from './components/ui/BackToTop';
@@ -24,6 +25,7 @@ const App: React.FC = () => {
         <DigitalLibrary />
         <WorkshopsSection />
         <FormsSection />
+        <GlossarySection />
         <AboutSection />
       </main>
       <Footer />
