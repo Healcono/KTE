@@ -17,7 +17,6 @@ const Navbar: React.FC = () => {
   const toggleMenu = () => setIsOpen(!isOpen);
 
   const links = [
-    { name: 'مطالب آموزشی', href: '#edu' },
     { name: 'چک‌لیست هوشمند', href: '#framework' },
     { name: 'پروژه‌های اجرایی', href: '#projects' },
     { name: 'کتابخانه دیجیتال', href: '#library' },

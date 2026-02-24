@@ -2,7 +2,6 @@
 import React from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import EducationSection from './components/EducationSection';
 import FrameworkSection from './components/FrameworkSection';
 import ProjectsSection from './components/ProjectsSection';
 import DigitalLibrary from './components/DigitalLibrary';
@@ -19,7 +18,6 @@ const App: React.FC = () => {
       <Navbar />
       <main className="flex-grow">
         <Hero />
-        <EducationSection />
         <FrameworkSection />
         <ProjectsSection />
         <DigitalLibrary />
