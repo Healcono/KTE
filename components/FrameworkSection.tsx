@@ -38,6 +38,7 @@ const KTE_CATEGORIES: Category[] = [
       { id: 's1', label: 'تولید شواهد جدید', weights: { EndOfGrant: 3 } },
       { id: 's2', label: 'بهبود تصمیم‌گیری یا عمل', weights: { Pull: 2, Exchange: 1 } },
       { id: 's3', label: 'تغییر رفتار حرفه‌ای', weights: { iKT: 2, Push: 2 } },
+      { id: 's4', label: 'تولید محصول', weights: { Push: 3, Exchange: 2 } },
     ]
   },
   {
@@ -170,7 +171,7 @@ const FrameworkSection: React.FC = () => {
     });
 
     const topStrategy = Object.entries(scores).reduce((a, b) => a[1] > b[1] ? a : b);
-    return topStrategy[1] > 0 ? topStrategy[0] : null;
+    return Object.keys(selections).length >= 5 && topStrategy[1] > 0 ? topStrategy[0] : null;
   }, [selections]);
 
   return (
@@ -300,7 +301,7 @@ const FrameworkSection: React.FC = () => {
                 ) : (
                   <div className="text-center py-8 text-slate-400 border-2 border-dashed border-slate-200 rounded-[2rem] print:hidden">
                     <Info className="mx-auto mb-2 opacity-50" />
-                    <p className="text-sm">برای دریافت پیشنهاد نهایی و امکان چاپ، حداقل ۳ گزینه را انتخاب کنید.</p>
+                    <p className="text-sm">برای دریافت پیشنهاد نهایی و امکان چاپ، حداقل ۵ گزینه را انتخاب کنید.</p>
                   </div>
                 )}
               </div>
