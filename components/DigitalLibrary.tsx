@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import FadeIn from './ui/FadeIn';
 import { 
   Book, FileText, Library, Info, ExternalLink, X, 
-  BookOpen, Zap, MousePointer2, Target, PieChart,
+  BookOpen, Zap, MousePointer2, Target,
   Layout, Users, Share2, Settings, 
   Mic, Clock, Globe, Smartphone, PenTool, Video,
-  CheckCircle2, Download
+  CheckCircle2, Download, Search
 } from 'lucide-react';
 
 interface LibraryItem {
@@ -1249,15 +1249,15 @@ const LIBRARY_ITEMS: LibraryItem[] = [
         </section>
 
         <section className="bg-slate-50 p-6 rounded-[2rem] border border-slate-200">
-          <h5 className="text-xs font-bold text-slate-500 mb-4 uppercase tracking-widest">منابع پیشنهادی</h5>
+          <h5 className="text-xs font-bold text-slate-500 mb-4 uppercase tracking-widest">منابع پیشنهادی برای مطالعه بیشتر:</h5>
           <ul className="space-y-3 text-xs text-slate-600" dir="ltr">
             <li className="flex items-start gap-2">
               <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              Graham, I. D., et al. (2006). "Lost in knowledge translation: Time for a map?".
+              Graham, I. D., et al. (2006). Lost in knowledge translation: Time for a map.
             </li>
             <li className="flex items-start gap-2">
               <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              Canadian Institutes of Health Research (CIHR). (2016). "About Knowledge Translation".
+              Canadian Institutes of Health Research (CIHR). (2016). About Knowledge Translation.
             </li>
             <li className="flex items-start gap-2">
               <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
@@ -1265,13 +1265,14 @@ const LIBRARY_ITEMS: LibraryItem[] = [
             </li>
             <li className="flex items-start gap-2">
               <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              World Health Organization (WHO). (2022). "KSP Guide: Evidence-informed policy-making".
+              World Health Organization (WHO). (2022). KSP Guide: Evidence-informed policy-making.
             </li>
           </ul>
         </section>
       </div>
     )
   },
+
   {
     id: 'digital-toolkit',
     title: 'جعبه‌ابزار دیجیتال ترجمان دانش: معرفی نرم‌افزارها و فناوری‌های تولید محتوا',
@@ -1281,9 +1282,9 @@ const LIBRARY_ITEMS: LibraryItem[] = [
     description: 'معرفی ابزارهای کاربردی برای تولید محتوای بصری و چندرسانه‌ای در حوزه سلامت.',
     link: '#',
     content: (
-      <div className="space-y-8 text-slate-700 leading-loose text-justify" dir="rtl">
-        <p className="text-lg text-slate-600 font-light">
-          در عصر دیجیتال، کیفیت محتوا به تنهایی کافی نیست؛ جذابیت بصری و سهولت دسترسی نیز به همان اندازه اهمیت دارد. در اینجا مجموعه‌ای از ابزارهای کاربردی (اغلب رایگان) برای پژوهشگران معرفی می‌شود.
+      <div className="space-y-8 text-slate-700 leading-loose text-justify animate-fadeIn" dir="rtl">
+        <p className="text-lg text-slate-600 font-light pr-4 border-r-4 border-emerald-500 bg-emerald-50/50 py-4">
+          در عصر دیجیتال, کیفیت علمی محتوا تنها عامل موفقیت نیست؛ جذابیت بصری، سادگی طراحی و سهولت دسترسی نیز به همان اندازه در جذب مخاطب عام و خاص در حوزه سلامت نقش دارند. در این جعبه‌ابزار، پیوندهایی به پلتفرم‌های مهارتی کاربردی که سهم بزرگی در بسته‌بندی دانش دارند معرفی شده است.
         </p>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -1297,15 +1298,15 @@ const LIBRARY_ITEMS: LibraryItem[] = [
             <ul className="space-y-3 text-sm text-slate-600">
               <li className="flex items-center justify-between border-b border-slate-50 pb-2">
                 <span className="font-bold">Canva</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">همه کاره و ساده</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">همه‌کاره, ابری و فوق‌العاده کاربرپسند</span>
               </li>
               <li className="flex items-center justify-between border-b border-slate-50 pb-2">
                 <span className="font-bold">Piktochart</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تخصصی اینفوگرافیک</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تخصصی ایجاد نمودارهای بصری و کاتالوگ</span>
               </li>
               <li className="flex items-center justify-between">
                 <span className="font-bold">BioRender</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تصویرسازی علمی</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تصویرسازی تخصصی فرم‌های زیستی و بیوپزشکی</span>
               </li>
             </ul>
           </div>
@@ -1320,15 +1321,15 @@ const LIBRARY_ITEMS: LibraryItem[] = [
             <ul className="space-y-3 text-sm text-slate-600">
               <li className="flex items-center justify-between border-b border-slate-50 pb-2">
                 <span className="font-bold">InShot</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">ویرایش موبایلی</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تدوین سریع و لایه‌بندی ویدیویی روی گوشی</span>
               </li>
               <li className="flex items-center justify-between border-b border-slate-50 pb-2">
                 <span className="font-bold">Loom</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">ضبط صفحه نمایش</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">ضبط آسان تصویر صفحه نمایش همراه با وب‌کم</span>
               </li>
               <li className="flex items-center justify-between">
                 <span className="font-bold">CapCut</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تدوین خلاقانه</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تدوین خلاقانه و ترنزیشن‌های صوتی و تصویری سناریویی</span>
               </li>
             </ul>
           </div>
@@ -1343,11 +1344,11 @@ const LIBRARY_ITEMS: LibraryItem[] = [
             <ul className="space-y-3 text-sm text-slate-600">
               <li className="flex items-center justify-between border-b border-slate-50 pb-2">
                 <span className="font-bold">Audacity</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">ویرایش حرفه‌ای صدا</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">نرم‌افزار دسکتاپ اوپن‌سورس و بسیار غنی در اصلاح صدا</span>
               </li>
-              <li className="flex items-center justify-between border-b border-slate-50 pb-2">
-                <span className="font-bold">Anchor</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">میزبانی پادکست</span>
+              <li className="flex items-center justify-between">
+                <span className="font-bold">Anchor (Spotify)</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">سرویس آنلاین میزبانی و پخش پادکست‌ها</span>
               </li>
             </ul>
           </div>
@@ -1357,16 +1358,16 @@ const LIBRARY_ITEMS: LibraryItem[] = [
               <div className="p-3 bg-emerald-50 rounded-xl text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
                 <Smartphone size={24} />
               </div>
-              <h4 className="font-bold text-slate-800">هوش مصنوعی (AI)</h4>
+              <h4 className="font-bold text-slate-800">فناوری‌های نوین هوش مصنوعی (AI)</h4>
             </div>
             <ul className="space-y-3 text-sm text-slate-600">
               <li className="flex items-center justify-between border-b border-slate-50 pb-2">
-                <span className="font-bold">ChatGPT</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تولید متن و سناریو</span>
+                <span className="font-bold">Gemini / ChatGPT</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">ساده‌سازی مفاهیم متنی, فیش‌برداری و سناریونویسی صوتی</span>
               </li>
-              <li className="flex items-center justify-between border-b border-slate-50 pb-2">
-                <span className="font-bold">Midjourney</span>
-                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تولید تصویر</span>
+              <li className="flex items-center justify-between">
+                <span className="font-bold">Midjourney / Firefly</span>
+                <span className="text-xs bg-slate-100 px-2 py-1 rounded">تولید هوشمند سناریوهای پویانمایی و تصاویر ملموس سلامت</span>
               </li>
             </ul>
           </div>
@@ -1375,10 +1376,10 @@ const LIBRARY_ITEMS: LibraryItem[] = [
         <section className="bg-slate-50 p-6 rounded-2xl border border-slate-200 mt-6">
           <h5 className="font-bold text-slate-800 mb-2 flex items-center gap-2">
             <Info size={16} className="text-emerald-500" />
-            نکته مهم اخلاقی
+            مرزهای اخلاقی در استفاده از ابزارهای هوش مصنوعی
           </h5>
-          <p className="text-xs text-slate-600">
-            استفاده از ابزارهای هوش مصنوعی نباید جایگزین نظارت علمی شود. مسئولیت نهایی صحت محتوا همواره با پژوهشگر است. همچنین در استفاده از تصاویر تولید شده، باید قوانین کپی‌رایت و شفافیت (Disclosure) رعایت شود.
+          <p className="text-xs text-slate-600 leading-relaxed text-justify">
+            پژوهشگران و کارشناسان باید آگاه باشند که ابزارهای خلاق تولید محتوا از صحت‌سنجی نهایی معاف نیستند. مسئولیت قانونی و اخلاقی درستی مفاهیم تماماً بر عهده نویسنده متخصص است. بهره‌گیری از هرگونه مصورسازی مصنوعی و یا بازگو کردن‌های تعاملی حتماً باید بر این اصل علمی تکیه داشته باشد.
           </p>
         </section>
       </div>
@@ -1393,11 +1394,11 @@ const LIBRARY_ITEMS: LibraryItem[] = [
     description: 'یک فرمول استاندارد برای خلاصه کردن شواهد علمی به گونه‌ای که برای سیاست‌گذاران قابل استفاده باشد.',
     link: '#',
     content: (
-      <div className="space-y-8 text-slate-700 leading-loose text-justify" dir="rtl">
+      <div className="space-y-8 text-slate-700 leading-loose text-justify animate-fadeIn" dir="rtl">
         <div className="bg-emerald-50 border-r-4 border-emerald-500 p-6 rounded-l-xl">
           <h3 className="text-xl font-bold text-emerald-800 mb-2">مدل ۱:۳:۲۵؛ هنر انتقال پیام علمی به زبان تصمیم‌سازان</h3>
-          <p className="text-slate-600">
-            در دنیای امروز، مشکل کمبود اطلاعات نیست؛ بلکه انفجار اطلاعات است. مدیران و سیاست‌گذاران زمان کافی برای مطالعه صدها صفحه گزارش پژوهشی را ندارند. «بنیاد پژوهش‌های سلامت کانادا» (CHSRF) که امروزه با نام CFHI شناخته می‌شود، برای حل این چالش، فرمول طلایی ۱:۳:۲۵ را ابداع کرد. این مدل، ساختاری سلسله‌مراتبی برای بسته‌بندی اطلاعات است تا اطمینان حاصل شود که پیام کلیدی پژوهش، بدون از دست رفتن دقت علمی، به گوش مخاطب می‌رسد.
+          <p className="text-slate-600 text-justify">
+            در دنیای امروز، مشکل اصلی کمبود اطلاعات نیست؛ بلکه چالش اصلی انبوه و انفجار فراتحلیلی اطلاعات است. مدیران سیاست‌گذاری عموماً زمان کافی برای رصد تومارهای پژوهشی طویل را ندارند. «بنیاد پژوهش‌های سلامت کانادا» (CHSRF یا CFHI امروزی) جهت حل این شکاف عینی، فرمول طلایی و علمی ۱:۳:۲۵ را ابداع کرد تا پیام کلیدی بدون فدا کردن دقت متدولوژی، فصیح و موثر کادربندی شود.
           </p>
         </div>
 
@@ -1406,21 +1407,21 @@ const LIBRARY_ITEMS: LibraryItem[] = [
             <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۱</span>
             ساختار سه‌گانه مدل ۱:۳:۲۵
           </h3>
-          <p className="mb-6">این مدل گزارش نهایی پژوهش را به سه بخش مجزا اما مرتبط تقسیم می‌کند:</p>
+          <p className="mb-6">این چارچوب نوین، گزارش علمی شما را متناسب با جایگاه تصمیم‌ساز به سه لایه متمایز طبقه‌بندی می‌کند:</p>
 
           <div className="grid gap-6">
-            <div className="bg-emerald-50 p-6 rounded-[2rem] border border-emerald-100 relative overflow-hidden">
+            <div className="bg-emerald-50/50 p-6 rounded-[2rem] border border-emerald-100/50 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-32 h-32 bg-emerald-200/20 rounded-full blur-3xl"></div>
               <div className="flex items-start gap-4 relative z-10">
-                <div className="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white font-black text-xl shrink-0 shadow-lg shadow-emerald-200">1</div>
+                <div className="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white font-black text-xl shrink-0 shadow-lg shadow-emerald-200">۱</div>
                 <div>
-                  <h4 className="font-bold text-emerald-900 text-lg mb-2">یک پیام کلیدی در یک خط (One Page, One Line)</h4>
+                  <h4 className="font-bold text-emerald-950 text-lg mb-2">یک پیام کلیدی در یک صفحه، یک خط (Page 1)</h4>
                   <p className="text-sm text-emerald-800 leading-relaxed mb-3">
-                    این بخش، "تِم" اصلی پژوهش است. در این لایه، شما باید بتوانید عصاره تمام پژوهش خود را در قالب یک یا دو جمله شفاف و ترغیب‌کننده بیان کنید. این پیام باید به سوال «خب که چه؟» (So what?) پاسخ دهد.
+                    مغز کارگشای تصمیم‌سازان به پیام محوری پروژه که در اصطلاح «خب که چه؟» (So what?) را عیان می‌کند، نیاز مقتضی دارد. در این لایه شما پیام خود را به کادربندی یک جمله‌ای نافذ و قاطع مجهز می‌کنید.
                   </p>
                   <div className="bg-white/60 p-3 rounded-xl border border-emerald-100">
-                    <span className="font-bold text-xs text-emerald-700 block mb-1">هدف:</span>
-                    <p className="text-xs text-emerald-800">جلب توجه آنی و انتقال نتیجه نهایی.</p>
+                    <span className="font-bold text-xs text-emerald-700 block mb-1">هدف اصلی:</span>
+                    <p className="text-xs text-emerald-800 text-justify">تغییر نگرش فوری و قرار دادن موضوع در دستور کار ذهنی مدیر عالی.</p>
                   </div>
                 </div>
               </div>
@@ -1428,15 +1429,15 @@ const LIBRARY_ITEMS: LibraryItem[] = [
 
             <div className="bg-white p-6 rounded-[2rem] border border-slate-200 relative overflow-hidden">
               <div className="flex items-start gap-4 relative z-10">
-                <div className="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center text-white font-black text-xl shrink-0 shadow-lg shadow-slate-200">3</div>
+                <div className="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center text-white font-black text-xl shrink-0">۳</div>
                 <div>
-                  <h4 className="font-bold text-slate-900 text-lg mb-2">سه نکته کلیدی در یک صفحه (Three Pages or Three Points)</h4>
+                  <h4 className="font-bold text-slate-900 text-lg mb-2">سه نکته کلیدی در یک صفحه (Pages 3)</h4>
                   <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                    در این سطح، شما حدود ۳ تا ۶ نکته اصلی که از شواهد استخراج شده‌اند را در حداکثر یک صفحه ارائه می‌دهید. این بخش شامل یافته‌های محوری، توصیه‌ها و پیامدهای اجرایی است.
+                    حدود ۳ تا ۶ نکته اصلی استخراج شده از شواهد تفصیلی در قالب حداکثر یک صفحه به مخاطب عرضه می‌شود. این بدنه حاوی یافته‌های عینی، گام‌های اجرایی و برآوردهای مالی اولیه است.
                   </p>
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                    <span className="font-bold text-xs text-slate-700 block mb-1">هدف:</span>
-                    <p className="text-xs text-slate-600">ارائه استدلال‌های لازم برای مدیرانی که می‌خواهند بدانند «چرا» و «چگونه».</p>
+                    <span className="font-bold text-xs text-slate-750 block mb-1">هدف اصلی:</span>
+                    <p className="text-xs text-slate-600 text-justify">تهیه ملزومات کلامی برای مدیران میانی و سیاست‌گذارانی که مایلند علت‌ها و نحوه عملیاتی شدن تغییرات را بسنجند.</p>
                   </div>
                 </div>
               </div>
@@ -1444,15 +1445,15 @@ const LIBRARY_ITEMS: LibraryItem[] = [
 
             <div className="bg-white p-6 rounded-[2rem] border border-slate-200 relative overflow-hidden">
               <div className="flex items-start gap-4 relative z-10">
-                <div className="w-12 h-12 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-500 font-black text-xl shrink-0 border border-slate-200">25</div>
+                <div className="w-12 h-12 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-500 font-black text-xl shrink-0 border border-slate-200">۲۵</div>
                 <div>
-                  <h4 className="font-bold text-slate-900 text-lg mb-2">گزارش کامل در ۲۵ صفحه (Twenty-Five Pages)</h4>
+                  <h4 className="font-bold text-slate-900 text-lg mb-2">گزارش جامع در ۲۵ صفحه (Pages 25)</h4>
                   <p className="text-sm text-slate-600 leading-relaxed mb-3">
-                    این بدنه اصلی گزارش علمی شماست. شامل متدولوژی (روش تحقیق)، بررسی ادبیات، تحلیل داده‌ها، جداول آماری و جزئیات دقیق یافته‌ها.
+                    بدنه اصلی و ریشه‌دار پژوهش علمی شماست؛ که شامل متدولوژی فرآیند، بررسی مبانی نظری، گام‌های آماری، مأخذ اسناد و تفاوت‌های دقیق داده‌هاست.
                   </p>
                   <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                    <span className="font-bold text-xs text-slate-700 block mb-1">هدف:</span>
-                    <p className="text-xs text-slate-600">اثبات اعتبار علمی و فراهم کردن منبع برای متخصصانی که نیاز به بررسی دقیق جزئیات دارند.</p>
+                    <span className="font-bold text-xs text-slate-750 block mb-1">هدف اصلی:</span>
+                    <p className="text-xs text-slate-600 text-justify">اثبات صلاحیت و اعتبار علمی و تأمین منابع مرجع برای پژوهشگران یا تحلیل‌گرانی که در پی واکاوی صحت فنی داده‌ها هستند.</p>
                   </div>
                 </div>
               </div>
@@ -1465,37 +1466,37 @@ const LIBRARY_ITEMS: LibraryItem[] = [
             <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۲</span>
             چرا این مدل موثر است؟ (تحلیل علمی)
           </h3>
-          <p className="text-slate-600 bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
-            از منظر روانشناسی شناختی، این مدل با «بار شناختی» (Cognitive Load) مقابله می‌کند. با ارائه اطلاعات در لایه‌های مختلف، مغز مخاطب ابتدا چارچوب کلی را دریافت کرده و سپس در صورت نیاز، به سراغ جزئیات می‌رود. این روش باعث افزایش «نرخ جذب دانش» در سازمان‌ها می‌شود.
+          <p className="text-slate-600 bg-white border border-slate-200 p-5 rounded-2xl shadow-sm leading-relaxed text-justify">
+            از منظر علوم شناختی، این فرمت دقیقاً با مسئله «بار شناختی» (Cognitive Load Theory) انطباق دارد. اطلاعات لایه‌بندی شده از انسداد ذهنی جلوگیری کرده و نرخ جذب را به شدت بالا می‌برد. هر چقدر پیام خلاصه و ساختاریافته‌تر باشد، احتمال بازخوانی و پیاده‌سازی سازمانی آن چند برابر می‌گردد.
           </p>
         </section>
 
         <section>
           <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
             <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۳</span>
-            مثال کاربردی: کاهش نرخ بازگشت مجدد بیماران به بیمارستان
+            نمونه واقعی پیاده‌سازی: کاهش نرخ ارجاع مجدد بیماران قلبی به اورژانس
           </h3>
           <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <p className="mb-4 text-sm text-slate-600">فرض کنید پژوهشی درباره تاثیر مراقبت‌های پس از ترخیص بر سلامت بیماران قلبی انجام داده‌اید. گزارش شما با مدل ۱:۳:۲۵ به این صورت ارائه می‌شود:</p>
+            <p className="mb-4 text-sm text-slate-600 text-justify">فرض کنید پژوهشی همه‌فهم در زمینه تحلیل رفتارهای مراقبتی بهداشتی بعد از ترخیص انجام داده‌اید. پیام این پژوهش با الگوبرداری از ساختار طلایی ۱:۳:۲۵ به این صورت بسته‌بندی خواهد شد:</p>
             
             <div className="space-y-4">
               <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl">
-                <h4 className="font-bold text-emerald-800 mb-2">سطح ۱</h4>
-                <p className="text-sm text-emerald-700">"ارائه مشاوره تلفنی ۴۸ ساعت پس از ترخیص، نرخ بستری مجدد بیماران قلبی را تا ۲۰٪ کاهش می‌دهد."</p>
+                <h4 className="font-bold text-emerald-800 mb-2">سطح ۱ (یک پیام کلیدی):</h4>
+                <p className="text-sm text-emerald-700">«مشاوره‌های تلفنی مستمر ۴۸ ساعت پس از ترخیص، نرخ بستری مجدد اورژانسی بیماران قلبی را تا ۲۰٪ کسر خواهد داد.»</p>
               </div>
               
               <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-                <h4 className="font-bold text-slate-800 mb-2">سطح ۳</h4>
-                <ul className="list-disc list-inside text-sm text-slate-600 space-y-1">
-                  <li>بیشترین ریسک بازگشت در ۳ روز اول پس از ترخیص است.</li>
-                  <li>آموزش رژیم غذایی و دارویی در تماس تلفنی، خطاهای دارویی بیماران را به حداقل می‌رساند.</li>
-                  <li>هزینه اجرای این طرح ۱۰ برابر کمتر از هزینه بستری مجدد یک بیمار است.</li>
+                <h4 className="font-bold text-slate-800 mb-2">سطح ۳ (نکات محوری در حد یک صفحه):</h4>
+                <ul className="list-disc list-inside text-sm text-slate-600 space-y-1 text-justify">
+                  <li>تمرکز بر ۳ روز ابتدایی بعد از ترخیص دارای بالاترین همگرایی پیشگیری است.</li>
+                  <li>تنظیم تداخلات دارویی بیماران طی تماسی کوتاه، خطاهای مهلک خانوادگی را خنثی می‌کند.</li>
+                  <li>بودجه تخصیصی این پروتکل پیگیر، ۱۰ برابر ناچیزتر از هزینه‌های تکرار تخت روزانه بستری در همان بیمارستان است.</li>
                 </ul>
               </div>
               
               <div className="bg-slate-50 border border-slate-200 p-4 rounded-xl">
-                <h4 className="font-bold text-slate-800 mb-2">سطح ۲۵</h4>
-                <p className="text-sm text-slate-600">تحلیل آماری روی ۱۰۰۰ بیمار، متغیرهای کنترل، مقایسه گروه‌های گواه و آزمایش، و جداول رگرسیون.</p>
+                <h4 className="font-bold text-slate-800 mb-2">سطح ۲۵ (کل گزارش):</h4>
+                <p className="text-sm text-slate-600 text-justify">روابط آماری رگرسیون بر روی نمونه آماری ۱۲۰۰ نفری از بیماران، دسته‌بندی توزیع‌ها، متغیرهای مداخله‌گر و توصیف آزمون‌های کای‌اسکوئر.</p>
               </div>
             </div>
           </div>
@@ -1504,20 +1505,20 @@ const LIBRARY_ITEMS: LibraryItem[] = [
         <section>
           <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
             <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۴</span>
-            مزایای پیاده‌سازی در پروژه‌های دانشگاهی و صنعتی
+            مزایای کادربندی با الگوی ۱:۳:۲۵
           </h3>
           <div className="grid md:grid-cols-3 gap-4">
             <div className="p-4 bg-indigo-50 rounded-2xl border border-indigo-100">
-              <h4 className="font-bold text-indigo-900 text-sm mb-2">افزایش تاثیرگذاری</h4>
-              <p className="text-xs text-indigo-700">وقتی پیام شما شفاف باشد، احتمال تبدیل شدن پژوهش به «سیاست اجرایی» بیشتر می‌شود.</p>
+              <h4 className="font-bold text-indigo-900 text-sm mb-2">تسهیل تصمیم‌گیری</h4>
+              <p className="text-xs text-indigo-700 leading-relaxed text-justify">مدیران بدون اتلاف زمان و در کمتر از ۳۰ ثانیه در جریان هدف و پیام اصلی پژوهش شما قرار خواهند گرفت.</p>
             </div>
             <div className="p-4 bg-purple-50 rounded-2xl border border-purple-100">
-              <h4 className="font-bold text-purple-900 text-sm mb-2">صرفه‌جویی در زمان</h4>
-              <p className="text-xs text-purple-700">مخاطب در ۳۰ ثانیه اول می‌فهمد که گزارش درباره چیست.</p>
+              <h4 className="font-bold text-purple-900 text-sm mb-2">هدف‌مندی در ارتباط</h4>
+              <p className="text-xs text-purple-700 leading-relaxed text-justify">امکان توزیع طبقه‌بندی شده اطلاعات برحسب سطح نیاز مخاطبان گوناگون برقرار می‌شود.</p>
             </div>
             <div className="p-4 bg-rose-50 rounded-2xl border border-rose-100">
-              <h4 className="font-bold text-rose-900 text-sm mb-2">تخصص‌گرایی</h4>
-              <p className="text-xs text-rose-700">اجازه می‌دهد هر مخاطب (از وزیر تا یک دانشجو) به سطح مورد نیاز خود دسترسی پیدا کند.</p>
+              <h4 className="font-bold text-rose-900 text-sm mb-2">افزایش شانس تاثیرگذاری</h4>
+              <p className="text-xs text-rose-700 leading-relaxed text-justify">شفافیت بالای متن, احتمال پذیرش و تبدیل شدن آن به خط‌مشی‌های اصلی وزارتخانه را تقویت می‌کند.</p>
             </div>
           </div>
         </section>
@@ -1527,15 +1528,15 @@ const LIBRARY_ITEMS: LibraryItem[] = [
           <ul className="space-y-3 text-xs text-slate-600" dir="ltr">
             <li className="flex items-start gap-2">
               <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              Canadian Foundation for Healthcare Improvement (CFHI)
+              Canadian Foundation for Healthcare Improvement (CFHI) - 1:3:25 Reporting Template.
             </li>
             <li className="flex items-start gap-2">
               <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              World Health Organization (WHO): راهنمای "Evidence-Informed Policy-making"
+              World Health Organization (WHO). Evidence-Informed Policy-making Handbooks.
             </li>
             <li className="flex items-start gap-2">
               <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              Lomas, J. (2000). Using 'linkage and exchange' to move research into policy at the Canadian Health Services Research Foundation. Health Affairs.
+              Lomas, J. (2000). Using 'linkage and exchange' to move research into policy. Health Affairs.
             </li>
           </ul>
         </section>
@@ -1551,7 +1552,7 @@ const LIBRARY_ITEMS: LibraryItem[] = [
     description: 'ابزاری استراتژیک برای شناسایی و اولویت‌بندی ذینفعان کلیدی در پروژه‌های سلامت.',
     link: '#',
     content: (
-      <div className="space-y-8 text-slate-700 leading-loose text-justify" dir="rtl">
+      <div className="space-y-8 text-slate-700 leading-loose text-justify animate-fadeIn" dir="rtl">
         <div className="flex items-center gap-4 text-sm text-slate-500 mb-6">
           <span className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full font-medium">ابزارها</span>
           <span className="flex items-center gap-1"><Clock size={14} /> زمان مطالعه: ۱۲ دقیقه</span>
@@ -1560,7 +1561,7 @@ const LIBRARY_ITEMS: LibraryItem[] = [
 
         <div className="bg-emerald-50 border-r-4 border-emerald-500 p-6 rounded-l-xl">
           <h3 className="text-xl font-bold text-emerald-800 mb-2">مدیریت ذینفعان با مدل مندلو</h3>
-          <p className="text-slate-600">
+          <p className="text-slate-600 text-justify">
             در هر پروژه یا سازمان، افرادی وجود دارند که می‌توانند بر موفقیت یا شکست آن تأثیر بگذارند. اما سوال اینجاست: وقت و انرژی محدود مدیر را باید صرف چه کسانی کرد؟ «آبری ال. مندلو» (Aubrey L. Mendelow) با ارائه این ماتریس، راهکاری هوشمندانه برای دسته‌بندی ذینفعان بر اساس دو ویژگی حیاتی ارائه داد.
           </p>
         </div>
@@ -1573,324 +1574,15 @@ const LIBRARY_ITEMS: LibraryItem[] = [
           <div className="grid md:grid-cols-2 gap-4">
             <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
               <h4 className="font-bold text-emerald-700 mb-2">۱. قدرت (Power)</h4>
-              <p className="text-sm text-slate-600">میزان توانایی ذینفع در متوقف کردن یا پیش بردن پروژه.</p>
+              <p className="text-sm text-slate-600 text-justify">میزان توانایی ذینفع در متوقف کردن یا پیش بردن پروژه.</p>
             </div>
             <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
               <h4 className="font-bold text-emerald-700 mb-2">۲. علاقه (Interest)</h4>
-              <p className="text-sm text-slate-600">میزان تمایل یا حساسیت ذینفع نسبت به خروجی‌ها و نتایج پروژه.</p>
+              <p className="text-sm text-slate-600 text-justify">میزان تمایل یا حساسیت ذینفع نسبت به خروجی‌ها و نتایج پروژه.</p>
             </div>
           </div>
         </section>
 
-        <section>
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۲</span>
-            تحلیل چهار ربع ماتریس مندلو
-          </h3>
-          <p className="mb-6">با ترکیب این دو شاخص، چهار گروه اصلی ایجاد می‌شود که برای هر کدام باید استراتژی متفاوتی اتخاذ کرد:</p>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-rose-50 border border-rose-100 p-5 rounded-2xl">
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="font-bold text-rose-900">بازیگران کلیدی (Key Players)</h4>
-                <span className="text-xs bg-rose-200 text-rose-800 px-2 py-1 rounded-full">قدرت بالا / علاقه بالا</span>
-              </div>
-              <p className="text-sm text-rose-800 mb-4">این افراد مهم‌ترین متحدان یا خطرناک‌ترین منتقدان شما هستند. آنها هم قدرت تصمیم‌گیری دارند و هم مستقیماً از نتایج متأثر می‌شوند.</p>
-              <div className="bg-white/60 p-3 rounded-xl border border-rose-100">
-                <span className="font-bold text-xs text-rose-700 block mb-1">استراتژی: تعامل نزدیک (Manage Closely)</span>
-                <p className="text-xs text-rose-800">مشارکت در تمام مراحل و جلب رضایت کامل.</p>
-              </div>
-            </div>
-
-            <div className="bg-amber-50 border border-amber-100 p-5 rounded-2xl">
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="font-bold text-amber-900">راضی نگه داشتن (Keep Satisfied)</h4>
-                <span className="text-xs bg-amber-200 text-amber-800 px-2 py-1 rounded-full">قدرت بالا / علاقه پایین</span>
-              </div>
-              <p className="text-sm text-amber-800 mb-4">قدرت تأثیرگذاری زیادی دارند اما درگیر جزئیات نیستند. اگر نادیده گرفته شوند، ممکن است خطرناک شوند.</p>
-              <div className="bg-white/60 p-3 rounded-xl border border-amber-100">
-                <span className="font-bold text-xs text-amber-700 block mb-1">استراتژی: راضی نگه داشتن</span>
-                <p className="text-xs text-amber-800">ارائه اطلاعات کافی برای جلوگیری از غافلگیری، بدون خسته کردن با جزئیات.</p>
-              </div>
-            </div>
-
-            <div className="bg-emerald-50 border border-emerald-100 p-5 rounded-2xl">
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="font-bold text-emerald-900">مطلع نگه داشتن (Keep Informed)</h4>
-                <span className="text-xs bg-emerald-200 text-emerald-800 px-2 py-1 rounded-full">قدرت پایین / علاقه بالا</span>
-              </div>
-              <p className="text-sm text-emerald-800 mb-4">قدرت اجرایی ندارند اما پیگیر هستند (مثل کاربران نهایی). می‌توانند حامیان معنوی باشند یا لابی‌گری کنند.</p>
-              <div className="bg-white/60 p-3 rounded-xl border border-emerald-100">
-                <span className="font-bold text-xs text-emerald-700 block mb-1">استراتژی: مطلع نگه داشتن</span>
-                <p className="text-xs text-emerald-800">ارسال خبرنامه و برگزاری جلسات برای حس مشارکت.</p>
-              </div>
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200 p-5 rounded-2xl">
-              <div className="flex items-center justify-between mb-3">
-                <h4 className="font-bold text-slate-900">حداقل تلاش (Minimal Effort)</h4>
-                <span className="text-xs bg-slate-200 text-slate-800 px-2 py-1 rounded-full">قدرت پایین / علاقه پایین</span>
-              </div>
-              <p className="text-sm text-slate-800 mb-4">کمترین تأثیر و کمترین حساسیت را دارند.</p>
-              <div className="bg-white/60 p-3 rounded-xl border border-slate-200">
-                <span className="font-bold text-xs text-slate-700 block mb-1">استراتژی: نظارت (Monitor)</span>
-                <p className="text-xs text-slate-800">رصد وضعیت برای تغییر احتمالی استراتژی در آینده.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۳</span>
-            مثال کاربردی: راه‌اندازی سامانه سلامت هوشمند
-          </h3>
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <p className="mb-4 text-sm text-slate-600">فرض کنید می‌خواهید اپلیکیشن جامع سلامت الکترونیک را در یک منطقه پیاده‌سازی کنید. دسته‌بندی ذینفعان:</p>
-            
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></div>
-                <div>
-                  <h4 className="font-bold text-slate-800 text-sm">وزارت بهداشت (قدرت بالا / علاقه بالا):</h4>
-                  <p className="text-sm text-slate-600">بودجه و مجوز دست آنهاست. باید در تمام جلسات طراحی حضور داشته باشند.</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-full bg-amber-500 mt-2 shrink-0"></div>
-                <div>
-                  <h4 className="font-bold text-slate-800 text-sm">نهادهای نظارتی (قدرت بالا / علاقه پایین):</h4>
-                  <p className="text-sm text-slate-600">فقط می‌خواهند قوانین رعایت شود. ارسال گزارش‌های دوره‌ای کافی است.</p>
-                </div>
-              </div>
-              
-              <div className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></div>
-                <div>
-                  <h4 className="font-bold text-slate-800 text-sm">بیماران و پرستاران (قدرت پایین / علاقه بالا):</h4>
-                  <p className="text-sm text-slate-600">استفاده‌کنندگان اصلی هستند. باید با نظرسنجی و آموزش همراه شوند.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-2 h-2 rounded-full bg-slate-500 mt-2 shrink-0"></div>
-                <div>
-                  <h4 className="font-bold text-slate-800 text-sm">تأمین‌کنندگان لوازم اداری (قدرت پایین / علاقه پایین):</h4>
-                  <p className="text-sm text-slate-600">صرفاً رصد می‌شوند تا در صورت نیاز تماس گرفته شود.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۴</span>
-            چرا باید از این ابزار استفاده کرد؟
-          </h3>
-          <p className="mb-4 text-sm text-slate-600">تحقیقات علمی نشان می‌دهد که اکثر شکست‌های پروژه‌های بزرگ نه به دلیل نقص فنی، بلکه به دلیل عدم مدیریت صحیح انتظارات ذینفعان رخ می‌دهد. ماتریس مندلو به مدیران کمک می‌کند تا:</p>
-          
-          <div className="grid grid-cols-3 gap-4">
-            <div className="bg-indigo-50 border border-indigo-100 p-4 rounded-xl text-center">
-              <h4 className="font-bold text-indigo-900 text-sm mb-1">توزیع منابع</h4>
-              <p className="text-xs text-indigo-700">زمان و بودجه</p>
-            </div>
-            <div className="bg-purple-50 border border-purple-100 p-4 rounded-xl text-center">
-              <h4 className="font-bold text-purple-900 text-sm mb-1">پیشگیری</h4>
-              <p className="text-xs text-purple-700">از مقاومت‌های احتمالی</p>
-            </div>
-            <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-xl text-center">
-              <h4 className="font-bold text-emerald-900 text-sm mb-1">بهینه‌سازی</h4>
-              <p className="text-xs text-emerald-700">ارتباطات سازمانی</p>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-slate-50 p-6 rounded-[2rem] border border-slate-200">
-          <h5 className="text-xs font-bold text-slate-500 mb-4 uppercase tracking-widest">منابع برای مطالعه بیشتر:</h5>
-          <ul className="space-y-3 text-xs text-slate-600" dir="ltr">
-            <li className="flex items-start gap-2">
-              <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              Mendelow, A.L. (1981). "Environmental Scanning: The Termination of the Form". Proceedings of the International Conference on Information Systems.
-            </li>
-            <li className="flex items-start gap-2">
-              <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              Johnson, G., Scholes, K. and Whittington, R. (2008) Exploring Corporate Strategy: Text and Cases. 8th Edition, Prentice Hall, Harlow.
-            </li>
-          </ul>
-        </section>
-      </div>
-    )
-  },
-  {
-    id: 'visualizing-evidence',
-    title: 'بصری‌سازی شواهد؛ هنر تبدیل داده به دانش (Visualizing Evidence)',
-    category: 'مهارت‌ها',
-    date: 'تیر ۱۴۰۳',
-    icon: PieChart,
-    description: 'بصری‌سازی شواهد تنها به معنای «زیباسازی» داده‌ها نیست، بلکه فرآیندی علمی برای کاهش بار ذهنی مخاطب و افزایش سرعت انتقال پیام است.',
-    link: '#',
-    content: (
-      <div className="space-y-8 text-slate-700 leading-loose text-justify" dir="rtl">
-        <div className="bg-emerald-50 border-r-4 border-emerald-500 p-6 rounded-l-xl">
-          <h3 className="text-xl font-bold text-emerald-800 mb-2">بصری‌سازی شواهد؛ فراتر از زیبایی</h3>
-          <p className="text-slate-600">
-            بصری‌سازی شواهد تنها به معنای «زیباسازی» داده‌ها نیست، بلکه فرآیندی علمی برای کاهش بار ذهنی مخاطب و افزایش سرعت انتقال پیام است. طبق استانداردهای انجمن پیشرفت علوم آمریکا (AAAS)، یک اینفوگرافیک علمی موفق باید بتواند شواهد پیچیده را به گونه‌ای نمایش دهد که حتی برای مخاطب غیرمتخصص نیز در کمترین زمان ممکن قابل درک باشد.
-          </p>
-        </div>
-
-        <section>
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۱</span>
-            اصول بنیادین علمی در طراحی بصری
-          </h3>
-          <p className="mb-6">برای اینکه یک نمودار یا اینفوگرافیک از نظر علمی معتبر و از نظر شناختی موثر باشد، رعایت سه اصل زیر الزامی است:</p>
-          
-          <div className="space-y-4">
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
-              <h4 className="font-bold text-emerald-700 mb-2 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                ۱. نظریه رمزگذاری دوگانه (Dual Coding Theory)
-              </h4>
-              <p className="text-sm text-slate-600 mb-3">
-                این نظریه بیان می‌کند که مغز اطلاعات را از دو کانال مجزا (تصویری و کلامی) دریافت می‌کند. وقتی متن و تصویر با هم ترکیب می‌شوند، یادگیری و یادآوری به شدت افزایش می‌یابد.
-              </p>
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                <span className="font-bold text-xs text-slate-500 block mb-1">کاربرد:</span>
-                <p className="text-xs text-slate-700">به جای نوشتن یک پاراگراف طولانی درباره "رشد جمعیت"، از یک نمودار خطی در کنار یک جمله کوتاه و کلیدی استفاده کنید.</p>
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
-              <h4 className="font-bold text-emerald-700 mb-2 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                ۲. سلسله‌مراتب بصری (Visual Hierarchy)
-              </h4>
-              <p className="text-sm text-slate-600 mb-3">
-                چشم انسان به صورت ناخودآگاه ابتدا به عناصر بزرگتر، پررنگ‌تر و بالاتر نگاه می‌کند.
-              </p>
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                <span className="font-bold text-xs text-slate-500 block mb-1">کاربرد:</span>
-                <p className="text-xs text-slate-700">مهم‌ترین یافته پژوهش خود را با بزرگترین فونت یا درخشان‌ترین رنگ در مرکز یا بالای صفحه قرار دهید. اطلاعات حاشیه‌ای و متدولوژی را در ابعاد کوچکتر ارائه دهید.</p>
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm">
-              <h4 className="font-bold text-emerald-700 mb-2 flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                ۳. ساده‌سازی و حذف «نویز» (Signal-to-Noise Ratio)
-              </h4>
-              <p className="text-sm text-slate-600 mb-3">
-                در نمودارهای علمی، هر عنصری که به درک داده کمک نمی‌کند (مانند سایه‌های سه‌بعدی اضافه، رنگ‌های بیش از حد و خطوط شبکه شلوغ) باید حذف شود.
-              </p>
-              <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                <span className="font-bold text-xs text-slate-500 block mb-1">کاربرد:</span>
-                <p className="text-xs text-slate-700">از اصل «کمتر، بیشتر است» (Less is More) پیروی کنید تا سیگنال اصلی (داده) در میان نویزهای گرافیکی گم نشود.</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۲</span>
-            مراحل گام‌به‌گام طراحی یک اینفوگرافیک علمی موثر
-          </h3>
-          <div className="grid md:grid-cols-3 gap-4">
-            <div className="p-4 bg-indigo-50 rounded-2xl border border-indigo-100 text-center">
-              <div className="w-8 h-8 bg-indigo-200 rounded-full flex items-center justify-center mx-auto mb-3 text-indigo-800 font-black text-sm">1</div>
-              <h4 className="font-bold text-indigo-900 text-sm mb-2">تعریف پیام واحد</h4>
-              <p className="text-xs text-indigo-700">بر اساس مدل ۱:۳:۲۵، ابتدا مشخص کنید «پیام یک‌خطی» شما چیست.</p>
-            </div>
-            <div className="p-4 bg-purple-50 rounded-2xl border border-purple-100 text-center">
-              <div className="w-8 h-8 bg-purple-200 rounded-full flex items-center justify-center mx-auto mb-3 text-purple-800 font-black text-sm">2</div>
-              <h4 className="font-bold text-purple-900 text-sm mb-2">انتخاب نمودار صحیح</h4>
-              <p className="text-xs text-purple-700">برای مقایسه «میله‌ای»، برای روند «خطی» و برای سهم از کل «دایره‌ای» (با احتیاط).</p>
-            </div>
-            <div className="p-4 bg-rose-50 rounded-2xl border border-rose-100 text-center">
-              <div className="w-8 h-8 bg-rose-200 rounded-full flex items-center justify-center mx-auto mb-3 text-rose-800 font-black text-sm">3</div>
-              <h4 className="font-bold text-rose-900 text-sm mb-2">داستان‌سرایی با داده</h4>
-              <p className="text-xs text-rose-700">مخاطب را از یک نقطه شروع (مشکل) به نقطه پایان (راه حل) هدایت کنید.</p>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۳</span>
-            مثال کاربردی: نمایش تاثیر واکسیناسیون بر سلامت عمومی
-          </h3>
-          <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
-            <p className="mb-4 text-sm text-slate-600">به جای انتشار یک جدول آماری خشک، یک اینفوگرافیک علمی به این شکل طراحی می‌شود:</p>
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <Layout className="text-emerald-500" size={20} />
-                  <span className="font-bold text-sm text-slate-800">بخش بصری:</span>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg">
-                  یک نقشه حرارتی (Heat Map) که نشان می‌دهد با شروع واکسیناسیون، نقاط قرمز (بیماری) به نقاط سبز (سلامت) تبدیل می‌شوند.
-                </p>
-              </div>
-              <div className="space-y-3">
-                <div className="flex items-center gap-3">
-                  <FileText className="text-emerald-500" size={20} />
-                  <span className="font-bold text-sm text-slate-800">بخش متنی:</span>
-                </div>
-                <p className="text-xs text-slate-600 leading-relaxed bg-slate-50 p-3 rounded-lg">
-                  جمله‌ای کوتاه مانند «کاهش ۹۰ درصدی موارد ابتلا پس از اجرای طرح».
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 pt-4 border-t border-slate-100 flex items-center gap-2 text-emerald-700 font-bold text-xs">
-              <Clock size={16} />
-              نتیجه: مخاطب در کمتر از ۵ ثانیه متوجه «اثربخشی» مداخله می‌شود.
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-            <span className="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-black">۴</span>
-            چرا AAAS بر بصری‌سازی تاکید دارد؟
-          </h3>
-          <div className="bg-emerald-950 text-white p-6 rounded-2xl">
-            <p className="text-sm mb-4 italic text-emerald-200">انجمن پیشرفت علوم آمریکا معتقد است که «داده‌ای که دیده نشود، وجود ندارد».</p>
-            <ul className="space-y-3 text-xs text-slate-300">
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
-                افزایش استناد (Citation) به مقالات علمی می‌شود.
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
-                اعتماد عمومی به علم را از طریق شفاف‌سازی فرآیندها جلب می‌کند.
-              </li>
-              <li className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
-                تصمیم‌گیری‌های سیاسی را بر پایه شواهدِ ملموس سرعت می‌بخشد.
-              </li>
-            </ul>
-          </div>
-        </section>
-
-        <section className="bg-slate-50 p-6 rounded-[2rem] border border-slate-200">
-          <h5 className="text-xs font-bold text-slate-500 mb-4 uppercase tracking-widest">منابع برای مطالعه بیشتر:</h5>
-          <ul className="space-y-3 text-xs text-slate-600" dir="ltr">
-            <li className="flex items-start gap-2">
-              <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              AAAS Communication Toolkit
-            </li>
-            <li className="flex items-start gap-2">
-              <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              Tufte, E. R. (2001). The Visual Display of Quantitative Information.
-            </li>
-            <li className="flex items-start gap-2">
-              <ExternalLink size={14} className="shrink-0 mt-0.5 text-emerald-500" />
-              Knaflic, C. N. (2015). Storytelling with Data.
-            </li>
-          </ul>
-        </section>
       </div>
     )
   }
@@ -1913,6 +1605,7 @@ const DOWNLOADABLE_RESOURCES: DownloadMediaItem[] = [
     category: 'video',
     size: '۲۴۲ مگابایت',
     duration: '۱۲۵ دقیقه فیلم آموزشی',
+
     description: 'فیلمِ ضبط شده کامل وبینار تخصصی آشنایی با ترجمان دانش در علوم پزشکی، ویژه اعضای هیأت علمی دانشگاه تربیت مدرس.',
     downloadUrl: 'https://abrehamrahi.ir/o/public/ww3GMeGv/'
   },
@@ -1948,6 +1641,7 @@ const DOWNLOADABLE_RESOURCES: DownloadMediaItem[] = [
 const DigitalLibrary: React.FC = () => {
   const [selectedItem, setSelectedItem] = useState<LibraryItem | null>(null);
   const [activeTab, setActiveTab] = useState<'docs' | 'downloads'>('docs');
+  const [searchQuery, setSearchQuery] = useState('');
   
   // Interactive Simulated Downloads Tracker
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
@@ -1983,6 +1677,31 @@ const DigitalLibrary: React.FC = () => {
     }, 100);
   };
 
+  const filteredFourChapters = LIBRARY_ITEMS
+    .filter(it => ['textbook-ch1', 'textbook-ch2', 'kte-intro', 'beyond-paper'].includes(it.id.toString()))
+    .filter(it => {
+      const matchQuery = searchQuery.trim().toLowerCase();
+      if (!matchQuery) return true;
+      return it.title.toLowerCase().includes(matchQuery) || 
+             it.description.toLowerCase().includes(matchQuery);
+    });
+
+  const filteredToolbox = LIBRARY_ITEMS
+    .filter(it => !['textbook-ch1', 'textbook-ch2', 'kte-intro', 'beyond-paper'].includes(it.id.toString()))
+    .filter(it => {
+      const matchQuery = searchQuery.trim().toLowerCase();
+      if (!matchQuery) return true;
+      return it.title.toLowerCase().includes(matchQuery) || 
+             it.description.toLowerCase().includes(matchQuery);
+    });
+
+  const filteredDownloadableResources = DOWNLOADABLE_RESOURCES.filter(it => {
+    const matchQuery = searchQuery.trim().toLowerCase();
+    if (!matchQuery) return true;
+    return it.title.toLowerCase().includes(matchQuery) || 
+           it.description.toLowerCase().includes(matchQuery);
+  });
+
   return (
     <section id="library" className="py-24 bg-emerald-950 text-white relative overflow-hidden">
       {/* Subtle background glow */}
@@ -1997,7 +1716,7 @@ const DigitalLibrary: React.FC = () => {
         </FadeIn>
 
         {/* Dynamic & Sophisticated Greenish Switcher */}
-        <div className="flex justify-center mb-16">
+        <div className="flex justify-center mb-10">
           <div className="bg-slate-900/80 p-1.5 rounded-3xl border border-emerald-500/20 flex gap-1 backdrop-blur-xl">
             <button
               onClick={() => setActiveTab('docs')}
@@ -2025,122 +1744,297 @@ const DigitalLibrary: React.FC = () => {
           </div>
         </div>
 
+        {/* Dynamic Green-Themed Search Bar */}
+        <div className="max-w-2xl mx-auto mb-16 relative" dir="rtl">
+          <div className="relative flex items-center bg-slate-900/50 rounded-2xl border border-emerald-500/20 hover:border-emerald-500/40 focus-within:border-emerald-400/80 focus-within:shadow-[0_0_20px_rgba(16,185,129,0.15)] transition-all duration-300 backdrop-blur-md">
+            <div className="absolute right-4 text-emerald-450 flex items-center justify-center">
+              <Search size={18} className="animate-pulse" />
+            </div>
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={activeTab === 'docs' ? "جستجو در بین درس‌نامه‌ها، فصول چهارگانه و جعبه‌ابزارها..." : "جستجو در فیلم‌ها، وبینارها و اسلایدهای آموزشی..."}
+              className="w-full bg-transparent text-white text-right pr-12 pl-12 py-3.5 text-xs md:text-sm font-sans placeholder-slate-400 focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery('')}
+                className="absolute left-4 p-1 rounded-full text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"
+                title="پاک کردن جستجو"
+              >
+                <X size={14} />
+              </button>
+            )}
+          </div>
+        </div>
+
         {activeTab === 'downloads' ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {DOWNLOADABLE_RESOURCES.map((resource, idx) => {
-              const isDownloading = downloadingId === resource.id;
-              const isSuccess = downloadSuccessId === resource.id;
+          filteredDownloadableResources.length === 0 ? (
+            <div className="text-center py-16 bg-slate-900/20 border border-dashed border-emerald-500/10 rounded-[2.5rem] p-8 max-w-lg mx-auto backdrop-blur-md">
+              <p className="text-slate-400 text-sm mb-4">فیلم یا اسلاید آموزشی با این عنوان یافت نشد.</p>
+              <button 
+                onClick={() => setSearchQuery('')}
+                className="px-5 py-2.5 bg-emerald-600/30 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/30 rounded-xl text-xs transition-all duration-300 cursor-pointer shadow-md"
+              >
+                پاک کردن جستجو
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+              {filteredDownloadableResources.map((resource, idx) => {
+                const isDownloading = downloadingId === resource.id;
+                const isSuccess = downloadSuccessId === resource.id;
 
-              return (
-                <FadeIn key={resource.id} delay={idx * 100} direction="up">
-                  <div className="group p-8 bg-slate-900/40 rounded-[2.5rem] border border-emerald-500/10 hover:border-emerald-500/40 hover:bg-slate-900/70 transition-all duration-500 relative overflow-hidden backdrop-blur-md flex flex-col justify-between h-full hover:translate-y-[-5px]">
-                    
-                    {/* Background Visual Glow Accent */}
-                    <div className="absolute top-0 right-0 w-28 h-28 bg-emerald-500/5 rounded-full blur-[35px] pointer-events-none group-hover:bg-emerald-500/10 transition-colors"></div>
+                return (
+                  <FadeIn key={resource.id} delay={idx * 100} direction="up">
+                    <div className="group p-8 bg-slate-900/40 rounded-[2.5rem] border border-emerald-500/10 hover:border-emerald-500/40 hover:bg-slate-900/70 transition-all duration-500 relative overflow-hidden backdrop-blur-md flex flex-col justify-between h-full hover:translate-y-[-5px]">
+                      
+                      {/* Background Visual Glow Accent */}
+                      <div className="absolute top-0 right-0 w-28 h-28 bg-emerald-500/5 rounded-full blur-[35px] pointer-events-none group-hover:bg-emerald-500/10 transition-colors"></div>
 
-                    <div>
-                      {/* Top Meta info */}
-                      <div className="flex flex-wrap justify-between items-center gap-2 mb-6">
-                        <span className="text-[10px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-3 py-1 rounded-full font-bold">
-                          {resource.category === 'video' ? '🎬 فیلم وبینار مدرس' : '📊 اسلایدهای تخصصی KTE'}
-                        </span>
-                        <div className="text-[10px] text-slate-400 font-mono flex items-center gap-2">
-                          <span>{resource.size}</span>
-                          <span className="w-1.5 h-1.5 bg-slate-700 rounded-full"></span>
-                          <span>{resource.duration}</span>
+                      <div>
+                        {/* Top Meta info */}
+                        <div className="flex flex-wrap justify-between items-center gap-2 mb-6">
+                          <span className="text-[10px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-3 py-1 rounded-full font-bold">
+                            {resource.category === 'video' ? '🎬 فیلم وبینار مدرس' : '📊 اسلایدهای تخصصی KTE'}
+                          </span>
+                          <div className="text-[10px] text-slate-400 font-mono flex items-center gap-2">
+                            <span>{resource.size}</span>
+                            <span className="w-1.5 h-1.5 bg-slate-700 rounded-full"></span>
+                            <span>{resource.duration}</span>
+                          </div>
                         </div>
+
+                        {/* Title */}
+                        <h3 className="text-lg font-black text-white mb-3 group-hover:text-emerald-400 transition-colors leading-tight">
+                          {resource.title}
+                        </h3>
+
+                        {/* Description */}
+                        <p className="text-xs text-slate-300 font-light leading-relaxed mb-8">
+                          {resource.description}
+                        </p>
                       </div>
 
-                      {/* Title */}
-                      <h3 className="text-lg font-black text-white mb-3 group-hover:text-emerald-400 transition-colors leading-tight">
-                        {resource.title}
-                      </h3>
-
-                      {/* Description */}
-                      <p className="text-xs text-slate-300 font-light leading-relaxed mb-8">
-                        {resource.description}
-                      </p>
-                    </div>
-
-                    {/* Interactive Download System */}
-                    <div className="pt-6 border-t border-white/5 flex items-center justify-between gap-4 mt-auto">
-                      {isDownloading ? (
-                        <div className="w-full space-y-2">
-                          <div className="flex justify-between text-[10px] text-emerald-400 font-mono">
-                            <span>در حال برقراری ارتباط با سرور دانشگاه...</span>
-                            <span>{downloadProgress}%</span>
+                      {/* Interactive Download System */}
+                      <div className="pt-6 border-t border-white/5 flex items-center justify-between gap-4 mt-auto">
+                        {isDownloading ? (
+                          <div className="w-full space-y-2">
+                            <div className="flex justify-between text-[10px] text-emerald-400 font-mono">
+                              <span>در حال برقراری ارتباط با سرور دانشگاه...</span>
+                              <span>{downloadProgress}%</span>
+                            </div>
+                            <div className="w-full bg-slate-800/80 h-1 rounded-full overflow-hidden">
+                              <div 
+                                className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+                                style={{ width: `${downloadProgress}%` }}
+                              ></div>
+                            </div>
                           </div>
-                          <div className="w-full bg-slate-800/80 h-1 rounded-full overflow-hidden">
-                            <div 
-                              className="bg-emerald-500 h-full rounded-full transition-all duration-300"
-                              style={{ width: `${downloadProgress}%` }}
-                            ></div>
-                          </div>
-                        </div>
-                      ) : isSuccess ? (
-                        <button className="w-full py-3.5 bg-emerald-600 text-white rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-all">
-                          <span>دانلود استارت شد</span>
-                          <span className="w-4 h-4 bg-white/20 rounded-full flex items-center justify-center text-white text-[10px]">✓</span>
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() => handleResourceDownload(resource)}
-                          className="w-full py-3.5 bg-emerald-950/40 hover:bg-emerald-600 hover:text-white border border-emerald-500/20 hover:border-emerald-500 hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] text-slate-200 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-inner active:scale-98"
-                        >
-                          <Download size={14} className="text-emerald-400 group-hover:text-white transition-colors" />
-                          دانلود مستقیم فایل
-                          {resource.downloadUrl !== '#' && <span className="text-[9px] opacity-60">(مخزن تربیت مدرس)</span>}
-                        </button>
-                      )}
-                    </div>
+                        ) : isSuccess ? (
+                          <button className="w-full py-3.5 bg-emerald-600 text-white rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                            <span>دانلود استارت شد</span>
+                            <span className="w-4 h-4 bg-white/20 rounded-full flex items-center justify-center text-white text-[10px]">✓</span>
+                          </button>
+                        ) : (
+                          <button
+                            onClick={() => handleResourceDownload(resource)}
+                            className="w-full py-3.5 bg-emerald-950/40 hover:bg-emerald-600 hover:text-white border border-emerald-500/20 hover:border-emerald-500 hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] text-slate-200 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-inner active:scale-98"
+                          >
+                            <Download size={14} className="text-emerald-400 group-hover:text-white transition-colors" />
+                            دانلود مستقیم فایل
+                            {resource.downloadUrl !== '#' && <span className="text-[9px] opacity-60">(مخزن تربیت مدرس)</span>}
+                          </button>
+                        )}
+                      </div>
 
-                  </div>
-                </FadeIn>
-              );
-            })}
-          </div>
+                    </div>
+                  </FadeIn>
+                );
+              })}
+            </div>
+          )
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {LIBRARY_ITEMS.map((item, idx) => (
-            <FadeIn key={item.id} delay={idx * 100} direction="up">
-              <div 
-                onClick={() => item.content ? setSelectedItem(item) : null}
-                className={`group p-8 bg-slate-800/60 rounded-[2.5rem] border border-emerald-500/20 hover:bg-slate-800/80 hover:border-emerald-500/60 hover:translate-y-[-5px] shadow-[0_10px_30px_-10px_rgba(0,0,0,0.5),0_0_20px_rgba(16,185,129,0.1)] hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6),0_0_30px_rgba(16,185,129,0.4)] transition-all duration-300 flex flex-col h-full backdrop-blur-md ${item.content ? 'cursor-pointer' : ''}`}
-              >
-                <div className="w-14 h-14 bg-slate-700/50 rounded-2xl flex items-center justify-center text-emerald-400 mb-6 border border-emerald-500/10 group-hover:bg-emerald-600 group-hover:text-white group-hover:shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all duration-500">
-                  <item.icon size={28} />
+          <div className="space-y-16">
+            {/* Academic 4-Chapter Syllabus Dashboard/Timeline Section */}
+            <FadeIn direction="up">
+              <div className="bg-slate-900/60 border border-emerald-500/20 rounded-[3rem] p-8 backdrop-blur-xl relative overflow-hidden shadow-2xl">
+                {/* Decorative Elements */}
+                <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                <div className="absolute bottom-0 left-0 w-44 h-44 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div className="flex flex-col md:flex-row items-center justify-between border-b border-emerald-500/10 pb-6 mb-8 gap-4 text-right">
+                  <div>
+                    <h3 className="text-xl md:text-2xl font-black text-white flex items-center gap-2">
+                      <span className="w-2 h-6 bg-emerald-500 rounded-full inline-block"></span>
+                      دوره جامع درس‌نامه دانشگاهی (ساختار آموزشی چهارفصل)
+                    </h3>
+                    <p className="text-slate-400 text-xs mt-1.5 font-light">
+                      فصول اصلی و تخصصی ترجمان دانش تدوین‌شده توسط سرکار خانم دکتر فاطمه زارعی جهت توانمندسازی پژوهشگران و سیاست‌گذاران در فرآیند KTE.
+                    </p>
+                  </div>
+                  <div className="flex gap-2 text-[11px] bg-emerald-900/40 border border-emerald-500/20 px-4 py-2 rounded-full text-emerald-350 font-mono">
+                    <span className="font-bold">مجموع فصول: ۴ فصل مصوب</span>
+                  </div>
                 </div>
 
-                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors">
-                  {item.title}
-                </h3>
-                
-                <p className="text-sm text-slate-300 leading-relaxed mb-8 font-light flex-grow">
-                  {item.description}
-                </p>
+                {/* Path Map Visualizer */}
+                <div className="hidden lg:flex items-center justify-between px-12 mb-12 relative">
+                  <div className="absolute left-16 right-16 h-0.5 bg-emerald-500/10 top-1/2 -translate-y-1/2 z-0"></div>
+                  {[
+                    { num: 'فصل ۱', title: 'مقدمه‌ای بر ترجمان دانش', desc: 'مفاهیم و شکاف علم تا عمل' },
+                    { num: 'فصل ۲', title: 'مبانی نظری و تاریخچه بومی', desc: 'نهادها و مدل‌های بومی ایران' },
+                    { num: 'فصل ۳', title: 'ترجمه و تبادل شواهد علمی', desc: 'همبری و پیوند دوطرفه KTE' },
+                    { num: 'فصل ۴', title: 'از پژوهش تا اثرگذاری حقیقی', desc: 'موانع، ساختارهای عبور و شواهد' },
+                  ].map((step, idx) => (
+                    <div 
+                      key={idx} 
+                      className="flex flex-col items-center relative z-10 group cursor-pointer"
+                      onClick={() => {
+                        const targetId = idx === 0 ? 'textbook-ch1' : idx === 1 ? 'textbook-ch2' : idx === 2 ? 'kte-intro' : 'beyond-paper';
+                        const item = LIBRARY_ITEMS.find(it => it.id === targetId);
+                        if (item) setSelectedItem(item);
+                      }}
+                    >
+                      <div className="w-10 h-10 bg-slate-800 border-2 border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center text-xs font-bold font-sans group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-400 group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all duration-300">
+                        {idx + 1}
+                      </div>
+                      <span className="text-xs font-bold text-white mt-3 group-hover:text-emerald-400 transition-colors">{step.num}</span>
+                      <span className="text-[10px] text-slate-400 mt-1">{step.title}</span>
+                    </div>
+                  ))}
+                </div>
 
-                <div className="pt-6 border-t border-white/5">
-                  <button 
-                    className="flex items-center gap-2 text-xs font-bold text-emerald-400 hover:text-emerald-300 hover:gap-4 transition-all"
-                  >
-                    {item.id === 3 ? 'مشاهده واژه‌نامه' : item.id === 2 ? 'مشاهده راهنما' : 'مشاهده منبع'}
-                    <ExternalLink size={14} className="opacity-70" />
-                  </button>
+                {/* 4-Chapter Card Layout */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {filteredFourChapters.map((item) => {
+                    // Normalize details
+                    let chapterNum = "فصل اول";
+                    let readingTime = "۱۵ دقیقه";
+                    let badgeColor = "bg-emerald-500/10 text-emerald-300 border-emerald-500/20";
+                    let displayTitle = item.title;
+
+                    if (item.id === 'textbook-ch2') {
+                      chapterNum = "فصل دوم";
+                      readingTime = "۱۸ دقیقه";
+                      badgeColor = "bg-teal-500/10 text-teal-300 border-teal-500/20";
+                    } else if (item.id === 'kte-intro') {
+                      chapterNum = "فصل سوم";
+                      readingTime = "۱۴ دقیقه";
+                      badgeColor = "bg-sky-500/10 text-sky-300 border-sky-500/20";
+                      displayTitle = "درس‌نامه ترجمان دانش: فصل سوم (فرآیندهای نوین KTE و یکپارچه‌سازی شواهد)";
+                    } else if (item.id === 'beyond-paper') {
+                      chapterNum = "فصل چهارم";
+                      readingTime = "۱۲ دقیقه";
+                      badgeColor = "bg-amber-500/10 text-amber-300 border-amber-500/20";
+                      displayTitle = "درس‌نامه ترجمان دانش: فصل چهارم (چرخه اثرگذاری و عبور از دره مرگ مقالات علمی)";
+                    }
+
+                    return (
+                      <div
+                        key={item.id}
+                        onClick={() => setSelectedItem(item)}
+                        className="group p-6 bg-slate-950/40 rounded-[2rem] border border-emerald-500/10 hover:border-emerald-500/40 hover:bg-slate-900/40 transition-all duration-300 cursor-pointer flex flex-col justify-between hover:translate-y-[-4px] shadow-lg relative overflow-hidden"
+                      >
+                        {/* Soft corner border gradient effect */}
+                        <div className="absolute top-0 right-0 w-2 h-2 bg-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-bl-xl"></div>
+
+                        <div>
+                          <div className="flex justify-between items-center mb-4">
+                            <span className={`text-[10px] px-3 py-1 rounded-full border ${badgeColor} font-bold`}>
+                              {chapterNum}
+                            </span>
+                            <span className="text-[10px] text-slate-400 flex items-center gap-1 font-mono">
+                              <Clock size={12} className="text-emerald-400" />
+                              زمان مطالعه: {readingTime}
+                            </span>
+                          </div>
+
+                          <h4 className="text-base font-bold text-white mb-3 group-hover:text-emerald-400 transition-colors leading-relaxed">
+                            {displayTitle}
+                          </h4>
+
+                          <p className="text-xs text-slate-300 font-light leading-relaxed mb-6">
+                            {item.description}
+                          </p>
+                        </div>
+
+                        <div className="pt-4 border-t border-white/5 flex items-center justify-between">
+                          <span className="text-xs text-emerald-400 font-bold group-hover:text-emerald-300 flex items-center gap-1.5 transition-all">
+                            شروع مطالعه درس‌نامه
+                            <BookOpen size={14} className="group-hover:rotate-12 transition-transform" />
+                          </span>
+                          <span className="text-[10px] text-slate-500 font-serif">نسخه معتبر دپارتمان</span>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </FadeIn>
-          ))}
-          
-          <FadeIn delay={600} direction="up">
-            <div className="p-8 rounded-[2.5rem] border-2 border-dashed border-emerald-500/20 flex flex-col items-center justify-center text-center h-full bg-slate-800/40 group hover:border-emerald-500/40 hover:bg-slate-800/60 transition-all duration-300">
-              <div className="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center text-slate-500 mb-4 group-hover:scale-110 group-hover:text-emerald-400 transition-all">
-                <Library size={24} />
+
+            {/* Toolbox & Secondary Documents Grid */}
+            <div className="space-y-6">
+              <div className="text-right border-r-4 border-emerald-500/30 pr-4">
+                <h3 className="text-lg font-black text-white">ابزارهای تکمیلی، قالب‌های استخراج و مراجع کاربردی</h3>
+                <p className="text-slate-400 text-xs mt-1 font-light">
+                  جعبه‌ابزارها، واژه‌نامه‌ها و مدل‌های تعاملی مکمل در کادربندی بهینه شواهد پژوهشی.
+                </p>
               </div>
-              <h3 className="text-sm font-bold text-slate-300">پیشنهاد منبع جدید</h3>
-              <p className="text-[10px] text-slate-400 mt-2 px-4">منبع مفیدی در اختیار دارید؟ با ما به اشتراک بگذارید.</p>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredToolbox.map((item, idx) => (
+                  <FadeIn key={item.id} delay={idx * 50} direction="up">
+                    <div 
+                      onClick={() => item.content ? setSelectedItem(item) : null}
+                      className="group p-6 bg-slate-900/40 rounded-[2rem] border border-emerald-500/10 hover:bg-slate-900/70 hover:border-emerald-500/30 hover:translate-y-[-3px] transition-all duration-300 flex flex-col h-full justify-between cursor-pointer"
+                    >
+                      <div>
+                        {/* Icon */}
+                        <div className="w-11 h-11 bg-slate-800/80 rounded-xl flex items-center justify-center text-emerald-400 mb-4 border border-emerald-500/5 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
+                          <item.icon size={20} />
+                        </div>
+
+                        {/* Title */}
+                        <h4 className="text-base font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">
+                          {item.title}
+                        </h4>
+                        
+                        {/* Description */}
+                        <p className="text-xs text-slate-450 leading-relaxed font-light mb-4">
+                          {item.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-4 border-t border-white/5 flex items-center justify-between">
+                        <button 
+                          className="flex items-center gap-1.5 text-[11px] font-bold text-emerald-400 hover:text-emerald-300 transition-colors"
+                        >
+                          {item.id === 3 ? 'مشاهده واژه‌نامه تخصصی' : item.id === 2 ? 'مشاهده خلاصه سیاستی' : 'مشاهده جعбе‌ابزار'}
+                          <ExternalLink size={12} className="opacity-70" />
+                        </button>
+                        <span className="text-[10px] text-slate-650 bg-slate-950 px-2 py-0.5 rounded font-sans">{item.category || "ابزار کمکی"}</span>
+                      </div>
+                    </div>
+                  </FadeIn>
+                ))}
+                
+                {/* Custom Suggest Source Card */}
+                <FadeIn delay={200} direction="up">
+                  <div className="p-6 rounded-[2rem] border-2 border-dashed border-emerald-500/15 flex flex-col items-center justify-center text-center h-full bg-slate-900/20 group hover:border-emerald-500/30 hover:bg-slate-900/40 transition-all duration-300">
+                    <div className="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center text-slate-400 mb-3 group-hover:scale-110 group-hover:text-emerald-400 transition-all duration-300">
+                      <Library size={20} />
+                    </div>
+                    <h4 className="text-xs font-bold text-slate-300">پیشنهاد منبع جدید</h4>
+                    <p className="text-[10px] text-slate-550 mt-1.5 px-4 leading-relaxed">
+                      منبع یا پیشنهادی دارید؟ با ایمیل <span className="font-mono text-emerald-400">healcono@gmal.com</span> مکاتبه نموده یا با شناسه تلگرام <span className="font-mono text-emerald-400">@healthcono</span> در ارتباط باشید.
+                    </p>
+                  </div>
+                </FadeIn>
+              </div>
             </div>
-          </FadeIn>
-        </div>
+          </div>
         )}
       </div>
 
@@ -2152,7 +2046,7 @@ const DigitalLibrary: React.FC = () => {
             onClick={() => setSelectedItem(null)}
           ></div>
           
-          <div className="relative bg-white w-full max-w-2xl rounded-[3rem] shadow-2xl overflow-hidden animate-slideUp max-h-[80vh] flex flex-col">
+          <div className="relative bg-white w-full max-w-4xl rounded-[3rem] shadow-2xl overflow-hidden animate-slideUp max-h-[85vh] flex flex-col">
             <div className="p-8 bg-emerald-950 text-white relative border-b border-emerald-500/20 shrink-0">
               <button 
                 onClick={() => setSelectedItem(null)}
