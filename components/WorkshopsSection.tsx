@@ -7,8 +7,8 @@ import {
 } from 'lucide-react';
 
 const WorkshopsSection: React.FC = () => {
-  const posterLink = "https://abrehamrahi.ir/o/public/ErvRjJk7/";
-  const joinLink = "https://vclass1.modares.ac.ir/rooms/csr-oiq-huv-y2s/join";
+  const posterLink = "https://abrehamrahi.ir/o/public/ww3GMeGv/";
+  const joinLink = "https://vclass1.modares.ac.ir/rooms/zo3-9ov-rln-ax3/join";
 
   return (
     <section id="workshops" className="container mx-auto px-6 py-12">
@@ -54,11 +54,11 @@ const WorkshopsSection: React.FC = () => {
               <div className="space-y-3 mb-8 flex-grow">
                 <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <Calendar className="w-4 h-4 text-emerald-600" />
-                  چهارشنبه ۶ اسفند ۱۴۰۳
+                  چهارشنبه ۲۰ خرداد ۱۴۰۵
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <Clock className="w-4 h-4 text-emerald-600" />
-                  ساعت ۹:۰۰ الی ۱۱:۰۰ صبح
+                  ساعت ۱۰ - ۱۲
                 </div>
                 <div className="flex items-center gap-3 text-sm text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <Building className="w-4 h-4 text-emerald-600" />
