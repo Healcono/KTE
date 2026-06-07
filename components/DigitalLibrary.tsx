@@ -21,11 +21,401 @@ interface LibraryItem {
 
 const LIBRARY_ITEMS: LibraryItem[] = [
   {
-    id: 1,
-    title: 'راهنمای گام‌به‌گام KTE',
-    description: 'راهنمایی گام‌به‌گام برای پژوهشگران جهت کاربردی‌سازی نتایج پژوهش در محیط واقعی.',
+    id: 'textbook-ch1',
+    title: 'درس‌نامه ترجمان دانش: فصل اول (مقدمه‌ای بر ترجمان دانش)',
+    category: 'درس‌نامه',
+    date: 'خرداد ۱۴۰۵',
     icon: Book,
-    link: '#'
+    description: 'مفهوم ترجمان دانش، ضرورت شکل‌گیری، شکاف دانش تا عمل (Know-Do Gap)، تفاوت با انتشار پژوهش، مفاهیم کلیدی، نقش در تصمیم‌گیری‌ها و اهمیت آن در علوم سلامت و جامعه.',
+    link: '#',
+    content: (
+      <div className="space-y-8 text-slate-700 leading-loose text-justify animate-fadeIn" dir="rtl">
+        <div className="flex items-center gap-4 text-sm text-slate-500 mb-6 border-b pb-4">
+          <span className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full font-medium">درس‌نامه تخصصی (فصل اول)</span>
+          <span className="flex items-center gap-1"><Clock size={14} /> زمان مطالعه: ۱۵ دقیقه</span>
+          <span className="flex items-center gap-1"><CheckCircle2 size={14} className="text-emerald-500" /> تأیید شده توسط دپارتمان</span>
+        </div>
+
+        {/* اهداف یادگیری */}
+        <section className="bg-emerald-50/50 border border-emerald-100 p-6 rounded-2xl">
+          <h3 className="text-base font-bold text-emerald-900 mb-3 flex items-center gap-2">
+            <CheckCircle2 size={18} className="text-emerald-600" />
+            اهداف یادگیری
+          </h3>
+          <p className="text-sm text-slate-800 mb-3 font-medium">پس از مطالعه این فصل، انتظار می‌رود فراگیر بتواند:</p>
+          <ul className="grid md:grid-cols-2 gap-2 text-xs text-slate-600 list-disc list-inside">
+            <li>مفهوم ترجمان دانش (Knowledge Translation) را تعریف کند.</li>
+            <li>ضرورت شکل‌گیری این حوزه را توضیح دهد.</li>
+            <li>شکاف دانش تا عمل (Know-Do Gap) را تشریح نماید.</li>
+            <li>تفاوت ترجمان دانش با انتشار پژوهش را بیان کند.</li>
+            <li>مفاهیم کلیدی مرتبط با ترجمان دانش را از یکدیگر تفکیک نماید.</li>
+            <li>نقش ترجمان دانش را در تصمیم‌گیری مبتنی بر شواهد توضیح دهد.</li>
+            <li>اهمیت ترجمان دانش را در نظام سلامت، آموزش و سیاست‌گذاری درک کند.</li>
+          </ul>
+        </section>
+
+        {/* ۱-۱. مقدمه */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۱-۱</span>
+            مقدمه
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            در دهه‌های اخیر، جهان شاهد رشد بی‌سابقه تولید دانش علمی بوده است. هر روز هزاران مقاله علمی در حوزه‌های مختلف منتشر می‌شود و پژوهشگران به طور مستمر در حال تولید شواهد جدید هستند. با این حال، تولید دانش به تنهایی تضمین‌کننده حل مشکلات جامعه نیست.
+          </p>
+          <div className="bg-slate-50 border-r-4 border-slate-400 p-4 rounded-l-xl text-slate-700 italic text-sm">
+            <p className="font-bold mb-1">پرسش اساسی این است:</p>
+            «اگر دانش تولید شده است، چرا بسیاری از مشکلات همچنان پابرجا هستند؟»
+          </div>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            به عنوان مثال، ممکن است پژوهشگران بهترین روش‌های پیشگیری از بیماری‌های قلبی را شناسایی کرده باشند، اما این دانش تا زمانی که توسط پزشکان، مدیران سلامت، سیاست‌گذاران و مردم به کار گرفته نشود، تأثیر واقعی خود را نشان نخواهد داد. همین مسئله زمینه‌ساز شکل‌گیری حوزه‌ای شد که امروزه آن را با عنوان <strong className="text-emerald-700">«ترجمان دانش»</strong> می‌شناسیم.
+          </p>
+        </section>
+
+        {/* ۱-۲. چرا ترجمان دانش اهمیت دارد؟ */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۱-۲</span>
+            چرا ترجمان دانش اهمیت دارد؟
+          </h3>
+          <h4 className="font-bold text-slate-800 text-sm">انفجار تولید دانش</h4>
+          <p className="text-sm text-slate-600">
+            سرعت تولید دانش در جهان به طور چشمگیری افزایش یافته است. برخی برآوردها نشان می‌دهند:
+          </p>
+
+          <div className="overflow-hidden rounded-xl border border-slate-200 max-w-md mx-auto">
+            <table className="w-full text-xs text-right text-slate-600">
+              <thead className="bg-slate-100 text-slate-700">
+                <tr>
+                  <th className="px-4 py-2 border-b border-l">سال</th>
+                  <th className="px-4 py-2 border-b">زمان تقریبی دو برابر شدن دانش</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b">
+                  <td className="px-4 py-2 border-l">1950</td>
+                  <td className="px-4 py-2">حدود ۵۰ سال</td>
+                </tr>
+                <tr className="border-b">
+                  <td className="px-4 py-2 border-l">1980</td>
+                  <td className="px-4 py-2">حدود ۷ سال</td>
+                </tr>
+                <tr className="border-b">
+                  <td className="px-4 py-2 border-l">2010</td>
+                  <td className="px-4 py-2">حدود ۳.۵ سال</td>
+                </tr>
+                <tr>
+                  <td className="px-4 py-2 border-l">2020</td>
+                  <td className="px-4 py-2">کمتر از یک سال</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p className="text-sm text-slate-600 leading-relaxed">
+            این رشد خیره‌کننده موجب شده است که متخصصان، مدیران و سیاست‌گذاران با حجم عظیمی از اطلاعات مواجه شوند. اما مشکل اصلی کمبود دانش نیست؛ بلکه استفاده مؤثر از دانش است.
+          </p>
+
+          <div className="bg-amber-50 border-r-4 border-amber-500 p-5 rounded-l-xl">
+            <h4 className="font-bold text-amber-900 text-sm mb-1 flex items-center gap-1">
+              <Info size={16} />
+              شکاف دانش تا عمل (Know-Do Gap)
+            </h4>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              یکی از مهم‌ترین مفاهیم در ترجمان دانش، شکاف دانش تا عمل است. این شکاف فرآیند تبدیل «آنچه می‌دانیم» (Knowledge) به «آنچه انجام می‌دهیم» (Practice) را به تعویق می‌اندازد. به عبارت دیگر، بسیاری از شواهد علمی هرگز به تصمیم‌گیری، سیاست‌گذاری یا عمل روزمره راه پیدا نمی‌کنند. مطالعات نشان می‌دهند که به طور متوسط بیش از یک دهه طول می‌کشد تا نتایج پژوهش‌ها به طور گسترده وارد عمل شوند.
+            </p>
+          </div>
+
+          <h4 className="font-bold text-slate-800 text-sm mt-4">پیامدهای شکاف دانش تا عمل</h4>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="p-4 bg-rose-50 border border-rose-100 rounded-xl">
+              <h5 className="font-bold text-rose-900 text-xs mb-2">برای بیماران</h5>
+              <ul className="text-[11px] text-rose-700 space-y-1 list-disc list-inside">
+                <li>دریافت خدمات کمتر اثربخش</li>
+                <li>افزایش عوارض بیماری</li>
+                <li>کاهش کیفیت زندگی</li>
+              </ul>
+            </div>
+            <div className="p-4 bg-blue-50 border border-blue-100 rounded-xl">
+              <h5 className="font-bold text-blue-900 text-xs mb-2">برای سازمان‌ها</h5>
+              <ul className="text-[11px] text-blue-700 space-y-1 list-disc list-inside">
+                <li>کاهش بهره‌وری</li>
+                <li>هدررفت منابع</li>
+                <li>تصمیم‌گیری‌های ناکارآمد</li>
+              </ul>
+            </div>
+            <div className="p-4 bg-indigo-50 border border-indigo-100 rounded-xl">
+              <h5 className="font-bold text-indigo-900 text-xs mb-2">برای جامعه</h5>
+              <ul className="text-[11px] text-indigo-700 space-y-1 list-disc list-inside">
+                <li>افزایش هزینه‌های سلامت</li>
+                <li>کاهش اثربخشی سیاست‌ها</li>
+                <li>کند شدن توسعه اجتماعی</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ۱-۳. ترجمان دانش چیست؟ */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۱-۳</span>
+            ترجمان دانش چیست؟
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            <strong>تعریف ترجمان دانش:</strong> فرآیندی پویا و نظام‌مند است که طی آن دانش تولیدشده از طریق پژوهش، به شکلی مناسب در اختیار استفاده‌کنندگان قرار گرفته و در تصمیم‌گیری‌ها، سیاست‌ها و اقدامات عملی به کار گرفته می‌شود. به بیان ساده‌تر یعنی: <span className="text-emerald-700 font-bold">تبدیل شواهد علمی به عمل.</span>
+          </p>
+
+          <div className="grid md:grid-cols-2 gap-4 mt-2">
+            <div className="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <h4 className="font-bold text-slate-800 text-xs mb-2 text-emerald-700">تعریف مؤسسه پژوهش سلامت کانادا (CIHR)</h4>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                یکی از شناخته‌شده‌ترین تعاریف توسط CIHR ارائه شده است: ترجمان دانش فرآیندی پویا و تکرارشونده شامل <strong>سنتز دانش</strong>، <strong>انتشار دانش</strong>، <strong>تبادل دانش</strong> و <strong>کاربرد اخلاقی دانش</strong> با هدف بهبود سلامت، ارتقای خدمات سلامت و تقویت نظام سلامت است.
+              </p>
+            </div>
+            <div className="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <h4 className="font-bold text-slate-800 text-xs mb-2 text-emerald-700">تعریف سازمان جهانی بهداشت (WHO)</h4>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                سازمان جهانی بهداشت ترجمان دانش را به عنوان مجموعه فعالیت‌هایی می‌داند که موجب می‌شود شواهد علمی جدید در تمام سطوح و فرآیندهای تصمیم‌گیری به صورت مؤثر و کاربردی مورد استفاده قرار گیرند.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ۱-۴. اجزای اصلی ترجمان دانش */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۱-۴</span>
+            اجزای اصلی ترجمان دانش
+          </h3>
+          <p className="text-sm text-slate-600">ترجمان دانش را می‌توان به چهار جزء اصلی تقسیم کرد:</p>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+              <span className="text-lg block mb-1">🔬</span>
+              <h5 className="font-bold text-slate-800 text-xs mb-1">۱. تولید دانش</h5>
+              <p className="text-[10px] text-slate-500">پژوهش‌های اولیه، مطالعات مداخله‌ای، مشاهده‌ای و کارآزمایی‌های بالینی</p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+              <span className="text-lg block mb-1">🧬</span>
+              <h5 className="font-bold text-slate-800 text-xs mb-1">۲. سنتز دانش</h5>
+              <p className="text-[10px] text-slate-500">ادغام داده‌ها، مرورهای نظام‌مند، فراتحلیل‌ها و راهنماهای بالینی</p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+              <span className="text-lg block mb-1">📢</span>
+              <h5 className="font-bold text-slate-800 text-xs mb-1">۳. انتشار و تبادل</h5>
+              <p className="text-[10px] text-slate-500">خلاصه‌های سیاستی، اینفوگرافیک‌ها، گزارش‌های مدیریتی و کارگاه‌ها</p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+              <span className="text-lg block mb-1">💼</span>
+              <h5 className="font-bold text-slate-800 text-xs mb-1">۴. استفاده از دانش</h5>
+              <p className="text-[10px] text-slate-500">تغییر واقعی رفتارها، عملکرد سازمانی، تدوین سیاست‌ها و اصلاح دستورالعمل‌ها</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ۱-۵. ترجمان دانش چه چیزی نیست؟ */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۱-۵</span>
+            ترجمان دانش چه چیزی نیست؟
+          </h3>
+          <p className="text-sm text-slate-600">درک صحیح این علم مستلزم شناخت برخی سوءبرداشت‌های رایج است:</p>
+
+          <div className="space-y-3">
+            <div className="bg-white border p-4 rounded-xl flex items-start gap-3">
+              <div className="bg-rose-100 text-rose-700 px-2 py-0.5 rounded font-bold text-xs mt-1">۱</div>
+              <div>
+                <h5 className="font-bold text-slate-800 text-xs">تصور نادرست: ترجمان دانش یعنی انتشار مقاله</h5>
+                <p className="text-xs text-rose-800 mt-1"><strong>واقعیت:</strong> خیر. چاپ مقاله تنها بخشی از فرآیند اولیه است. اگر نتایج مقاله مورد استفاده و عمل قرار نگیرد، ترجمان دانش هنوز به ثمر ننشسته است.</p>
+              </div>
+            </div>
+            <div className="bg-white border p-4 rounded-xl flex items-start gap-3">
+              <div className="bg-rose-100 text-rose-700 px-2 py-0.5 rounded font-bold text-xs mt-1">۲</div>
+              <div>
+                <h5 className="font-bold text-slate-800 text-xs">تصور نادرست: ترجمان دانش یعنی آموزش</h5>
+                <p className="text-xs text-rose-800 mt-1"><strong>واقعیت:</strong> خیر. آموزش صرفاً یکی از ابزارهای انتقال دانش است، نه کلیت فرآیند چندجانبه‌ی ترجمان دانش.</p>
+              </div>
+            </div>
+            <div className="bg-white border p-4 rounded-xl flex items-start gap-3">
+              <div className="bg-rose-100 text-rose-700 px-2 py-0.5 rounded font-bold text-xs mt-1">۳</div>
+              <div>
+                <h5 className="font-bold text-slate-800 text-xs">تصور نادرست: ترجمان دانش فقط برای پژوهشگران است</h5>
+                <p className="text-xs text-rose-800 mt-1"><strong>واقعیت:</strong> خیر. بازیگران اصلی ترجمان دانش شامل سیاست‌گذاران، مدیران، متخصصان، رسانه‌ها، بیماران و عموم مردم هستند.</p>
+              </div>
+            </div>
+            <div className="bg-white border p-4 rounded-xl flex items-start gap-3">
+              <div className="bg-rose-100 text-rose-700 px-2 py-0.5 rounded font-bold text-xs mt-1">۴</div>
+              <div>
+                <h5 className="font-bold text-slate-800 text-xs">تصور نادرست: ترجمان دانش فقط در حوزه سلامت کاربرد دارد</h5>
+                <p className="text-xs text-rose-800 mt-1"><strong>واقعیت:</strong> خیر. امروزه در حوزه‌های متنوع علمی همچون آموزش، محیط زیست، مدیریت، صنعت، کشاورزی و فناوری به کار می‌رود.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ۱-۶. مفاهیم مرتبط با ترجمان دانش */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۱-۶</span>
+            مفاهیم مرتبط با ترجمان دانش
+          </h3>
+          <p className="text-sm text-slate-600">در ادبیات این حوزه اصطلاحات متعددی استفاده می‌شود که با یکدیگر پیوند دارند:</p>
+
+          <div className="overflow-hidden rounded-xl border border-slate-200">
+            <table className="w-full text-xs text-right text-slate-600">
+              <thead className="bg-slate-100 text-slate-700">
+                <tr>
+                  <th className="px-4 py-2 border-l border-b text-slate-900 font-bold">اصطلاح انگلیسی (LTR)</th>
+                  <th className="px-4 py-2 border-b text-slate-900 font-bold">مفهوم فارسی</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="border-b hover:bg-slate-50/50">
+                  <td className="px-4 py-2 border-l" dir="ltr">Knowledge Translation</td>
+                  <td className="px-4 py-2">ترجمان دانش</td>
+                </tr>
+                <tr className="border-b hover:bg-slate-50/50">
+                  <td className="px-4 py-2 border-l" dir="ltr">Knowledge Transfer</td>
+                  <td className="px-4 py-2">انتقال دانش</td>
+                </tr>
+                <tr className="border-b hover:bg-slate-50/50">
+                  <td className="px-4 py-2 border-l" dir="ltr">Knowledge Exchange</td>
+                  <td className="px-4 py-2">تبادل دانش</td>
+                </tr>
+                <tr className="border-b hover:bg-slate-50/50">
+                  <td className="px-4 py-2 border-l" dir="ltr">Dissemination</td>
+                  <td className="px-4 py-2">انتشار هدفمند دانش</td>
+                </tr>
+                <tr className="border-b hover:bg-slate-50/50">
+                  <td className="px-4 py-2 border-l" dir="ltr">Implementation</td>
+                  <td className="px-4 py-2">پیاده‌سازی</td>
+                </tr>
+                <tr className="border-b hover:bg-slate-50/50">
+                  <td className="px-4 py-2 border-l" dir="ltr">Research Utilization</td>
+                  <td className="px-4 py-2">استفاده از پژوهش</td>
+                </tr>
+                <tr className="border-b hover:bg-slate-50/50">
+                  <td className="px-4 py-2 border-l" dir="ltr">Evidence-Informed Decision Making</td>
+                  <td className="px-4 py-2">تصمیم‌گیری مبتنی بر شواهد</td>
+                </tr>
+                <tr className="hover:bg-slate-50/50">
+                  <td className="px-4 py-2 border-l" dir="ltr">Knowledge-to-Action</td>
+                  <td className="px-4 py-2">چارچوب دانش تا عمل</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[11px] text-slate-500 italic">توجه: ترجمان دانش معمولاً مفهومی جامع‌تر محسوب می‌شود و بسیاری از این فعالیت‌ها را در بر می‌گیرد.</p>
+        </section>
+
+        {/* ۱-۷. اهداف ترجمان دانش */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۱-۷</span>
+            اهداف ترجمان دانش
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            <div className="p-3 bg-emerald-50 rounded-xl text-center">
+              <h5 className="font-bold text-emerald-900 text-xs mb-1">اهداف فردی</h5>
+              <p className="text-[10px] text-slate-600">افزایش آگاهی، بهبود مهارت‌ها، اصلاح رفتارها</p>
+            </div>
+            <div className="p-3 bg-blue-50 rounded-xl text-center">
+              <h5 className="font-bold text-blue-900 text-xs mb-1">اهداف حرفه‌ای</h5>
+              <p className="text-[10px] text-slate-600">بهبود عملکرد متخصصان، ارتقای کیفیت خدمات</p>
+            </div>
+            <div className="p-3 bg-indigo-50 rounded-xl text-center">
+              <h5 className="font-bold text-indigo-900 text-xs mb-1">اهداف سازمانی</h5>
+              <p className="text-[10px] text-slate-600">افزایش بهره‌وری، بهبود تصمیم‌گیری سازگار</p>
+            </div>
+            <div className="p-3 bg-amber-50 rounded-xl text-center">
+              <h5 className="font-bold text-amber-900 text-xs mb-1">اهداف سیاستی</h5>
+              <p className="text-[10px] text-slate-600">تدوین سیاست‌های شواهد-محور، اصلاح قوانین</p>
+            </div>
+            <div className="p-3 bg-rose-50 rounded-xl text-center">
+              <h5 className="font-bold text-rose-900 text-xs mb-1">اهداف اجتماعی</h5>
+              <p className="text-[10px] text-slate-600">ارتقای سلامت کل جامعه، کاهش نابرابری‌ها، توسعه پایدار</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ۱-۸. نمونه‌ای واقعی از ترجمان دانش */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۱-۸</span>
+            نمونه‌ پژوهشی کاربردی
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            فرض کنید پژوهشگری مطالعه‌ای درباره <strong>تأثیر یک اپلیکیشن آموزشی محیط‌زیستی برای دانش‌آموزان</strong> انجام داده است.
+          </p>
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="p-4 bg-rose-50 border border-rose-100 rounded-xl">
+              <span className="text-xs bg-rose-200 text-rose-700 px-2 py-0.5 rounded font-bold">فقط تولید دانش رخ داده است اگر:</span>
+              <p className="text-xs text-rose-900 mt-2">نتیجه مطالعه صرفاً در قالب یک مقاله علمی منتشر شود و در قفسه کتابخانه‌ها انباشته گردد.</p>
+            </div>
+            <div className="p-4 bg-emerald-50 border border-emerald-100 rounded-xl">
+              <span className="text-xs bg-emerald-200 text-emerald-700 px-2 py-0.5 rounded font-bold">فرآیند ترجمان دانش کامل شده است اگر:</span>
+              <ul className="text-xs text-emerald-900 mt-2 space-y-1 list-disc list-inside">
+                <li>برای مدیران مدارس خلاصه مدیریتی تهیه شود.</li>
+                <li>برای معلمان بسته آموزشی جذاب طراحی گردد.</li>
+                <li>برای والدین اینفوگرافیک‌های اطلاع‌رسانی ارسال شود.</li>
+                <li>وزارت آموزش و پرورش از نتایج برای تدوین برنامه‌های درسی جدید استفاده کنند.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* ۱-۹. پیامدهای موفق */}
+        <section className="bg-slate-900 text-slate-300 p-6 rounded-[2rem]">
+          <h3 className="text-sm font-bold text-emerald-400 mb-3 flex items-center gap-2">
+            <CheckCircle2 size={16} />
+            پیامدهای موفقیت‌آمیز ترجمان دانش
+          </h3>
+          <ul className="grid md:grid-cols-2 gap-2 text-xs text-slate-300">
+            <li className="flex items-center gap-2">⏱️ افزایش و بهبود کیفیت خدمات سلامت</li>
+            <li className="flex items-center gap-2">📉 کاهش چشمگیر هزینه‌های درمان و اتلاف منابع</li>
+            <li className="flex items-center gap-2">🛡️ کاهش خطاهای حرفه‌ای و خطرات جانبی</li>
+            <li className="flex items-center gap-2">🤝 افزایش میزان رضایت‌مندی کلیه ذینفعان</li>
+            <li className="flex items-center gap-2">🏛️ بهبود کیفی و ساختاری فرآیند سیاست‌گذاری</li>
+            <li className="flex items-center gap-2">📈 افزایش مستمر اثربخشی برنامه‌های توسعه‌ای</li>
+          </ul>
+        </section>
+
+        {/* خلاصه فصل، خودارزیابی، تمرین عملی */}
+        <section className="space-y-4 pt-4 border-t">
+          <div className="bg-slate-50 p-6 rounded-2xl border">
+            <h4 className="font-bold text-slate-900 text-sm mb-2">خلاصه فصل اول</h4>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              در این فصل آموختیم که ترجمان دانش پاسخ استراتژیک به شکاف شدید میان داده‌های علمی تولیدشده و برنامه‌ریزی‌های عملی است. هدف نهایی آن، به کارگیری هوشمندانه شواهد در صحنه عمل، سیاست‌گذاری و ارتقای کیفیت زندگی بشر در تمام ابعاد است. این فرآیند فراتر از یک انتشار سنتی یا آموزش ساده و نیازمند مشارکت همگانی کلیه گروه‌های ذینفع است.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="p-5 bg-white border rounded-xl">
+              <h4 className="font-bold text-emerald-900 text-xs mb-3">❓ پرسش‌های خودارزیابی</h4>
+              <ol className="text-xs text-slate-600 space-y-2 list-decimal list-inside">
+                <li>منظور از شکاف ملتهب دانش تا عمل چیست؟</li>
+                <li>چرا صرفاً تولید دانش به تنهایی حلال مشکلات نیست؟</li>
+                <li>تفاوت میان ترجمان دانش با انتقال یک‌طرفه‌ی آن در چیست؟</li>
+                <li>سیر تاریخی و چهار جزء اصلی ترجمان دانش را بنویسید.</li>
+                <li>سه نمونه اصلی از پیامدهای موفق ترجمان دانش در سلامت را بنویسید.</li>
+              </ol>
+            </div>
+            <div className="p-5 bg-white border rounded-xl">
+              <h4 className="font-bold text-emerald-900 text-xs mb-3">🛠️ تمرین عملی فصل اول</h4>
+              <p className="text-[11px] text-slate-600 leading-relaxed mb-3">
+                یکی از پروژه‌های پژوهشی اخیر خود را انتخاب کرده و به سناریوهای زیر پاسخ دهید:
+              </p>
+              <ul className="text-[11px] text-slate-500 space-y-1 list-disc list-inside">
+                <li>دانش تولیدشده در این تحقیق دقیقاً شامل چه شواهدی است؟</li>
+                <li>چه کسانی و سازمان‌هایی باید از این شواهد استفاده بکنند؟</li>
+                <li>سدها و موانع اصلی در مسیر انتقال این دانش چیست؟</li>
+                <li>برای هر گروه، چه محصول یا خروجی متمایزی مایلید طراحی کنید؟</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    )
   },
   {
     id: 2,
@@ -242,11 +632,337 @@ const LIBRARY_ITEMS: LibraryItem[] = [
     )
   },
   {
-    id: 5,
-    title: 'مدل‌های ملی انتقال دانش',
-    description: 'بررسی و تبیین مدل‌های بومی شده ترجمان دانش در نظام سلامت جمهوری اسلامی ایران.',
+    id: 'textbook-ch2',
+    title: 'درس‌نامه ترجمان دانش: فصل دوم (تاریخچه، مبانی نظری و تکامل مفهومی)',
+    category: 'درس‌نامه',
+    date: 'خرداد ۱۴۰۵',
     icon: Library,
-    link: '#'
+    description: 'ریشه‌های تاریخی، سیر تحولات بین‌المللی، تعریف و کارکرد نهادهای کلیدی (CIHR، WHO، کاکرین)، تکوین ترجمان دانش در ایران، مدل‌های بومی و چالش‌های تفکر انتقادی.',
+    link: '#',
+    content: (
+      <div className="space-y-8 text-slate-700 leading-loose text-justify animate-fadeIn" dir="rtl">
+        <div className="flex items-center gap-4 text-sm text-slate-500 mb-6 border-b pb-4">
+          <span className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full font-medium">درس‌نامه تخصصی (فصل دوم)</span>
+          <span className="flex items-center gap-1"><Clock size={14} /> زمان مطالعه: ۱۸ دقیقه</span>
+          <span className="flex items-center gap-1"><CheckCircle2 size={14} className="text-emerald-500" /> تأیید شده توسط دپارتمان</span>
+        </div>
+
+        {/* اهداف یادگیری */}
+        <section className="bg-emerald-50/50 border border-emerald-100 p-6 rounded-2xl">
+          <h3 className="text-base font-bold text-emerald-900 mb-3 flex items-center gap-2">
+            <CheckCircle2 size={18} className="text-emerald-600" />
+            اهداف یادگیری
+          </h3>
+          <p className="text-sm text-slate-800 mb-3 font-medium">پس از مطالعه این فصل، فراگیر قادر خواهد بود:</p>
+          <ul className="grid md:grid-cols-2 gap-2 text-xs text-slate-600 list-disc list-inside">
+            <li>روند شکل‌گیری حوزه ترجمان دانش را توضیح دهد.</li>
+            <li>عوامل تاریخی مؤثر بر ظهور این حوزه را تشریح کند.</li>
+            <li>تحولات مفهومی ترجمان دانش را در سطح بین‌المللی بیان نماید.</li>
+            <li>مهم‌ترین سازمان‌ها و نهادهای تأثیرگذار در توسعه ترجمان دانش را معرفی کند.</li>
+            <li>تاریخچه بومی شکل‌گیری ترجمان دانش در ایران را توضیح دهد.</li>
+            <li>جایگاه کنونی ترجمان دانش را در علوم سلامت و سیاست‌گذاری درک کند.</li>
+          </ul>
+        </section>
+
+        {/* ۲-۱. مقدمه */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۲-۱</span>
+            مقدمه
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            امروزه ترجمان دانش به عنوان یکی از مهم‌ترین حوزه‌های میان‌رشته‌ای در علوم سلامت، آموزش، مدیریت و سیاست‌گذاری شناخته می‌شود. با این حال، این حوزه کماکان نسبتاً جوان است و سابقه رسمی دانشگاهی و اجرایی آن به چند دهه اخیر باز می‌گردد.
+          </p>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            نکته جالب اینجاست که مسئله اصلی ترجمان دانش، یعنی فاصله میان شواهد علمی و عمل واقعی، موضوع و دغدغه کاملاً جدیدی نیست. از قرن‌ها پیش، اندیشمندان با این پرسش مواجه بوده‌اند که چگونه می‌توان دانش تولیدشده را به بهبود کیفیت زندگی انسان‌ها تبدیل کرد. اما آنچه در اواخر قرن بیستم رخ داد، تبدیل این دغدغه دیرینه به یک <strong className="text-emerald-700">«حوزه علمی مستقل و قانونمند»</strong> بود.
+          </p>
+        </section>
+
+        {/* ۲-۲. ریشه‌های تاریخی ترجمان دانش */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۲-۲</span>
+            ریشه‌های تاریخی ترجمان دانش
+          </h3>
+          <h4 className="font-bold text-slate-800 text-sm">عصر تولید دانش (تا نیمه قرن بیستم)</h4>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            تا نیمه قرن بیستم، تمرکز اصلی دانشگاه‌ها و مراکز علمی صرفاً بر «تولید دانش» متمرکز بود. موفقیت علمی پژوهشگران عمدتاً بر اساس سه شاخص سنجیده می‌شد:
+          </p>
+          <ul className="text-xs text-slate-600 space-y-1 list-disc list-inside bg-base-100 p-3 rounded-lg border inline-block min-w-[200px]">
+            <li>تعداد مقالات منتشر شده</li>
+            <li>تعداد کتاب‌های تالیفی</li>
+            <li>تعداد استنادهای دریافتی (Citations)</li>
+          </ul>
+          <p className="text-sm text-slate-600 leading-relaxed mt-2">
+            در این دوران فرض غالب و نانوشته چنین بود: <em>«اگر دانش علمی تولید شود، به طور طبیعی و خودکار مورد استفاده جامعه و تصمیم‌گیران قرار خواهد گرفت.»</em> اما در دهه‌های بعدی، تجربه عملی و مطالعات به وضوح نشان دادند که این فرض عمیقاً اشتباه و به دور از واقعیت محیطی است.
+          </p>
+
+          <h4 className="font-bold text-slate-800 text-sm mt-4">ظهور شکاف دانش تا عمل (از دهه ۱۹۷۰ به بعد)</h4>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            از دهه ۱۹۷۰ میلادی به بعد، پژوهشگران و ارزیابان حوزه سلامت متوجه شدند که بسیاری از شواهد درخشان پزشکی هرگز وارد شیوه کار واقعی کلینیک‌ها و جامعه نمی‌شوند:
+          </p>
+          <div className="grid md:grid-cols-3 gap-3">
+            <div className="bg-slate-50 p-4 rounded-xl border">
+              <span className="text-rose-600 font-bold block mb-1">🏥 سهم بیماران</span>
+              <p className="text-xs text-slate-600">بسیاری از بیماران خدمات درمانی متناسب با آخرین شواهد علمی را دریافت نمی‌کردند.</p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-xl border">
+              <span className="text-rose-600 font-bold block mb-1">🩺 سهم پزشکان</span>
+              <p className="text-xs text-slate-600">بسیاری از پزشکان و متخصصان از آخرین یافته‌های کارآزمایی‌های بالینی در کار خود خبر نداشتند.</p>
+            </div>
+            <div className="bg-slate-50 p-4 rounded-xl border">
+              <span className="text-rose-600 font-bold block mb-1">🏛️ سهم سیاست‌گذاران</span>
+              <p className="text-xs text-slate-600">تصمیمات و برنامه‌ریزی‌های کلان سلامت به ندرت بر پایه داده‌ها و یافته‌های علمی دقیق بنا می‌شد.</p>
+            </div>
+          </div>
+          <p className="text-sm text-slate-600 mt-2">
+            این پدیده با نام رسمی <strong className="text-rose-700 font-bold">"Know-Do Gap" (شکاف دانستن-توانستن)</strong> در ادبیات جهانی ثبت گردید.
+          </p>
+        </section>
+
+        {/* ۲-۳. انفجار دانش و ضرورت ترجمان آن */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۲-۳</span>
+            انفجار دانش و ضرورت ترجمان آن
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            چرا شکاف دانش هر روز عمیق‌تر می‌شد؟ دلیل اصلی آن رشد تصاعدی علم بود:
+          </p>
+          <ul className="text-xs text-slate-600 space-y-2 list-disc list-inside">
+            <li>روزانه هزاران مقاله جدید در ژورنال‌های تخصصی پزشکی و علوم سلامت منتشر می‌شد.</li>
+            <li>صدها مرور نظام‌مند (Systematic Reviews) جدید برای یکپارچه‌سازی شواهد تولید می‌شد.</li>
+            <li>متخصصان و مدیران هرگز زمان و توان ذهنی خواندن و هضم این حجم غیرقابل تصور از داده‌ها را نداشتند.</li>
+          </ul>
+          <p className="text-sm text-indigo-900 bg-indigo-50 p-4 rounded-xl border border-indigo-100 font-medium">
+            بنابراین، مشکل جدید توسعه بشری «کمبود اطلاعات» نبود؛ بلکه «چگونگی استخراج، بسته‌بندی کاربردی و بکارگیری» اطلاعات بود.
+          </p>
+        </section>
+
+        {/* ۲-۴. تکامل مفهومی ترجمان دانش */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۲-۴</span>
+            تکامل مفهومی و تعدد اصطلاحات در دنیا
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            پیش از آنکه اصطلاح واحد <strong className="text-emerald-700">"Knowledge Translation"</strong> در ادبیات جهانی تثبیت شود، پژوهشگران مختلف از واژه‌ها و نام‌های بسیار متنوعی استفاده می‌کردند. برآوردها نشان می‌دهد که بیش از <strong>۱۰۰ اصطلاح متمایز</strong> برای نامیدن مفاهیم مشابه به کار گرفته شده است:
+          </p>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
+            {[
+              { en: 'Knowledge Transfer', fa: 'انتقال دانش' },
+              { en: 'Knowledge Exchange', fa: 'تبادل دانش' },
+              { en: 'Knowledge Utilization', fa: 'استفاده از دانش' },
+              { en: 'Research Utilization', fa: 'بهره‌برداری از پژوهش' },
+              { en: 'Evidence Uptake', fa: 'جذب شواهد علمی' },
+              { en: 'Research Dissemination', fa: 'انتشار هدفمند شواهد' },
+              { en: 'Knowledge Mobilization', fa: 'بسیج عمومی دانش' },
+              { en: 'Knowledge Brokerage', fa: 'کارگزاری و میانجی‌گری دانش' }
+            ].map((item, i) => (
+              <div key={i} className="p-3 bg-white border border-slate-200 rounded-xl">
+                <span className="text-[11px] block text-slate-400 font-mono" dir="ltr">{item.en}</span>
+                <span className="text-xs font-bold text-slate-800">{item.fa}</span>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-sm text-slate-600 leading-relaxed mt-4">
+            تعدد چشمگیر واژه‌ها همواره باعث سردرگمی ذهنی و ابهام در مراجع سیاستی شده بود. تا اینکه در اواخر دهه ۱۹۹۰ و اوایل دهه ۲۰۰۰ میلادی، مفهوم واحد <strong className="text-emerald-700">"Knowledge Translation"</strong> به عنوان چتر مفهومی و اصطلاح همگرای بین‌المللی پذیرفته شد. این واژه فراتر از انتقال یک‌سویه بوده و به چرخه‌ای کامل و همه جانبه اشاره دارد.
+          </p>
+        </section>
+
+        {/* ۲-۵. چالش واژه‌شناختی در زبان فارسی */}
+        <section className="space-y-4 text-justify">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۲-۵</span>
+            چالش واژه‌شناختی در زبان فارسی
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            در ایران معمولاً معادل فارسی <strong>«ترجمان دانش»</strong> انتخاب و استفاده شده است. اما برخی از برجسته‌ترین صاحب‌نظران مکرراً اشاره کرده‌اند که این واژه صددرصد دقیق نیست؛ چرا که واژه انگلیسی <em>Translation</em> در اینجا به معنای ترجمه کردن از زبانی به زبان دیگر (Language Translation) نیست؛ بلکه در ماهیت زیستی و علمی خود به معنای فرآیند زیر است:
+          </p>
+          <ul className="text-xs text-slate-600 grid md:grid-cols-3 gap-2">
+            <li className="p-3 bg-amber-50/50 rounded-xl border">🔄 <strong>تبدیل و فرآوری شواهد علمی (Conversion)</strong></li>
+            <li className="p-3 bg-amber-50/50 rounded-xl border">🏃 <strong>انتقال روان شواهد علمی به بطن عمل (Transition)</strong></li>
+            <li className="p-3 bg-amber-50/50 rounded-xl border">🛠️ <strong>کاربردی‌سازی و ملموس‌سازی یافته‌ها (Practical Application)</strong></li>
+          </ul>
+          <p className="text-sm text-slate-600 mt-2">
+            با این وجود، با تلاش‌های مکرر آکادمیک در دو دهه گذشته، واژه «ترجمان دانش» در ادبیات علمی کشور تثبیت شده و بیشترین فراوانی تکرار را داراست.
+          </p>
+        </section>
+
+        {/* ۲-۶. نقش سازمان‌های بین‌المللی */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۲-۶</span>
+            نقش سازمان‌های بین‌المللی در توسعه ترجمان دانش
+          </h3>
+          <div className="space-y-4">
+            <div className="p-5 bg-white border border-slate-200 rounded-2xl">
+              <h4 className="font-bold text-slate-900 text-sm mb-2 flex justify-between items-center">
+                <span>مؤسسه تحقیقات سلامت کانادا</span>
+                <span className="text-xs font-mono text-slate-400" dir="ltr">CIHR</span>
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                یکی از اصلی‌ترین پیشران‌های تئوریک این علم در جهان است. این نهاد اولین تعریف مدون و آکادمیک ترجمان دانش (KT) را ارائه داد، چارچوب‌های اجرایی و ارزیابی متنوعی ساخت و مدل کلیدی <strong>"Integrated Knowledge Translation" (ترجمان دانش مشارکتی/ادغام‌یافته)</strong> را در جهان پایه‌گذاری کرد تا در کل فرآیند تحقیق، ذینفعان حضور داشته باشند.
+              </p>
+            </div>
+            <div className="p-5 bg-white border border-slate-200 rounded-2xl">
+              <h4 className="font-bold text-slate-900 text-sm mb-2 flex justify-between items-center">
+                <span>سازمان جهانی بهداشت</span>
+                <span className="text-xs font-mono text-slate-400" dir="ltr">WHO</span>
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                در سال ۲۰۰۵ میلادی، سازمان جهانی بهداشت بر اهمیت بنیادین شواهد علمی در سیاست‌گذاری تأکید نمود و با پایه‌گذاری شبکه‌های بین‌المللی انتقال علم، سهم بزرگی در حمایت ترویجی از شبکه‌های دانش و گسترش مفاهیم کاربردی ترجمان دانش به ویژه در کشورهای در حال توسعه ایفا نمود.
+              </p>
+            </div>
+            <div className="p-5 bg-white border border-slate-200 rounded-2xl">
+              <h4 className="font-bold text-slate-900 text-sm mb-2 flex justify-between items-center">
+                <span>همکاری علمی کاکرین</span>
+                <span className="text-xs font-mono text-slate-400" dir="ltr">Cochrane Collaboration</span>
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                این سازمان علمی بین‌المللی یکی از معتبرترین تولیدکنندگان مرورهای نظام‌مند و به‌روز در جهان به شمار می‌آید. فعالیت‌های مداوم شبکه کاکرین نقش بی‌بدیلی در غربالگری و آماده‌سازی شواهد علمی قابل اعتماد برای استفاده فوری در فرآیندهای ترجمان دانش داشته است.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ۲-۷. ترجمان دانش در ایران */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۲-۷</span>
+            ترجمان دانش در ایران
+          </h3>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            توجه جدی به ترجمان دانش در ایران به صورت ساختاریافته از <strong>اواخر دهه ۱۳۸۰ شمسی</strong> آغاز شد. دانشگاه‌های علوم پزشکی در این مسیر پیشگام کل نهادهای علمی کشور بودند، چرا که نیاز نظام سلامت به شواهد عینی و به‌روز ملموس‌تر بود.
+          </p>
+
+          <h4 className="font-bold text-slate-800 text-sm">دانشگاه‌های پیشگام کشور:</h4>
+          <div className="grid md:grid-cols-3 gap-3">
+            <div className="bg-emerald-50/50 p-4 rounded-xl border border-emerald-100 text-right">
+              <h5 className="font-bold text-slate-800 text-xs mb-1">دانشگاه علوم پزشکی تهران</h5>
+              <span className="text-[10px] text-slate-400 block font-mono mb-2" dir="ltr">Tehran University of Medical Sciences</span>
+              <p className="text-xs text-slate-600">پایه‌گذاری مراکز تخصصی و کمیته‌های ساختاریافته ترجمان دانش در وزارت متبوع.</p>
+            </div>
+            <div className="bg-emerald-50/50 p-4 rounded-xl border border-emerald-100 text-right">
+              <h5 className="font-bold text-slate-800 text-xs mb-1">دانشگاه علوم پزشکی ایران</h5>
+              <span className="text-[10px] text-slate-400 block font-mono mb-2" dir="ltr">Iran University of Medical Sciences</span>
+              <p className="text-xs text-slate-600">ارائه طرح‌های ارزشیابی ترجمان دانش و به کارگیری فعال آن در سطح بهر‌ه‌وران.</p>
+            </div>
+            <div className="bg-emerald-50/50 p-4 rounded-xl border border-emerald-100 text-right">
+              <h5 className="font-bold text-slate-800 text-xs mb-1">دانشگاه علوم پزشکی شیراز</h5>
+              <span className="text-[10px] text-slate-400 block font-mono mb-2" dir="ltr">Shiraz University of Medical Sciences</span>
+              <p className="text-xs text-slate-600">توسعه بسته‌های آموزشی و ایجاد زمینه‌های جلب اعتماد مدیران کلان ارشد استانی.</p>
+            </div>
+          </div>
+
+          <h4 className="font-bold text-slate-800 text-sm mt-4">نقش مراکز تخصصی:</h4>
+          <p className="text-sm text-slate-600 leading-relaxed">
+            یکی از حیاتی‌ترین گام‌های اجرایی در کشور، پدید آمدن مراکز تخصصی پژوهشی بود که در مأموریت خود می‌کوشند ارتباط مستحکم، منطقی و دوجانبه میان <strong>پژوهشگران کشور</strong>، <strong>مدیران اجرایی</strong>، <strong>سیاست‌گذاران سلامت</strong> و در نهایت <strong>جامعه و کاربران نهایی شواهد</strong> را تسهیل و تضمین نمایند.
+          </p>
+        </section>
+
+        {/* ۲-۸. مدل‌های بومی توسعه‌یافته در ایران */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۲-۸</span>
+            مدل‌های بومی توسعه‌یافته در ایران
+          </h3>
+          <p className="text-sm text-slate-600">در سال‌های اخیر محققان داخلی اقدام به طراحی و اعتبارسنجی الگوهای بومی ترجمان دانش نموده‌اند:</p>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <h5 className="font-bold text-emerald-700 text-xs mb-2">۱. مدل جامع دانشگاه علوم پزشکی تهران</h5>
+              <p className="text-[11px] text-slate-600 leading-relaxed">با هدف ایجاد کامل زیرساخت‌های نهادینه‌شده سازمانی، توسعه سامانه‌های نرم‌افزاری و روش‌های پاداش و ارتقای پژوهشگران مبتنی بر فعالیت‌های ترجمان دانش.</p>
+            </div>
+            <div className="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <h5 className="font-bold text-emerald-700 text-xs mb-2">۲. مدل ارتباط متقابل دانشگاه با صنعت</h5>
+              <p className="text-[11px] text-slate-600 leading-relaxed">کاربردی نمودن یافته‌ها با تمرکز ویژه بر انتقال دانش فنی، تجاری‌سازی شواهد، پتنت‌ها و پیوندهای ساختاری میان مراکز رشد دانشگاهی و کارخانه‌ها.</p>
+            </div>
+            <div className="p-4 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <h5 className="font-bold text-emerald-700 text-xs mb-2">۳. مدل‌های ترجمان دانش در پرستاری</h5>
+              <p className="text-[11px] text-slate-600 leading-relaxed">تمرکز بر کدهای بالینی بومی و چگونگی انتقال سریع امن‌ترین شواهد مراقبتی به بالین بیمار همگام با استانداردهای مدیریت کیفی اعتباربخشی بیمارستان‌ها.</p>
+            </div>
+          </div>
+          <p className="text-[11px] text-slate-500 italic">مجموعه این تلاش‌ها به روشنی نشان می‌دهد که ترجمان دانش در کشور در حال گذار از «آشنایی اولیه تئوریک» به سمت «اجرای الگوهای عمل‌گرای بومی» است.</p>
+        </section>
+
+        {/* ۲-۹. دیدگاه‌های انتقادی */}
+        <section className="space-y-4">
+          <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2 border-b pb-2">
+            <span className="text-sm px-2 py-0.5 bg-emerald-600 text-white rounded">۲-۹</span>
+            دیدگاه‌های انتقادی درباره ترجمان دانش
+          </h3>
+          <p className="text-sm text-slate-600">علیرغم محبوبیت فراگیر این علم، چالش‌ها و انتقاداتی نیز همواره از سمت منتقدان مطرح می‌شود:</p>
+
+          <div className="space-y-4">
+            <div className="p-4 bg-slate-50 border-r-4 border-slate-400 rounded-l-xl">
+              <h5 className="font-bold text-slate-900 text-xs mb-1">نقد اول: آیا واقعاً علم جدیدی متولد شده است؟</h5>
+              <p className="text-xs text-slate-600 leading-relaxed">برخی مخالفان معتقدند مفاهیم ترجمان دانش کاملاً تکراری بوده و پیش از این نیز در قالب‌هایی همچون «آموزش مداوم پزشکی»، «انتقال فناوری» یا «تحقیقات کاربردی» وجود داشته و نام‌های فانتزی جدیدی دریافت کرده است.</p>
+            </div>
+            <div className="p-4 bg-slate-50 border-r-4 border-slate-400 rounded-l-xl">
+              <h5 className="font-bold text-slate-900 text-xs mb-1">نقد دوم: آیا واقعاً تصمیم‌گیری‌های سیاسی را دگرگون می‌کند؟</h5>
+              <p className="text-xs text-slate-600 leading-relaxed">اگرچه شواهد زیادی از اثربخشی در کلینیک وجود دارد، اثربخشی آن در لایه‌های سیاسی کلان کماکان پیچیده است. از آنجایی که تصمیم‌گیری‌های سیاسی علاوه بر علم تحت فشار منافع گروهی، بودجه و شرایط اجتماعی هستند، نفوذ علم بر آن‌ها محدود است.</p>
+            </div>
+            <div className="p-4 bg-slate-50 border-r-4 border-slate-400 rounded-l-xl">
+              <h5 className="font-bold text-slate-900 text-xs mb-1">نقد سوم: شکاف مالی و توزیع نابرابر سرمایه‌گذاری‌ها</h5>
+              <p className="text-xs text-slate-600 leading-relaxed">در کشورهایی مانند ایران کماکان بیش از ۹۸ درصد از کل بودجه‌های پژوهشی صرفاً به «تولید پایان‌نامه‌ها و مقالات» اختصاص دارد و سهم اختصاص داده شده به «فرآوری و پیاده‌سازی نتایج تحقیقات» کماکان در حد صفر است.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* ۲-۱۰. جایگاه کنونی ترجمان دانش */}
+        <section className="bg-slate-900 text-slate-300 p-6 rounded-[2rem]">
+          <h3 className="text-sm font-bold text-emerald-400 mb-2">جایگاه آکادمیک و علمی کنونی</h3>
+          <p className="text-xs text-slate-300 leading-relaxed mb-4">
+            امروزه ترجمان دانش فراتر از یک شعار ساده، به یکی از مهم‌ترین مبانی و ملزومات اساسی توسعه علوم بدل گردیده است. این حوزه با علوم نوین زیر هم‌پوشانی و تعامل تنگاتنگی دارد:
+          </p>
+          <ul className="grid grid-cols-2 md:grid-cols-5 gap-2 text-center text-xs">
+            <li className="p-2 bg-slate-800 rounded-lg">Implementation Science<br/><span className="text-[10px] text-slate-400">علم پیاده‌سازی</span></li>
+            <li className="p-2 bg-slate-800 rounded-lg">Health Policy<br/><span className="text-[10px] text-slate-400">سیاست‌گذاری سلامت</span></li>
+            <li className="p-2 bg-slate-800 rounded-lg">Knowledge Management<br/><span className="text-[10px] text-slate-400">مدیریت نوین دانش</span></li>
+            <li className="p-2 bg-slate-800 rounded-lg">Medical Education<br/><span className="text-[10px] text-slate-400">آموزش مهارتی پزشکی</span></li>
+            <li className="p-2 bg-slate-800 rounded-lg">Public Health<br/><span className="text-[10px] text-slate-400">سلامت عمومی جامعه</span></li>
+          </ul>
+        </section>
+
+        {/* خلاصه فصل، خودارزیابی، تمرین عملی */}
+        <section className="space-y-4 pt-4 border-t">
+          <div className="bg-slate-50 p-6 rounded-2xl border">
+            <h4 className="font-bold text-slate-900 text-sm mb-2">خلاصه فصل دوم</h4>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              ریشه‌های ترجمان دانش به پدیدار شدن شکاف‌های عمیق عملکردی در دهه ۱۹۷۰ بر می‌گردد. در این مسیر نهادهایی همچون CIHR و WHO پیشگام تدوین تعاریف و الگوهای بین‌المللی بودند. در ایران نیز این دانش با پیشگامی نهادهای درمانی از اواخر دهه ۱۳۸۰ راه خود را باز کرد و هم‌اکنون به عنوان یک ضرورت اجتناب‌ناپذیر جهت اثربخش نمودن بودجه‌های تحقیقاتی مطرح است.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="p-5 bg-white border rounded-xl">
+              <h4 className="font-bold text-emerald-900 text-xs mb-3">❓ پرسش‌های خودارزیابی دپارتمان</h4>
+              <ol className="text-xs text-slate-600 space-y-2 list-decimal list-inside">
+                <li>عامل اصلی شکل‌گیری و توجه به حوزه ترجمان دانش چه بود؟</li>
+                <li>شکاف شواهد تا عمل در حوزه تصمیم‌گیری به چه متمم واژه‌ای اتکا دارد؟</li>
+                <li>چرا تعدد فراوان نام‌ها در ابتدا به عنوان سدی تئوریک مطرح بود؟</li>
+                <li>نقش CIHR کانادا را در بسط و توسعه روش‌های مشارکتی بنویسید.</li>
+                <li>سیر تاریخی آغاز توجه به ترجمان دانش در ایران را نام ببرید.</li>
+              </ol>
+            </div>
+            <div className="p-5 bg-white border rounded-xl">
+              <h4 className="font-bold text-emerald-950 text-xs mb-3">🛠️ تمرین عملی فصل دوم</h4>
+              <p className="text-[11px] text-slate-600 leading-relaxed mb-3">
+                اسناد و مراجع مرتبط با نهاد محل فعالیت یا تحصیل خود را بررسی کرده و پاسخ دهید:
+              </p>
+              <ul className="text-[11px] text-slate-500 space-y-1 list-disc list-inside">
+                <li>تاریخچه شروع یا توجه به شواهد علمی در رکوردهای سازمانی شما از چه سالی است؟</li>
+                <li>کدام نهادهای بین‌المللی الگو یا چارچوب بهتری برای سازمان شما ارائه می‌دهند؟</li>
+                <li>وضعیت سرمایه‌گذاری ترویجی بر روی کاربردی‌سازی نتایج در سازمان خود را تحلیل کنید.</li>
+                <li>سه مانع بومی اصلی بر سر انتقال شواهد در بافت سازمانی خود را لیست کنید.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    )
   },
   {
     id: 'kte-intro',
