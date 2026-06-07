@@ -5,7 +5,7 @@ import {
   BookOpen, Zap, MousePointer2, Target, PieChart,
   Layout, Users, Share2, Settings, 
   Mic, Clock, Globe, Smartphone, PenTool, Video,
-  CheckCircle2
+  CheckCircle2, Download
 } from 'lucide-react';
 
 interface LibraryItem {
@@ -1896,8 +1896,92 @@ const LIBRARY_ITEMS: LibraryItem[] = [
   }
 ];
 
+interface DownloadMediaItem {
+  id: string;
+  title: string;
+  category: 'video' | 'slide' | 'document';
+  size: string;
+  duration?: string;
+  description: string;
+  downloadUrl: string;
+}
+
+const DOWNLOADABLE_RESOURCES: DownloadMediaItem[] = [
+  {
+    id: 'media-video-concept',
+    title: 'فیلم کامل وبینار تخصصی آشنایی با ترجمان دانش',
+    category: 'video',
+    size: '۲۴۲ مگابایت',
+    duration: '۱۲۵ دقیقه فیلم آموزشی',
+    description: 'فیلمِ ضبط شده کامل وبینار تخصصی آشنایی با ترجمان دانش در علوم پزشکی، ویژه اعضای هیأت علمی دانشگاه تربیت مدرس.',
+    downloadUrl: 'https://abrehamrahi.ir/o/public/ww3GMeGv/'
+  },
+  {
+    id: 'media-slide-kte',
+    title: 'اسلایدهای جامع آموزشی مبانی نظری و فرآیند علمی KTE',
+    category: 'slide',
+    size: '۱۴.۸ مگابایت',
+    duration: '۴۴ اسلاید پرزنتیشن',
+    description: 'مجموعه اسلایدهای تدوین شده دانشگاهی با موضوع شکاف دانش تا عمل، سنتز شواهد و معرفی رویکرد نوین ترجمان دانش.',
+    downloadUrl: '#'
+  },
+  {
+    id: 'media-video-visualization',
+    title: 'فیلم کارگاه عملی تکنیک‌های نوین بصری‌سازی شواهد سلامت',
+    category: 'video',
+    size: '۱۸۸ مگابایت',
+    duration: '۹۰ دقیقه ویدیو کارگاهی',
+    description: 'آموزش ویدیویی استخراج داده‌های پژوهش‌های بهداشتی پیچیده و پیاده‌سازی کاربردی آن به صورت سناریونویسی و اینفوگرافیک.',
+    downloadUrl: '#'
+  },
+  {
+    id: 'media-slide-policy-brief',
+    title: 'پکیج راهنمای خلاصه خلاصه‌نویسی سیاستی برای سیاست‌گذاران',
+    category: 'slide',
+    size: '۸.۵ مگابایت',
+    duration: '۳۲ اسلاید گام‌به‌گام',
+    description: 'دستورالعمل‌ها و ابزارک‌های کادربندی اطلاعات بالینی جهت ارائه به مدیران سلامت و نگارش حرفه‌ای پالیسی‌بریف.',
+    downloadUrl: '#'
+  }
+];
+
 const DigitalLibrary: React.FC = () => {
   const [selectedItem, setSelectedItem] = useState<LibraryItem | null>(null);
+  const [activeTab, setActiveTab] = useState<'docs' | 'downloads'>('docs');
+  
+  // Interactive Simulated Downloads Tracker
+  const [downloadingId, setDownloadingId] = useState<string | null>(null);
+  const [downloadProgress, setDownloadProgress] = useState<number>(0);
+  const [downloadSuccessId, setDownloadSuccessId] = useState<string | null>(null);
+
+  const handleResourceDownload = (resource: DownloadMediaItem) => {
+    if (downloadingId) return; // Ignore overlapping requests
+
+    setDownloadingId(resource.id);
+    setDownloadProgress(0);
+
+    const interval = setInterval(() => {
+      setDownloadProgress((prev) => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setDownloadingId(null);
+          setDownloadSuccessId(resource.id);
+
+          setTimeout(() => {
+            if (resource.downloadUrl && resource.downloadUrl !== '#') {
+              window.open(resource.downloadUrl, '_blank');
+            } else {
+              alert(`لینک معتبر فایل "${resource.title}" به زودی فعال خواهد شد. شما می‌توانید لینک‌های واقعی خود را از طریق پنل ما هدیه دهید.`);
+            }
+            setDownloadSuccessId(null);
+          }, 800);
+
+          return 100;
+        }
+        return prev + 20;
+      });
+    }, 100);
+  };
 
   return (
     <section id="library" className="py-24 bg-emerald-950 text-white relative overflow-hidden">
@@ -1905,14 +1989,118 @@ const DigitalLibrary: React.FC = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-900/10 rounded-full blur-[120px] pointer-events-none"></div>
 
       <div className="container mx-auto px-6 relative z-10">
-        <FadeIn className="text-right mb-16 border-r-4 border-emerald-500 pr-6">
+        <FadeIn className="text-right mb-12 border-r-4 border-emerald-500 pr-6">
           <h2 className="text-3xl md:text-4xl font-black text-white mb-4">کتابخانه دیجیتال</h2>
           <p className="text-slate-300 max-w-2xl font-light leading-relaxed">
-            دسترسی به گلچینی از معتبرترین منابع، کتابچه‌ها و مقالات تخصصی در حوزه ترجمان و تبادل دانش (KTE).
+            دسترسی به گلچینی از معتبرترین منابع، کتابچه‌ها، ابزارهای دانلود مستقیم و فیلم‌های تخصصی در حوزه ترجمان و تبادل دانش (KTE).
           </p>
         </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Dynamic & Sophisticated Greenish Switcher */}
+        <div className="flex justify-center mb-16">
+          <div className="bg-slate-900/80 p-1.5 rounded-3xl border border-emerald-500/20 flex gap-1 backdrop-blur-xl">
+            <button
+              onClick={() => setActiveTab('docs')}
+              className={`px-6 py-2.5 rounded-2xl text-xs font-bold transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                activeTab === 'docs'
+                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-500/30'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <BookOpen size={14} />
+              درس‌نامه‌ها و مقالات مستند
+            </button>
+            <button
+              onClick={() => setActiveTab('downloads')}
+              className={`px-6 py-2.5 rounded-2xl text-xs font-bold transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                activeTab === 'downloads'
+                  ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-500/30'
+                  : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <Video size={14} />
+              فیلم‌ها و اسلایدهای آموزشی
+              <span className="bg-emerald-500/20 text-emerald-300 text-[10px] px-2 py-0.5 rounded-md font-sans">جدید</span>
+            </button>
+          </div>
+        </div>
+
+        {activeTab === 'downloads' ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {DOWNLOADABLE_RESOURCES.map((resource, idx) => {
+              const isDownloading = downloadingId === resource.id;
+              const isSuccess = downloadSuccessId === resource.id;
+
+              return (
+                <FadeIn key={resource.id} delay={idx * 100} direction="up">
+                  <div className="group p-8 bg-slate-900/40 rounded-[2.5rem] border border-emerald-500/10 hover:border-emerald-500/40 hover:bg-slate-900/70 transition-all duration-500 relative overflow-hidden backdrop-blur-md flex flex-col justify-between h-full hover:translate-y-[-5px]">
+                    
+                    {/* Background Visual Glow Accent */}
+                    <div className="absolute top-0 right-0 w-28 h-28 bg-emerald-500/5 rounded-full blur-[35px] pointer-events-none group-hover:bg-emerald-500/10 transition-colors"></div>
+
+                    <div>
+                      {/* Top Meta info */}
+                      <div className="flex flex-wrap justify-between items-center gap-2 mb-6">
+                        <span className="text-[10px] bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 px-3 py-1 rounded-full font-bold">
+                          {resource.category === 'video' ? '🎬 فیلم وبینار مدرس' : '📊 اسلایدهای تخصصی KTE'}
+                        </span>
+                        <div className="text-[10px] text-slate-400 font-mono flex items-center gap-2">
+                          <span>{resource.size}</span>
+                          <span className="w-1.5 h-1.5 bg-slate-700 rounded-full"></span>
+                          <span>{resource.duration}</span>
+                        </div>
+                      </div>
+
+                      {/* Title */}
+                      <h3 className="text-lg font-black text-white mb-3 group-hover:text-emerald-400 transition-colors leading-tight">
+                        {resource.title}
+                      </h3>
+
+                      {/* Description */}
+                      <p className="text-xs text-slate-300 font-light leading-relaxed mb-8">
+                        {resource.description}
+                      </p>
+                    </div>
+
+                    {/* Interactive Download System */}
+                    <div className="pt-6 border-t border-white/5 flex items-center justify-between gap-4 mt-auto">
+                      {isDownloading ? (
+                        <div className="w-full space-y-2">
+                          <div className="flex justify-between text-[10px] text-emerald-400 font-mono">
+                            <span>در حال برقراری ارتباط با سرور دانشگاه...</span>
+                            <span>{downloadProgress}%</span>
+                          </div>
+                          <div className="w-full bg-slate-800/80 h-1 rounded-full overflow-hidden">
+                            <div 
+                              className="bg-emerald-500 h-full rounded-full transition-all duration-300"
+                              style={{ width: `${downloadProgress}%` }}
+                            ></div>
+                          </div>
+                        </div>
+                      ) : isSuccess ? (
+                        <button className="w-full py-3.5 bg-emerald-600 text-white rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-all">
+                          <span>دانلود استارت شد</span>
+                          <span className="w-4 h-4 bg-white/20 rounded-full flex items-center justify-center text-white text-[10px]">✓</span>
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() => handleResourceDownload(resource)}
+                          className="w-full py-3.5 bg-emerald-950/40 hover:bg-emerald-600 hover:text-white border border-emerald-500/20 hover:border-emerald-500 hover:shadow-[0_0_15px_rgba(16,185,129,0.3)] text-slate-200 rounded-2xl text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300 cursor-pointer shadow-inner active:scale-98"
+                        >
+                          <Download size={14} className="text-emerald-400 group-hover:text-white transition-colors" />
+                          دانلود مستقیم فایل
+                          {resource.downloadUrl !== '#' && <span className="text-[9px] opacity-60">(مخزن تربیت مدرس)</span>}
+                        </button>
+                      )}
+                    </div>
+
+                  </div>
+                </FadeIn>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {LIBRARY_ITEMS.map((item, idx) => (
             <FadeIn key={item.id} delay={idx * 100} direction="up">
               <div 
@@ -1953,6 +2141,7 @@ const DigitalLibrary: React.FC = () => {
             </div>
           </FadeIn>
         </div>
+        )}
       </div>
 
       {/* Modal for Content */}

@@ -23,6 +23,7 @@ const WorkshopsSection: React.FC = () => {
   const [scale, setScale] = useState<number>(0.5);
   const previewContainerRef = useRef<HTMLDivElement>(null);
   const certificateRef = useRef<HTMLDivElement>(null);
+  const printCertificateRef = useRef<HTMLDivElement>(null);
 
   // Generate dynamic, realistic certificate tracking code
   useEffect(() => {
@@ -73,25 +74,24 @@ const WorkshopsSection: React.FC = () => {
     setGenerationType(type);
 
     try {
-      const element = certificateRef.current;
+      // Use the off-screen unscaled printing element (strictly 1:1) to prevent scaling & overlapping font bugs
+      const element = printCertificateRef.current;
       if (!element) return;
 
-      // Temporary adjustments for perfect vector rendering on canvas
-      const originalStyle = element.style.cssText;
-      element.style.width = "850px"; 
-      element.style.height = "600px"; 
+      // Small delay to ensure assets are fully computed
+      await new Promise((resolve) => setTimeout(resolve, 300));
 
-      // html2canvas configuration targeting crisp resolution and clean typography links
       const canvas = await html2canvas(element, {
-        scale: 3, // High scale is crucial for razor sharp text rendering
+        scale: 3, // Razor sharp resolution rendering for canvas print
         useCORS: true, 
         backgroundColor: "#ffffff",
         logging: false,
-        allowTaint: true
+        allowTaint: true,
+        scrollX: 0,
+        scrollY: 0,
+        windowWidth: 850,
+        windowHeight: 600
       });
-
-      // Restore original container style for screen responsiveness
-      element.style.cssText = originalStyle;
 
       const imgData = canvas.toDataURL('image/png');
 
@@ -101,18 +101,12 @@ const WorkshopsSection: React.FC = () => {
         link.href = imgData;
         link.click();
       } else {
-        // Safe CJS PDF wrapper mapping
         const pdf = new jsPDF('landscape', 'mm', 'a4');
         const pdfW = pdf.internal.pageSize.getWidth();
         const pdfH = pdf.internal.pageSize.getHeight();
         
-        // Fit perfectly on A4 landscape with aspect ratio preservation
-        const imgW = pdfW;
-        const imgH = (canvas.height * imgW) / canvas.width;
-        let yPos = (pdfH - imgH) / 2;
-        if (yPos < 0) yPos = 0;
-
-        pdf.addImage(imgData, 'PNG', 0, yPos, pdfW, imgH);
+        // Fit perfectly on A4 landscape (297 x 210) with exact dimensions
+        pdf.addImage(imgData, 'PNG', 0, 0, pdfW, pdfH);
         pdf.save(`گواهی_حضور_${fullName.trim().replace(/\s+/g, '_')}.pdf`);
       }
 
@@ -470,6 +464,135 @@ const WorkshopsSection: React.FC = () => {
           </div>
         </FadeIn>
         
+      </div>
+
+      {/* Off-screen Pristine Certificate Container for html2canvas (Prevents overlap & disjoining fonts) */}
+      <div 
+        style={{ 
+          position: 'absolute', 
+          top: '-9999px', 
+          left: '-9999px', 
+          width: '850px', 
+          height: '600px', 
+          overflow: 'hidden',
+          pointerEvents: 'none'
+        }}
+        aria-hidden="true"
+      >
+        <div 
+          ref={printCertificateRef}
+          id="gte-academic-certificate-print"
+          className="w-[850px] h-[600px] bg-white relative p-12 select-none border-[14px] border-emerald-950 flex flex-col justify-between text-center shrink-0"
+          style={{
+            fontFamily: "'Vazirmatn', sans-serif",
+            letterSpacing: '0px',
+            fontVariantLigatures: 'common-ligatures',
+            fontFeatureSettings: '"rlig" 1, "calt" 1',
+            direction: 'rtl',
+            boxSizing: 'border-box'
+          }}
+        >
+          {/* Classical decorative thin line */}
+          <div className="absolute inset-[4px] border border-amber-600/50 pointer-events-none"></div>
+          <div className="absolute inset-[10px] border-2 border-emerald-800/30 pointer-events-none"></div>
+          
+          {/* Corner flourishes */}
+          <div className="absolute top-5 right-5 w-14 h-14 border-t-4 border-r-4 border-amber-600/80 pointer-events-none rounded-tr-sm"></div>
+          <div className="absolute top-5 left-5 w-14 h-14 border-t-4 border-l-4 border-amber-600/80 pointer-events-none rounded-tl-sm"></div>
+          <div className="absolute bottom-5 right-5 w-14 h-14 border-b-4 border-r-4 border-amber-600/80 pointer-events-none rounded-br-sm"></div>
+          <div className="absolute bottom-5 left-5 w-14 h-14 border-b-4 border-l-4 border-amber-600/80 pointer-events-none rounded-bl-sm"></div>
+
+          {/* Backdrop Low-Opacity Crest Watermark */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.05] z-0">
+            <img src={logoUrl} className="w-[32%] h-auto max-w-[220px]" alt="" />
+          </div>
+
+          {/* Certificate Internal Grid */}
+          <div className="relative z-10 flex flex-col justify-between h-full">
+            
+            {/* Header Row */}
+            <div className="flex justify-between items-center border-b border-slate-150 pb-4">
+              <img 
+                src={logoUrl} 
+                className="w-[70px] h-[70px] object-contain shrink-0" 
+                alt="تربیت مدرس" 
+                crossOrigin="anonymous"
+              />
+              <div className="text-center flex-grow px-4">
+                <h4 className="text-xl font-black text-slate-900 leading-none mb-1" style={{ letterSpacing: '0px' }}>دانشگاه تربیت مدرس</h4>
+                <p className="text-[10px] text-slate-500 leading-none font-sans">{organizerUnit}</p>
+              </div>
+              <div className="text-right text-[10px] text-slate-500 space-y-0.5 leading-none font-mono font-bold font-sans" dir="rtl">
+                <div style={{ letterSpacing: '0px' }}>تاریخ جاری: ۱۴۰۵/۰۳/۲۰</div>
+                <div className="flex justify-end gap-1" style={{ letterSpacing: '0px' }}>
+                  <span>کد پیگیری:</span>
+                  <span dir="ltr">{certSerial}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Title Row */}
+            <div className="my-2">
+              <span className="text-[10px] tracking-widest text-indigo-800 bg-indigo-50 border border-indigo-100 rounded-full px-5 py-0.5 mb-2 inline-block font-medium">بسمه‌تعالی</span>
+              <h2 className="text-3xl font-black text-emerald-950 my-1 leading-none" style={{ letterSpacing: '0px' }}>گواهی حضور در وبینار علمی</h2>
+            </div>
+
+            {/* Description Text */}
+            <div className="px-8 space-y-4 my-auto">
+              <p className="text-xs text-slate-500 font-light leading-relaxed">این گواهی حضور به پاس تشکر و تایید مشارکت فعال صادر گردیده است برای:</p>
+              
+              {/* Recipient Frame */}
+              <div className="my-3 inline-block bg-slate-50 border border-slate-150 px-10 py-2.5 rounded-full shadow-inner min-w-[340px]">
+                <h3 className="text-xl font-black text-emerald-950 font-sans" style={{ letterSpacing: '0px' }}>
+                  {fullName.trim() ? fullName.trim() : 'دکتر مریم سلیمانی'}
+                </h3>
+                <p className="text-xs text-emerald-700 font-bold mt-0.5 font-sans" style={{ letterSpacing: '0px' }}>
+                  {affiliation.trim() ? affiliation.trim() : 'استاد و پژوهشگر گرامی'}
+                </p>
+              </div>
+
+              <p className="text-xs text-slate-700 leading-relaxed font-semibold mx-auto max-w-[92%] font-sans" style={{ letterSpacing: '0px' }}>
+                که با موفقیت و مشارکت فعال در {webinarTitle} در تاریخ {webinarDate} و از ساعت {webinarTime} به همت {organizerUnit} حضور به هم رسانده و گواهی استعلام الکترونیکی ذیل برای ایشان منظور گردید.
+              </p>
+            </div>
+
+            {/* Signatures Row */}
+            <div className="flex justify-between items-end border-t border-slate-150 pt-4 mt-2">
+              <div className="text-right text-[10px] text-slate-500 space-y-0.5 leading-relaxed font-mono font-sans" dir="rtl" style={{ letterSpacing: '0px' }}>
+                <div>مدت رویداد: ۲ ساعت آموزشی</div>
+                <div>سامانه هوشمند استعلام: <span dir="ltr" className="text-emerald-700">@healthcono</span></div>
+              </div>
+
+              {/* Center Medallion Badge */}
+              <div className="flex flex-col items-center justify-center opacity-85 select-none scale-90">
+                <div className="w-11 h-11 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md relative border border-white/20">
+                  <Award className="w-5 h-5 text-white" />
+                </div>
+                <span className="text-[7.5px] text-amber-500 font-bold mt-1">تأییدیه آکادمیک</span>
+              </div>
+
+              {/* Signature Graphic */}
+              <div className="text-center w-[180px]">
+                <div className="h-12 flex items-center justify-center relative">
+                  <img 
+                    src={signatureUrl} 
+                    className="max-h-full max-w-full object-contain mix-blend-multiply relative z-10 scale-125" 
+                    alt="امضا" 
+                    crossOrigin="anonymous"
+                  />
+                </div>
+                <div className="text-[10px] text-emerald-950 font-bold border-t border-dashed border-slate-300 pt-1 mt-1 leading-none" style={{ letterSpacing: '0px' }}>دکتر سارا صعودی</div>
+                <div className="text-[8px] text-slate-400 mt-0.5">معاون پژوهشی دانشکده علوم پزشکی</div>
+              </div>
+            </div>
+
+            {/* Tiny footer caption */}
+            <div className="text-[8.5px] text-slate-400 border-t border-slate-50 pt-2 select-none" style={{ letterSpacing: '0px' }}>
+              این گواهی بر پایه استانداردهای ترویج ملی دانشگاه تربیت مدرس و زیر نظر دکتر فاطمه زارعی توسعه یافته و مفقود شدن فیزیکی مانع استعلام نیست.
+            </div>
+
+          </div>
+        </div>
       </div>
     </section>
   );
