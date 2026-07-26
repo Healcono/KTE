@@ -1,1 +1,508 @@
-404: Not Found
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>واژه‌نامه تعاملی ترجمان دانش | Knowledge Translation Glossary</title>
+    <!-- Font Awesome 6 (Free Icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Vazir (وزیر) as fallback, but main persian font: IRANYekan / B Nazanin via local? 
+    We'll use 'B Nazanin' with fallback to 'Vazir', 'Tahoma' -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f5f3f0 0%, #eae7e2 100%);
+            font-family: 'IRANYekan', 'B Nazanin', 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1e2a32;
+        }
+
+        /* main container */
+        .glossary-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #fffefc;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            padding: 2rem 2rem 2.5rem 2rem;
+            transition: all 0.2s;
+        }
+
+        /* header section */
+        .glossary-header {
+            text-align: center;
+            border-bottom: 3px solid #d94a1f;
+            padding-bottom: 1.2rem;
+            margin-bottom: 2.2rem;
+            position: relative;
+        }
+        .glossary-header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1f3b4c;
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .glossary-header h1 i {
+            color: #d94a1f;
+            font-size: 2.5rem;
+            background: #fef1ea;
+            padding: 0.5rem;
+            border-radius: 60%;
+        }
+        .sub {
+            color: #2e5a6e;
+            font-size: 1.15rem;
+            margin-top: 0.6rem;
+            font-weight: 400;
+            border-top: 1px dashed #e2cfc2;
+            display: inline-block;
+            padding-top: 0.5rem;
+        }
+        .eng-sub {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Segoe UI', monospace;
+            font-size: 0.9rem;
+            background: #f1ede8;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            margin-right: 0.8rem;
+        }
+
+        /* Cards grid */
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.8rem;
+        }
+
+        /* term card */
+        .term-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 12px 22px -12px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: 1px solid #f0e4db;
+            overflow: hidden;
+            position: relative;
+        }
+        .term-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 22px 30px -14px rgba(217, 74, 31, 0.2);
+            border-color: #d94a1f60;
+        }
+
+        /* card inner */
+        .term-preview {
+            padding: 1.5rem 1.5rem 1rem 1.5rem;
+            background: #ffffff;
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            border-bottom: 2px solid #f0e4db;
+        }
+        .term-icon {
+            background: #1f3b4c10;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            color: #d94a1f;
+            font-size: 1.8rem;
+            transition: all 0.2s;
+        }
+        .term-title {
+            flex: 1;
+        }
+        .term-title h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f3b4c;
+            margin-bottom: 0.2rem;
+            letter-spacing: -0.3px;
+        }
+        .term-en {
+            font-family: 'Courier New', 'Segoe UI', monospace;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #d94a1f;
+            background: #fef1ea;
+            display: inline-block;
+            padding: 0.2rem 0.7rem;
+            border-radius: 24px;
+            direction: ltr;
+        }
+        .click-hint {
+            font-size: 0.7rem;
+            color: #a88e7c;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        .click-hint i {
+            font-size: 0.7rem;
+        }
+
+        /* definition panel (hidden by default, shown on click) */
+        .definition-panel {
+            background: #fefaf7;
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), padding 0.2s;
+            border-top: 0px solid #e6d9cf;
+        }
+        .definition-panel.show {
+            max-height: 450px;   /* enough for all definitions */
+            padding: 1.2rem 1.5rem 1.5rem 1.5rem;
+            border-top-width: 1px;
+        }
+        .def-text {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: #2c3e2f;
+            text-align: justify;
+            font-weight: 450;
+        }
+        .def-text strong {
+            color: #b34117;
+            font-weight: 700;
+        }
+        .def-marker {
+            margin-top: 0.7rem;
+            font-size: 0.75rem;
+            color: #8f6e58;
+            border-right: 3px solid #d94a1f;
+            padding-right: 0.6rem;
+        }
+
+        /* footer */
+        .glossary-footer {
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #7c6b5c;
+            border-top: 1px solid #eedfd4;
+            padding-top: 1.8rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        /* responsive */
+        @media (max-width: 700px) {
+            body {
+                padding: 1rem;
+            }
+            .glossary-container {
+                padding: 1rem;
+            }
+            .glossary-header h1 {
+                font-size: 2rem;
+            }
+            .term-preview {
+                padding: 1rem;
+            }
+            .term-title h3 {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* custom scroll if needed */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1ede8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d94a1f80;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="glossary-container">
+    <div class="glossary-header">
+        <h1>
+            <i class="fas fa-book-open"></i> 
+            واژه‌نامه ترجمان دانش
+            <span class="eng-sub">Knowledge Translation Lexicon</span>
+        </h1>
+        <div class="sub">
+            <i class="fas fa-graduation-cap"></i> مفاهیم بنیادین کاربردی‌سازی دانش | کلیک کنید تا تعریف علمی هر اصطلاح را بخوانید
+        </div>
+    </div>
+
+    <div class="terms-grid" id="termsGrid"></div>
+
+    <div class="glossary-footer">
+        <span><i class="fas fa-exchange-alt"></i> چرخه دانش تا عمل (KTA)</span>
+        <span><i class="fas fa-chalkboard-user"></i> تصمیم‌گیری مبتنی بر شواهد</span>
+        <span><i class="fas fa-hand-holding-heart"></i> پیاده‌سازی نظام‌مند</span>
+    </div>
+</div>
+
+<script>
+    // Glossary Data: each object contains persian term, english, icon class (fa), definition (rich text)
+    const glossaryData = [
+        {
+            persian: "ترجمان دانش",
+            english: "Knowledge Translation (KT)",
+            icon: "fas fa-sync-alt",
+            definition: "فرآیندی پویا، تکرارپذیر و جامع که تمامی فعالیت‌های مرتبط با تولید، انتقال و استفاده از دانش را در بر می‌گیرد. هدف غایی، انتقال شواهد علمی از فضای آکادمیک به عرصه عمل برای ارائه خدمات مؤثرتر، تصمیم‌گیری‌های بهتر و ارتقای سلامت جامعه است."
+        },
+        {
+            persian: "انتقال دانش",
+            english: "Knowledge Transfer",
+            icon: "fas fa-arrow-right",
+            definition: "به حرکت و جابه‌جایی دانش از منبع تولیدکننده (پژوهشگر) به سمت دریافت‌کننده (کاربر) اشاره دارد. در ادبیات کلاسیک، این مفهوم رویکردی <strong>یک‌طرفه (Unidirectional)</strong> و خطی دارد؛ محقق دانش را تولید کرده و صرفاً آن را به دست مخاطب می‌رساند، بدون تعامل یا بازخورد مستمر."
+        },
+        {
+            persian: "تبادل دانش",
+            english: "Knowledge Exchange",
+            icon: "fas fa-handshake",
+            definition: "برخلاف انتقال دانش، بر ارتباط <strong>دوطرفه (Bidirectional)</strong> و تعاملی میان تولیدکنندگان و استفاده‌کنندگان دانش (سیاست‌گذاران، پزشکان، بیماران) تأکید دارد. شامل یادگیری متقابل، همفکری و برنامه‌ریزی مشترک برای تولید دانشی منطبق بر نیازهای واقعی جامعه هدف."
+        },
+        {
+            persian: "انتشار هدفمند دانش",
+            english: "Dissemination",
+            icon: "fas fa-bullhorn",
+            definition: "فرآیند ارتباط فعال، برنامه‌ریزی‌شده و <strong>متناسب‌سازی شده</strong> یافته‌های پژوهشی برای یک گروه خاص از مخاطبان. پیام پژوهش صرفاً در مجله چاپ نمی‌شود، بلکه بسته به مخاطب (عامه مردم یا مدیران ارشد)، قالب آن (اینفوگرافیک یا خلاصه سیاستی) و کانال توزیع تغییر می‌کند تا بیشترین اثرگذاری را داشته باشد."
+        },
+        {
+            persian: "پیاده‌سازی",
+            english: "Implementation",
+            icon: "fas fa-cogs",
+            definition: "به جنبه‌های کاملاً اجرایی و عملیاتی بازمی‌گردد. یعنی استفاده از استراتژی‌های سیستماتیک و روش‌مند برای مستقر کردن، ادغام و تثبیت یک مداخله، راهنمای بالینی یا برنامه جدید مبتنی بر شواهد در محیط‌های واقعی (مانند بخش‌های بیمارستان یا کلینیک‌ها)."
+        },
+        {
+            persian: "استفاده از پژوهش",
+            english: "Research Utilization",
+            icon: "fas fa-flask",
+            definition: "پیش از رواج «ترجمان دانش» کاربرد بیشتری داشت. فرآیندی که در آن یافته‌های یک مطالعه مشخص، برای اطلاع‌رسانی، هدایت یا تغییر در یک عملکرد خاص به کار گرفته می‌شود. این مفهوم بیشتر بر خود <strong>یافته‌های تحقیق</strong> تمرکز دارد تا فرآیند تعاملی تولید آن."
+        },
+        {
+            persian: "تصمیم‌گیری مبتنی بر شواهد",
+            english: "Evidence-Informed Decision Making (EIDM)",
+            icon: "fas fa-chart-line",
+            definition: "یکی از پیامدهای مطلوب استقرار ترجمان دانش. فرآیند اتخاذ تصمیمات (در سطح بالینی یا سیاست‌گذاری کلان) که در آن تصمیم‌گیرنده «بهترین شواهد پژوهشی موجود» را با «تخصص حرفه‌ای خود»، «بافتار و شرایط محیطی» و «ترجیحات بیماران/جامعه» ترکیب می‌کند."
+        },
+        {
+            persian: "چارچوب دانش تا عمل",
+            english: "Knowledge-to-Action (KTA) Framework",
+            icon: "fas fa-project-diagram",
+            definition: "مدل مفهومی بسیار معتبر (طراحی شده توسط دکتر یان گراهام) که فرآیند پیچیده ترجمان دانش را فرمول‌بندی می‌کند. شامل دو بخش در هم تنیده: <strong>«چرخه تولید دانش»</strong> (سنتز شواهد و تبدیل به ابزار) و <strong>«چرخه عمل»</strong> (شناسایی مشکل بالینی، ارزیابی موانع، اجرای مداخلات و پایدارسازی آن‌ها در عمل)."
+        }
+    ];
+
+    // Additional note: all definitions adapted from scientific standards and Knowledge Translation literature.
+
+    // Helper to create definition HTML element with dynamic show/hide
+    function buildCard(term, idx) {
+        const card = document.createElement('div');
+        card.className = 'term-card';
+        
+        // preview section
+        const previewDiv = document.createElement('div');
+        previewDiv.className = 'term-preview';
+        
+        // icon container
+        const iconSpan = document.createElement('div');
+        iconSpan.className = 'term-icon';
+        const iconElem = document.createElement('i');
+        iconElem.className = term.icon;
+        iconSpan.appendChild(iconElem);
+        
+        // title wrapper
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'term-title';
+        const h3 = document.createElement('h3');
+        h3.textContent = term.persian;
+        const enSpan = document.createElement('div');
+        enSpan.className = 'term-en';
+        enSpan.textContent = term.english;
+        const clickHint = document.createElement('div');
+        clickHint.className = 'click-hint';
+        clickHint.innerHTML = '<i class="fas fa-mouse-pointer"></i> برای مشاهده تعریف کلیک کنید';
+        titleDiv.appendChild(h3);
+        titleDiv.appendChild(enSpan);
+        titleDiv.appendChild(clickHint);
+        
+        previewDiv.appendChild(iconSpan);
+        previewDiv.appendChild(titleDiv);
+        
+        // definition panel
+        const defPanel = document.createElement('div');
+        defPanel.className = 'definition-panel';
+        const defTextDiv = document.createElement('div');
+        defTextDiv.className = 'def-text';
+        // we allow HTML tags in definition (like <strong>)
+        defTextDiv.innerHTML = term.definition;
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'def-marker';
+        metaDiv.innerHTML = `<i class="fas fa-gavel"></i> منبع: استانداردهای بین‌المللی ترجمان دانش`;
+        defPanel.appendChild(defTextDiv);
+        defPanel.appendChild(metaDiv);
+        
+        card.appendChild(previewDiv);
+        card.appendChild(defPanel);
+        
+        // toggle functionality: click on card shows/hides definition
+        card.addEventListener('click', (e) => {
+            // prevent event propagation if needed, but fine
+            defPanel.classList.toggle('show');
+            // small aesthetic: add active icon if needed, but not necessary
+            const iconCard = card.querySelector('.term-icon i');
+            if (defPanel.classList.contains('show')) {
+                iconCard.style.transform = "rotate(5deg)";
+                // optional: change background hint
+            } else {
+                iconCard.style.transform = "rotate(0deg)";
+            }
+        });
+        
+        return card;
+    }
+    
+    // Render all cards into grid
+    const gridContainer = document.getElementById('termsGrid');
+    glossaryData.forEach((item, index) => {
+        const card = buildCard(item, index);
+        gridContainer.appendChild(card);
+    });
+    
+    // optional: add extra elegance (first card open by default? not necessary, but would be nice to show one example)
+    // but according to requirement definitions appear on click — so they remain closed initially.
+    // however to make it user-friendly and demonstrate interactivity we keep all definitions hidden.
+    // Additionally, ensure RTL and fonts.
+    
+    // Force some style: making icons consistent, but fine.
+    // for proper Persian font: use web-safe fallback with B Nazanin, but we also embed IranYekan via external? not mandatory, but we support
+    // because we listed B Nazanin as first and Tahoma as backup — most Persian systems have it.
+    // Additionally append meta viewport etc.
+    
+    // One more dynamic behavior: if user wants, but fine.
+    // Also for responsive behavior, definition max-height slightly bigger for long definitions.
+    // custom for long definitions like "چارچوب دانش تا عمل" has longer text, max-height 450px sufficient.
+    // adjust if needed:
+    const styleAdjust = document.createElement('style');
+    styleAdjust.textContent = `
+        .definition-panel.show {
+            max-height: 550px;
+        }
+        @media (max-width: 480px) {
+            .definition-panel.show {
+                max-height: 650px;
+            }
+            .term-title h3 {
+                font-size: 1.2rem;
+            }
+        }
+        .def-text strong {
+            font-weight: 800;
+            color: #b34117;
+        }
+        .term-card {
+            transition: all 0.2s;
+        }
+        .term-icon i {
+            transition: transform 0.2s;
+        }
+    `;
+    document.head.appendChild(styleAdjust);
+    
+    // Additional for beautiful dark orange + deep blue (navy) + white scheme:
+    // already used: primary orange (#d94a1f), deep teal/navy (#1f3b4c), cream white background.
+    // Edges improved.
+    // Also add subtle gradient to cards on hover.
+    const hoverStyle = document.createElement('style');
+    hoverStyle.textContent = `
+        .term-card:hover .term-icon {
+            background: #fae5d9;
+        }
+        .term-card .definition-panel.show {
+            background: #fffaf5;
+        }
+        .glossary-header h1 i {
+            background: #fdeaDf;
+        }
+        .term-en {
+            font-weight: 600;
+        }
+        .click-hint i, .click-hint {
+            font-size: 0.7rem;
+            color: #c07a5a;
+        }
+        .def-marker i {
+            color: #d94a1f;
+        }
+    `;
+    document.head.appendChild(hoverStyle);
+    
+    // Minor detail: ensure any icon library fully loaded (Fontawesome)
+    // also if any arabic/english mix, dir=rtl handles fine.
+    // Finally show website with all definitions.
+    
+    // Add small note for accessibility
+    console.log("واژه‌نامه تعاملی ترجمان دانش - تعاریف با کلیک بر روی هر کارت نمایش داده می‌شوند.");
+    
+    // optional: add a little message for keyboard/touch
+    const allCards = document.querySelectorAll('.term-card');
+    allCards.forEach(card => {
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-expanded', 'false');
+        // upgrade accessibility: toggle aria-expanded on click
+        card.addEventListener('click', function() {
+            const panel = this.querySelector('.definition-panel');
+            const isExpanded = panel.classList.contains('show');
+            this.setAttribute('aria-expanded', isExpanded);
+        });
+    });
+</script>
+
+<!-- اضافه کردن فونت‌های فارسی پیشنهادی به صورت ایمن: در صورت عدم وجود فونت، سیستم پیش‌فرض فارسی استفاده شود -->
+<!-- برای پشتیبانی از ایران‌یکان یا بی‌نازنین در سیستم‌های مدرن می‌توان لینک کرد اما به دلیل محدودیت، اطمینان از نمایش خوب -->
+<style>
+    @font-face {
+        font-family: 'IRANYekan';
+        src: local('IRANYekan'), local('IranYekan'), local('IRAN Yekan');
+        font-weight: normal;
+        font-style: normal;
+    }
+    @font-face {
+        font-family: 'B Nazanin';
+        src: local('B Nazanin'), local('BNazanin'), local('B Nazanin Bold');
+        font-weight: normal;
+    }
+    body, .term-title h3, .def-text, .glossary-header h1, .sub {
+        font-family: 'IRANYekan', 'B Nazanin', 'Vazir', 'Tahoma', 'Segoe UI', sans-serif;
+    }
+    .term-en {
+        font-family: 'Segoe UI', 'Courier New', monospace;
+        direction: ltr;
+        display: inline-block;
+    }
+</style>
+</body>
+</html>
