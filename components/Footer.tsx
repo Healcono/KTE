@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Mail, MapPin, BookOpen, Users, ArrowLeft } from 'lucide-react';
+import { Mail, MapPin, BookOpen, Users, ArrowLeft, MessageCircle } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Footer: React.FC = () => {
@@ -98,6 +98,22 @@ const Footer: React.FC = () => {
                 <span className="font-bold" dir="ltr">021-82884546</span>
               </div>
             </motion.div>
+
+            <motion.a 
+              href="https://ble.ir/ktetmu" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group"
+              whileHover={{ x: 5 }}
+            >
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-500 transition-all">
+                <MessageCircle size={18} />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-slate-500">کانال بله</span>
+                <span className="font-bold" dir="ltr">@ktetmu</span>
+              </div>
+            </motion.a>
 
             <div className="text-sm flex items-center gap-4 text-slate-400 border-t border-slate-800 pt-5 mt-5">
               <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 shrink-0">

@@ -565,6 +565,16 @@ const LIBRARY_ITEMS: LibraryItem[] = [
     link: '#',
     content: (
       <div className="space-y-4" dir="rtl">
+        <div className="flex justify-end mb-4">
+          <a
+            href="./kt-glossary.html"
+            download
+            className="flex items-center gap-2 bg-emerald-600 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-emerald-700 transition-colors shadow-sm"
+          >
+            <Download size={16} />
+            دانلود فایل واژه‌نامه تعاملی
+          </a>
+        </div>
         {[
           {
             term: '۱- ترجمان دانش (Knowledge Translation)',
