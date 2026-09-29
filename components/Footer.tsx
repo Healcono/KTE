@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Mail, MapPin, BookOpen, Users, ArrowLeft, MessageCircle } from 'lucide-react';
+import { Mail, MapPin, ArrowLeft, MessageCircle, Phone } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Footer: React.FC = () => {
@@ -20,13 +20,16 @@ const Footer: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="flex items-center gap-4"
           >
-            <div className="relative w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-xl shadow-emerald-900/20">
-              <BookOpen size={20} className="absolute translate-y-[-2px]" />
-              <Users size={14} className="absolute translate-y-[8px]" />
+            <div className="relative w-12 h-12 bg-white rounded-2xl overflow-hidden p-1 shadow-xl shadow-emerald-950/40 ring-1 ring-emerald-500/30 flex items-center justify-center">
+              <img 
+                src="https://uploadkon.ir/uploads/c2ee29_26IMG-20260726-160533.jpg" 
+                alt="لوگوی ترجمان دانش" 
+                className="w-full h-full object-contain rounded-xl"
+              />
             </div>
             <div className="flex flex-col">
               <span className="text-2xl font-black text-white leading-none tracking-tight">KTETMU</span>
-              <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-[0.2em] mt-1">Knowledge Translation</span>
+              <span className="text-[10px] text-emerald-400 font-bold uppercase tracking-[0.2em] mt-1">ترجمان دانش | Knowledge Translation</span>
             </div>
           </motion.div>
           <p className="text-sm leading-8 text-slate-400 text-justify font-light">
@@ -91,7 +94,7 @@ const Footer: React.FC = () => {
               whileHover={{ x: 5 }}
             >
               <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-500 transition-all">
-                <Users size={18} />
+                <Phone size={18} />
               </div>
               <div className="flex flex-col">
                 <span className="text-xs text-slate-500">تلفن تماس</span>

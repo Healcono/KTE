@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کاربرگ ترجمان دانش - تدوین پیام و خبر پژوهشی</title>
+    <!-- فونت وزیرمتن -->
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.0.0/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #059669;
+            --primary-hover: #047857;
+            --primary-light: #ecfdf5;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --focus-ring: rgba(5, 150, 105, 0.25);
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 2rem 1rem;
+            line-height: 1.7;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .header-banner {
+            text-align: center;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            padding: 4px 14px;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            color: var(--text-main);
+            font-size: 1.75rem;
+            font-weight: 900;
+            margin-bottom: 0.5rem;
+        }
+
+        .description {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin: 2rem 0 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-right: 4px solid var(--primary-color);
+            padding-right: 10px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
+
+        .help-text {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            background-color: #fff;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="date"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px var(--focus-ring);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* بخش چک لیست */
+        .checklist-group {
+            background-color: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        .checklist-title {
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+
+        .checklist-items {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 0.6rem 0.8rem;
+            background: #ffffff;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-label:hover {
+            border-color: var(--primary-color);
+            background-color: var(--primary-light);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            margin-top: 0.25rem;
+            margin-left: 0.75rem;
+            width: 1.15rem;
+            height: 1.15rem;
+            accent-color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .actions-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: #f1f5f9;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1.5px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-light);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1e293b;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .actions-bar, .toast {
+                display: none !important;
+            }
+            input, textarea, select {
+                border: 1px solid #94a3b8 !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 1.5rem;
+                border-radius: 16px;
+            }
+            h1 {
+                font-size: 1.35rem;
+            }
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header-banner">
+            <span class="header-badge">
+                <i class="fa-solid fa-file-signature"></i>
+                ابزار استاندارد انتقال شواهد به عمل
+            </span>
+            <h1>کاربرگ تدوین پیام و خبر پژوهشی (ترجمان دانش)</h1>
+            <p class="description">این کاربرگ به پژوهشگران و تیم‌های تحقیقاتی کمک می‌کند تا دستاوردهای علمی خود را به پیام‌های شفاف، اثربخش و متناسب با نیاز مخاطبان تبدیل کنند.</p>
+        </header>
+
+        <form id="ktWorksheetForm">
+            <!-- بخش ۱: مشخصات پژوهش -->
+            <div class="section-title">
+                <i class="fa-solid fa-microscope"></i>
+                ۱. مشخصات پژوهش و تیم تحقیق
+            </div>
+            
+            <div class="form-grid">
+                <div class="form-group full-width">
+                    <label for="projectTitle">عنوان کامل پژوهش یا مقاله:</label>
+                    <span class="help-text">عنوان دقیق علمی مصوب یا منتشر شده</span>
+                    <input type="text" id="projectTitle" placeholder="مثال: اثربخشی برنامه مداخله‌ای خودمراقبتی در کنترل قند خون بیماران دیابتی نوع ۲">
+                </div>
+
+                <div class="form-group">
+                    <label for="leadResearcher">مجری اصلی / نویسنده مسئول:</label>
+                    <input type="text" id="leadResearcher" placeholder="نام و نام خانوادگی">
+                </div>
+
+                <div class="form-group">
+                    <label for="affiliation">مرکز تحقیقاتی / دانشگاه / وابستگی:</label>
+                    <input type="text" id="affiliation" placeholder="مثال: مرکز تحقیقات ترجمان دانش سلامت">
+                </div>
+
+                <div class="form-group">
+                    <label for="studyType">نوع مطالعه و سطح شواهد:</label>
+                    <select id="studyType">
+                        <option value="">-- انتخاب کنید --</option>
+                        <option value="systematic_review">مرور نظام‌مند و متاآنالیز (Systematic Review)</option>
+                        <option value="rct">کارآزمایی بالینی تصادفی (RCT)</option>
+                        <option value="cohort">کوهورت یا هم‌گروهی (Cohort)</option>
+                        <option value="case_control">مورد-شاهدی یا مقطعی (Cross-Sectional)</option>
+                        <option value="qualitative">مطالعه کیفی (Qualitative)</option>
+                        <option value="hta">ارزیابی فناوری سلامت یا اقتصاد سلامت (HTA)</option>
+                        <option value="other">سایر مطالعات</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="targetAudience">گروه مخاطب هدف اصلی:</label>
+                    <select id="targetAudience">
+                        <option value="">-- انتخاب کنید --</option>
+                        <option value="public">عموم مردم و بیماران (رویکرد آموزش عمومی)</option>
+                        <option value="policymakers">سیاست‌گذاران و مدیران ارشد نظام سلامت</option>
+                        <option value="clinicians">پزشکان، پرستاران و کادر درمان</option>
+                        <option value="media">خبرنگاران و رسانه‌های جمعی</option>
+                        <option value="industry">صنعت و شرکت‌های دانش‌بنیان</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- بخش ۲: محتوای پیام ترجمان دانش -->
+            <div class="section-title">
+                <i class="fa-solid fa-bullhorn"></i>
+                ۲. تدوین محتوا و پیام کلیدی
+            </div>
+
+            <div class="form-group full-width">
+                <label for="problemStatement">مسئله یا نیاز اصلی سلامت (Problem Statement):</label>
+                <span class="help-text">این پژوهش به چه مشکل، دغدغه یا سؤالی در جامعه یا نظام سلامت پاسخ می‌دهد؟</span>
+                <textarea id="problemStatement" placeholder="شرح کوتاه مسئله به زبان قابل فهم..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="keyFindings">یافته‌های کلیدی پژوهش به زبان ساده (Key Findings):</label>
+                <span class="help-text">مهم‌ترین نتایجی که حاصل شده‌اند و چه تغییری در شواهد ایجاد کرده‌اند؟ (بدون اصطلاحات پیچیده آماری)</span>
+                <textarea id="keyFindings" placeholder="۱. یافته اول...&#10;۲. یافته دوم..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="mainMessage">پیام اصلی برای اقدام (Take-Home Actionable Message):</label>
+                <span class="help-text">مخاطب بعد از خواندن این خبر یا پیام دقیقاً چه کاری باید انجام دهد یا از چه چیزی پرهیز کند؟</span>
+                <textarea id="mainMessage" placeholder="یک تا دو جمله طلایی و کاربردی..."></textarea>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="recommendations">توصیه‌های کاربردی برای تصمیم‌گیران یا مجریان:</label>
+                <span class="help-text">چه اقدامات سیاستی، دستورالعمل‌ها یا تغییراتی پیشنهاد می‌شود؟</span>
+                <textarea id="recommendations" placeholder="پیشنهادات اجرایی..."></textarea>
+            </div>
+
+            <!-- بخش ۳: قالب ارائه و کانال انتشار -->
+            <div class="section-title">
+                <i class="fa-solid fa-share-nodes"></i>
+                ۳. کانال‌ها و قالب‌های ارائه پیشنهادی
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="mediaFormat">قالب خروجی ترجمان دانش:</label>
+                    <select id="mediaFormat">
+                        <option value="news">خبر کوتاه و پیام خبری در وب‌سایت</option>
+                        <option value="infographic">اینفوگرافیک و محتوای بصری</option>
+                        <option value="policy_brief">خلاصه سیاستی (Policy Brief)</option>
+                        <option value="video">موشن‌گرافیک یا ویدئوی آموزشی کوتاه</option>
+                        <option value="podcast">پادکست یا گفتگوی صوتی</option>
+                        <option value="pamphlet">پمفلت یا بروشور آموزشی بیمار</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactInfo">پل ارتباطی و ایمیل جهت پیگیری:</label>
+                    <input type="text" id="contactInfo" placeholder="ایمیل یا شماره تماس سازمانی">
+                </div>
+            </div>
+
+            <!-- بخش ۴: چک‌لیست خودارزیابی کیفیت پیام -->
+            <div class="checklist-group">
+                <div class="checklist-title">
+                    <i class="fa-solid fa-list-check text-emerald-600"></i>
+                    چک‌لیست کنترل کیفیت پیام ترجمان دانش (پیش از انتشار)
+                </div>
+                <div class="checklist-items">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk1">
+                        <span><strong>سادگی و روانی زبان:</strong> متن عاری از اصطلاحات تخصصی دشوار بوده و برای مخاطب هدف کاملاً قابل فهم است.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk2">
+                        <span><strong>شواهدمحور و مستند:</strong> ادعاها دقیقاً منطبق بر نتایج پژوهش بوده و از اغراق یا بزرگ‌نمایی پرهیز شده است.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk3">
+                        <span><strong>اقدام‌محور بودن (Actionable):</strong> پیام شامل یک راهکار مشخص و عملی است.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk4">
+                        <span><strong>تناسب با بافت بومی:</strong> توصیه‌ها با قوانین، فرهنگ و زیرساخت‌های فعلی کشور همخوانی دارند.</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk5">
+                        <span><strong>ذکر شفاف منبع:</strong> اطلاعات تماس، نویسندگان و پیوند به مطالعه اصلی قید شده است.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- دکمه‌های اقدام -->
+            <div class="actions-bar">
+                <button type="button" class="btn btn-primary" onclick="saveToLocal()">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    ذخیره در حافظه مرورگر
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="window.print()">
+                    <i class="fa-solid fa-print"></i>
+                    چاپ / ذخیره PDF
+                </button>
+                <button type="button" class="btn btn-outline" onclick="exportJSON()">
+                    <i class="fa-solid fa-file-code"></i>
+                    خروجی داده (JSON)
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    پاکسازی فرم
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div id="toast" class="toast">
+        <i class="fa-solid fa-check-circle text-emerald-400"></i>
+        <span id="toastMsg">پیام</span>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'kt_message_worksheet_data';
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function getFormData() {
+            return {
+                projectTitle: document.getElementById('projectTitle').value,
+                leadResearcher: document.getElementById('leadResearcher').value,
+                affiliation: document.getElementById('affiliation').value,
+                studyType: document.getElementById('studyType').value,
+                targetAudience: document.getElementById('targetAudience').value,
+                problemStatement: document.getElementById('problemStatement').value,
+                keyFindings: document.getElementById('keyFindings').value,
+                mainMessage: document.getElementById('mainMessage').value,
+                recommendations: document.getElementById('recommendations').value,
+                mediaFormat: document.getElementById('mediaFormat').value,
+                contactInfo: document.getElementById('contactInfo').value,
+                chk1: document.getElementById('chk1').checked,
+                chk2: document.getElementById('chk2').checked,
+                chk3: document.getElementById('chk3').checked,
+                chk4: document.getElementById('chk4').checked,
+                chk5: document.getElementById('chk5').checked,
+                savedAt: new Date().toISOString()
+            };
+        }
+
+        function saveToLocal() {
+            const data = getFormData();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            showToast('اطلاعات کاربرگ با موفقیت در مرورگر ذخیره شد.');
+        }
+
+        function loadFromLocal() {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            try {
+                const d = JSON.parse(raw);
+                if (d.projectTitle) document.getElementById('projectTitle').value = d.projectTitle;
+                if (d.leadResearcher) document.getElementById('leadResearcher').value = d.leadResearcher;
+                if (d.affiliation) document.getElementById('affiliation').value = d.affiliation;
+                if (d.studyType) document.getElementById('studyType').value = d.studyType;
+                if (d.targetAudience) document.getElementById('targetAudience').value = d.targetAudience;
+                if (d.problemStatement) document.getElementById('problemStatement').value = d.problemStatement;
+                if (d.keyFindings) document.getElementById('keyFindings').value = d.keyFindings;
+                if (d.mainMessage) document.getElementById('mainMessage').value = d.mainMessage;
+                if (d.recommendations) document.getElementById('recommendations').value = d.recommendations;
+                if (d.mediaFormat) document.getElementById('mediaFormat').value = d.mediaFormat;
+                if (d.contactInfo) document.getElementById('contactInfo').value = d.contactInfo;
+                if (d.chk1) document.getElementById('chk1').checked = d.chk1;
+                if (d.chk2) document.getElementById('chk2').checked = d.chk2;
+                if (d.chk3) document.getElementById('chk3').checked = d.chk3;
+                if (d.chk4) document.getElementById('chk4').checked = d.chk4;
+                if (d.chk5) document.getElementById('chk5').checked = d.chk5;
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function exportJSON() {
+            const data = getFormData();
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `KT-Worksheet-${new Date().toISOString().slice(0,10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('فایل JSON کاربرگ دانلود شد.');
+        }
+
+        function resetForm() {
+            if (confirm('آیا از پاکسازی تمام فیلدهای کاربرگ اطمینان دارید؟')) {
+                document.getElementById('ktWorksheetForm').reset();
+                localStorage.removeItem(STORAGE_KEY);
+                showToast('فرم پاکسازی شد.');
+            }
+        }
+
+        // بارگذاری خودکار اطلاعات ذخیره شده
+        window.addEventListener('DOMContentLoaded', loadFromLocal);
+    </script>
+</body>
+</html>

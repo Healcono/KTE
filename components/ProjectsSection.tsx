@@ -1,17 +1,19 @@
 
 import React, { useState } from 'react';
 import FadeIn from './ui/FadeIn';
-import { Layout, BookOpen, FileText, ExternalLink, Globe, Video, PlayCircle } from 'lucide-react';
+import { Layout, BookOpen, FileText, ExternalLink, Globe, Video, PlayCircle, GraduationCap, Sparkles } from 'lucide-react';
 
 type Category = 'همه' | 'وب‌سایت' | 'آموزشی' | 'سیاست‌گذاری';
 
 interface Project {
-  id: number;
+  id: number | string;
   title: string;
   category: Category;
   description: string;
   icon: any;
   link: string;
+  badge?: string;
+  featured?: boolean;
 }
 
 interface VideoItem {
@@ -22,6 +24,16 @@ interface VideoItem {
 }
 
 const PROJECTS: Project[] = [
+  {
+    id: 'defayar',
+    title: 'دفاعیار؛ همراه شما تا روز دفاع',
+    category: 'وب‌سایت',
+    description: 'یک دستیار تخصصی برای دانشجویان دانشکده؛ از مدیریت زمان‌بندی و چک‌لیست‌های دفاع تا آمادگی ارائه، پاسخ به پرسش‌های داوران و نکات حرفه‌ای جلسه دفاع.',
+    icon: GraduationCap,
+    link: 'https://defayar.vercel.app',
+    badge: 'دستیار تخصصی هوشمند',
+    featured: true
+  },
   {
     id: 1,
     title: 'پلتفرم جامع سلامت سالمندان',
@@ -116,31 +128,57 @@ const ProjectsSection: React.FC = () => {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-24">
-          {filteredProjects.map((project, idx) => (
-            <FadeIn key={project.id} delay={idx * 50} direction="up">
-              <div className="bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-xl transition-all duration-500 group h-full flex flex-col">
-                <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors duration-500">
-                  <project.icon size={28} />
+          {filteredProjects.map((project, idx) => {
+            const isExternal = project.link.startsWith('http');
+            return (
+              <FadeIn key={project.id} delay={idx * 50} direction="up">
+                <div className={`bg-white p-8 rounded-[2rem] border transition-all duration-500 group h-full flex flex-col ${
+                  project.featured 
+                    ? 'border-emerald-300 shadow-lg shadow-emerald-500/10 hover:shadow-2xl hover:shadow-emerald-500/15 ring-2 ring-emerald-500/10' 
+                    : 'border-slate-100 shadow-sm hover:shadow-xl'
+                }`}>
+                  <div className="flex items-start justify-between gap-3 mb-6">
+                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-colors duration-500 ${
+                      project.featured
+                        ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30 group-hover:scale-105'
+                        : 'bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white'
+                    }`}>
+                      <project.icon size={28} />
+                    </div>
+                    {project.badge && (
+                      <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full flex items-center gap-1 border border-emerald-200">
+                        <Sparkles size={11} className="text-emerald-600" />
+                        {project.badge}
+                      </span>
+                    )}
+                  </div>
+                  
+                  <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full mb-3 inline-block self-start">
+                    {project.category}
+                  </span>
+                  <h3 className="text-xl font-bold text-slate-800 mb-3 group-hover:text-emerald-700 transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-slate-500 leading-relaxed mb-6 font-light flex-grow">
+                    {project.description}
+                  </p>
+                  <a 
+                    href={project.link}
+                    target={isExternal ? '_blank' : '_self'}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    className={`inline-flex items-center justify-between gap-2 text-xs font-bold py-2.5 px-4 rounded-xl transition-all mt-auto ${
+                      project.featured
+                        ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-600/20'
+                        : 'text-slate-500 bg-slate-50 hover:bg-emerald-50 hover:text-emerald-700 group-hover:border-emerald-200 border border-slate-100'
+                    }`}
+                  >
+                    <span>{isExternal ? 'ورود و مشاهده سامانه' : 'مشاهده جزئیات'}</span>
+                    <ExternalLink size={14} />
+                  </a>
                 </div>
-                <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest bg-emerald-50 px-3 py-1 rounded-full mb-4 inline-block self-start">
-                  {project.category}
-                </span>
-                <h3 className="text-xl font-bold text-slate-800 mb-4 group-hover:text-emerald-700 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-slate-500 leading-relaxed mb-6 font-light flex-grow">
-                  {project.description}
-                </p>
-                <a 
-                  href={project.link} 
-                  className="inline-flex items-center gap-2 text-xs font-bold text-slate-400 group-hover:text-emerald-600 transition-colors mt-auto"
-                >
-                  مشاهده جزئیات
-                  <ExternalLink size={14} />
-                </a>
-              </div>
-            </FadeIn>
-          ))}
+              </FadeIn>
+            );
+          })}
         </div>
 
         {/* Video Gallery Section */}

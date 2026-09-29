@@ -432,13 +432,94 @@ const LIBRARY_ITEMS: LibraryItem[] = [
 
         <section>
           <h3 className="text-lg font-bold text-slate-800 mb-3 border-b pb-2">مقدمه: خلاصه سیاستی چیست؟</h3>
-          <p className="text-sm text-slate-600">
+          <p className="text-sm text-slate-600 mb-4">
             خلاصه سیاستی یک ابزار ارتباطی کوتاه و متمرکز است که یافته‌های پژوهش را به زبانی ساده و کاربردی برای سیاستگذاران، مدیران و ذینفعان غیرمتخصص ارائه می‌دهد. هدف اصلی آن، کمک به تصمیم‌گیری آگاهانه از شواهد (Evidence-Informed Policymaking) است. یک خلاصه سیاستی خوب باید به گونه‌ای نوشته شود که مخاطب بتواند آن را در مدت زمان کوتاهی (مثلا خوردن صبحانه) مطالعه کرده و پیام اصلی را دریافت کند.
           </p>
+
+          <div className="bg-amber-50 p-5 rounded-2xl border border-amber-200">
+            <h4 className="font-bold text-amber-900 mb-3 text-lg flex items-center gap-2">
+              <span className="text-xl">⚠️</span> یک سوءبرداشت رایج: هر مقاله‌ای خلاصه سیاستی نمی‌شود!
+            </h4>
+            <p className="text-sm text-amber-800 mb-4 leading-relaxed">
+              این یکی از رایج‌ترین سوءبرداشت‌ها در ترجمان دانش است. همه مقالات قابلیت تبدیل به خلاصه سیاستی ندارند، زیرا هدف Policy Brief صرفاً ساده‌سازی مقاله نیست؛ بلکه <strong>پشتیبانی از تصمیم‌گیری و سیاست‌گذاری</strong> است.
+            </p>
+            
+            <div className="grid md:grid-cols-2 gap-6 mt-4">
+              <div>
+                <h5 className="font-bold text-emerald-800 mb-2 flex items-center gap-2">
+                  <span className="text-emerald-500">✔️</span> چه مقالاتی مناسب هستند؟
+                </h5>
+                <p className="text-xs text-emerald-700 mb-2">زمانی مناسب است که بتواند به یک مسئله سیاستی یا مدیریتی پاسخ دهد:</p>
+                <ul className="list-disc list-inside text-xs text-slate-700 space-y-1 pr-2">
+                  <li>مرور نظام‌مند (Systematic Review) و متاآنالیز</li>
+                  <li>مرور چتری (Umbrella Review) و مرور سریع (Rapid Review)</li>
+                  <li>مطالعات ارزیابی فناوری سلامت (HTA)</li>
+                  <li>مطالعات اجرای مداخلات (Implementation Research)</li>
+                  <li>مطالعات خدمات سلامت و اقتصاد سلامت</li>
+                  <li>مطالعات بار بیماری و سیاست سلامت</li>
+                  <li>مطالعات جمعیتی با پیامدهای سیاستی</li>
+                  <li>مطالعات مداخله‌ای با شواهد قوی (مانند کارآزمایی‌های بالینی چندمرکزی)</li>
+                </ul>
+              </div>
+              
+              <div>
+                <h5 className="font-bold text-rose-800 mb-2 flex items-center gap-2">
+                  <span className="text-rose-500">❌</span> چه مقالاتی معمولاً مناسب نیستند؟
+                </h5>
+                <p className="text-xs text-rose-700 mb-2">این مطالعات معمولاً هنوز در مرحله تولید دانش هستند و برای توصیه سیاستی به شواهد تکمیلی نیاز دارند:</p>
+                <ul className="list-disc list-inside text-xs text-slate-700 space-y-1 pr-2">
+                  <li>مطالعات آزمایشگاهی (In vitro)، حیوانی، سلولی و مولکولی</li>
+                  <li>مطالعات پایه و گزارش موردی (Case Report)</li>
+                  <li>مطالعات مقدماتی (Pilot)</li>
+                  <li>بسیاری از مطالعات مقطعی توصیفی</li>
+                  <li>مطالعات با نمونه کوچک یا شواهد محدود</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-6 bg-white p-4 rounded-xl shadow-sm border border-amber-100">
+              <h5 className="font-bold text-slate-800 mb-3 text-sm">تفاوت خروجی مناسب بر اساس نوع مقاله:</h5>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-right border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50 border-b border-slate-200">
+                      <th className="p-2 font-bold text-slate-700">نوع مقاله</th>
+                      <th className="p-2 font-bold text-slate-700 text-center">اینفوگرافیک</th>
+                      <th className="p-2 font-bold text-slate-700 text-center">پیام عمومی</th>
+                      <th className="p-2 font-bold text-slate-700 text-center">خلاصه سیاستی</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr className="border-b border-slate-100">
+                      <td className="p-2 text-slate-700 font-medium">مطالعه آزمایشگاهی/حیوانی</td>
+                      <td className="p-2 text-center text-emerald-600">✔</td>
+                      <td className="p-2 text-center text-emerald-600">✔ (با ذکر محدودیت)</td>
+                      <td className="p-2 text-center text-rose-500">✖</td>
+                    </tr>
+                    <tr className="border-b border-slate-100">
+                      <td className="p-2 text-slate-700 font-medium">مطالعه مقطعی/کیفی</td>
+                      <td className="p-2 text-center text-emerald-600">✔</td>
+                      <td className="p-2 text-center text-emerald-600">✔</td>
+                      <td className="p-2 text-center text-amber-500">گاهی/شرطی</td>
+                    </tr>
+                    <tr>
+                      <td className="p-2 text-slate-700 font-medium">مرور نظام‌مند/متاآنالیز/اقتصاد سلامت</td>
+                      <td className="p-2 text-center text-emerald-600">✔</td>
+                      <td className="p-2 text-center text-emerald-600">✔</td>
+                      <td className="p-2 text-center text-emerald-600 font-bold">✔✔ (بسیار مناسب)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] text-slate-500 mt-3 text-justify">
+                <strong>نکته مهم:</strong> برای تدوین یک Policy Brief استاندارد، معمولاً باید چندین مقاله مرتبط بررسی شوند، راهنماهای بالینی (CPG) مرور شوند، اسناد سازمان‌های معتبر جهانی ارزیابی شوند و شرایط بومی کشور در نظر گرفته شود. خلاصه سیاستی از مقاله شروع می‌شود، اما به یک تک‌مقاله ختم نمی‌شود.
+              </p>
+            </div>
+          </div>
         </section>
 
         <section>
-          <h3 className="text-lg font-bold text-slate-800 mb-3 border-b pb-2">مرحله ۱: شناسایی مخاطب</h3>
+          <h3 className="text-lg font-bold text-slate-800 mb-3 border-b pb-2 mt-6">مرحله ۱: شناسایی مخاطب</h3>
           <p className="text-sm text-slate-600 mb-2">پیش از نوشتن، مشخص شود خلاصه قرار است به دست چه کسانی برسد؟</p>
           <ul className="list-disc list-inside text-sm text-slate-600 space-y-1">
             <li><strong>سیاستگذاران کلان (وزرا، نمایندگان مجلس):</strong> نیازمند پیام‌های کلان و چشم‌انداز هستند.</li>
@@ -554,6 +635,144 @@ const LIBRARY_ITEMS: LibraryItem[] = [
             <li>اکبری، زهرا. (بی‌تا). نحوه نگارش یادداشت سیاستی (Policy Note). پژوهشکده سیاست‌گذاری، دانشگاه صنعتی شریف.</li>
           </ul>
         </section>
+      </div>
+    )
+  },
+  {
+    id: 'kt-worksheet-guide',
+    title: 'کاربرگ تدوین پیام و خبر پژوهشی (ابزار تعاملی)',
+    category: 'کاربرگ و ابزار کاربردی',
+    date: 'تیر ۱۴۰۵',
+    icon: FileText,
+    description: 'ابزار استاندارد تدوین و تبدیل دستاوردهای علمی به پیام‌های شفاف، ساده و کاربردی برای عموم، سیاست‌گذاران و درمانگران.',
+    link: '#',
+    content: (
+      <div className="space-y-8 text-slate-700 leading-loose text-justify animate-fadeIn" dir="rtl">
+        <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-slate-500 mb-6 border-b pb-4">
+          <div className="flex items-center gap-3">
+            <span className="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full font-bold text-xs">ابزار استاندارد ترجمان دانش</span>
+            <span className="flex items-center gap-1 text-xs"><Clock size={14} /> فرم تعاملی قابل ذخیره و چاپ</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <a
+              href="./kt-worksheet.html"
+              download="kt-worksheet.html"
+              className="flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors shadow-sm"
+            >
+              <Download size={14} />
+              دانلود فایل کامل کاربرگ (HTML)
+            </a>
+            <a
+              href="./kt-worksheet.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors"
+            >
+              <ExternalLink size={14} />
+              اجرا در پنجره مجزا
+            </a>
+          </div>
+        </div>
+
+        {/* معرفی کاربرگ */}
+        <section className="bg-emerald-50/60 border border-emerald-200/80 p-6 rounded-2xl">
+          <h3 className="text-base font-black text-emerald-900 mb-2 flex items-center gap-2">
+            <CheckCircle2 size={20} className="text-emerald-600" />
+            هدف از کاربرگ تدوین پیام و خبر پژوهشی
+          </h3>
+          <p className="text-xs md:text-sm text-slate-700 leading-relaxed">
+            این کاربرگ به عنوان یک ابزار عملیاتی (Operational Tool) طراحی شده تا به پژوهشگران و رابطین ترجمان دانش کمک کند یافته‌های مقالات و طرح‌های تحقیقاتی را از قالب خشک آکادمیک خارج کرده و به پیام‌های قابل درک، جذاب و اقدام‌محور برای تصمیم‌گیران، جامعه درمان و عموم مردم تبدیل نمایند.
+          </p>
+        </section>
+
+        {/* مراحل چهارگانه کاربرگ */}
+        <section className="space-y-6">
+          <h3 className="text-lg font-bold text-slate-900 border-b pb-2">
+            ساختار و بخش‌های اصلی کاربرگ ترجمان دانش
+          </h3>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mb-3">۱</div>
+              <h4 className="font-bold text-slate-800 text-sm mb-2">مشخصات مطالعه و تعیین مخاطب</h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                ثبت عنوان فارسی ساده، نوع مطالعه (مرور نظام‌مند، کارآزمایی بالینی، کیفی یا مقطعی) و تفکیک دقیق جامعه هدف (سیاست‌گذاران، عموم مردم، کادر درمان، رسانه‌ها).
+              </p>
+            </div>
+
+            <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mb-3">۲</div>
+              <h4 className="font-bold text-slate-800 text-sm mb-2">مسئله سلامت و ساده‌سازی یافته‌ها</h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                تبیین درد یا چالش واقعی که پژوهش به آن پرداخته و استخراج ۲ تا ۳ یافته کلیدی شواهد بدون کاربرد اصطلاحات دشوار و گیج‌کننده آماری.
+              </p>
+            </div>
+
+            <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mb-3">۳</div>
+              <h4 className="font-bold text-slate-800 text-sm mb-2">پیام اصلی برای اقدام (Take-Home Message)</h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                پاسخ شفاف به این سوال که مخاطب پس از دریافت این پیام باید چه تصمیمی بگیرد یا چه رفتاری را در عمل تغییر دهد.
+              </p>
+            </div>
+
+            <div className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm">
+              <div className="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm mb-3">۴</div>
+              <h4 className="font-bold text-slate-800 text-sm mb-2">قالب خروجی و چک‌لیست ارزیابی</h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                انتخاب کانال مناسب (اینفوگرافیک، موشن‌گرافیک، خلاصه سیاستی، خبر وب) و ارزیابی ۵ مؤلفه کنترل کیفیت پیام قبل از انتشار نهایی.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* چک لیست ۵ گانه کیفیت */}
+        <section className="bg-slate-50 border border-slate-200 p-6 rounded-2xl">
+          <h4 className="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
+            <CheckCircle2 size={18} className="text-emerald-600" />
+            چک‌لیست ۵ گانه ارزیابی پیام پیش از انتشار:
+          </h4>
+          <div className="space-y-2.5 text-xs text-slate-700">
+            <div className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px]">✔</span>
+              <span><strong>سادگی زبان:</strong> قابل فهم بودن متن برای افراد غیرمتخصص و بدون زمینه پزشکی</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px]">✔</span>
+              <span><strong>انطباق با شواهد:</strong> عدم اغراق و انعکاس دقیق داده‌های پژوهش</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px]">✔</span>
+              <span><strong>اقدام‌محور بودن:</strong> ارائه راهکار روشن و توصیه‌های قابل اجرا</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px]">✔</span>
+              <span><strong>سازگاری بومی:</strong> همخوانی با اولویت‌ها، زیرساخت‌ها و فرهنگ کشور</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px]">✔</span>
+              <span><strong>اعتبار و پاسخگویی:</strong> درج شفاف نویسندگان، حامیان مالی و راه‌های ارتباطی</span>
+            </div>
+          </div>
+        </section>
+
+        {/* باکس دانلود و اجرای مستقیم */}
+        <div className="bg-gradient-to-r from-emerald-600 to-teal-700 p-6 rounded-3xl text-white flex flex-col md:flex-row items-center justify-between gap-4 shadow-lg shadow-emerald-900/10">
+          <div>
+            <h4 className="font-black text-base mb-1">دریافت نسخه تعاملی و پرینت‌پذیر کاربرگ</h4>
+            <p className="text-xs text-emerald-100 leading-relaxed">
+              این فایل مستقل به صورت یک سند HTML بهینه‌شده به همراه امکان ذخیره خودکار در مرورگر و خروجی PDF آماده شده است.
+            </p>
+          </div>
+          <a
+            href="./kt-worksheet.html"
+            download="kt-worksheet.html"
+            className="whitespace-nowrap bg-white text-emerald-800 hover:bg-emerald-50 px-5 py-2.5 rounded-2xl font-black text-xs transition-all shadow-md flex items-center gap-2"
+          >
+            <Download size={16} />
+            دانلود رایگان کاربرگ HTML
+          </a>
+        </div>
       </div>
     )
   },

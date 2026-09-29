@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, BookOpen, Users, ChevronDown } from 'lucide-react';
+import { Menu, X, ChevronDown } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar: React.FC = () => {
@@ -30,6 +30,7 @@ const Navbar: React.FC = () => {
         { title: 'ابزارهای تولید ترجمان دانش', desc: 'بزودی' }
       ]
     },
+    { name: 'فرم‌ها و کاربرگ‌ها', href: '#forms' },
     { name: 'درباره ما', href: '#about' },
   ];
 
@@ -40,19 +41,21 @@ const Navbar: React.FC = () => {
       <div className="container mx-auto px-6 flex justify-between items-center">
         
         {/* Logo Area */}
-        <div className="flex items-center gap-3 group cursor-pointer">
-          <div className={`relative w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-500 ${
-            scrolled ? 'bg-emerald-600 text-white shadow-emerald-900/50 shadow-md' : 'bg-white/10 text-emerald-400 shadow-sm border border-emerald-500/20 backdrop-blur-sm'
+        <a href="#" className="flex items-center gap-3 group cursor-pointer">
+          <div className={`relative w-11 h-11 rounded-2xl overflow-hidden flex items-center justify-center p-1 transition-all duration-500 shadow-md ${
+            scrolled ? 'bg-white shadow-emerald-950/40 ring-1 ring-emerald-800/40' : 'bg-white/95 backdrop-blur-sm ring-2 ring-emerald-500/30'
           }`}>
-            <BookOpen className="w-5 h-5 absolute -translate-y-0.5 transition-transform group-hover:scale-110" />
-            <div className="absolute bottom-1 w-4 h-0.5 bg-current opacity-50 rounded-full"></div>
-            <Users className="w-3 h-3 absolute translate-y-2 opacity-80" />
+            <img 
+              src="https://uploadkon.ir/uploads/c2ee29_26IMG-20260726-160533.jpg" 
+              alt="لوگوی ترجمان دانش" 
+              className="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-300"
+            />
           </div>
           <div className="flex flex-col">
-            <span className={`text-lg font-black leading-none transition-colors text-white`}>ترجمان دانش</span>
+            <span className="text-lg font-black leading-none transition-colors text-white group-hover:text-emerald-300">ترجمان دانش</span>
             <span className="text-[9px] text-emerald-400 mt-1 uppercase tracking-widest font-bold">Knowledge Translation</span>
           </div>
-        </div>
+        </a>
 
         {/* Desktop Menu */}
         <ul className={`hidden md:flex gap-8 text-sm font-medium transition-colors ${scrolled ? 'text-slate-300' : 'text-slate-200'}`}>
