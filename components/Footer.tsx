@@ -118,6 +118,36 @@ const Footer: React.FC = () => {
               </div>
             </motion.a>
 
+            <motion.a 
+              href="https://www.aparat.com/KTETMU" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group"
+              whileHover={{ x: 5 }}
+            >
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center border border-slate-700 group-hover:border-rose-500/50 group-hover:bg-rose-950/40 transition-all p-1.5 shadow-sm">
+                <svg viewBox="0 0 100 100" className="w-6 h-6" fill="none">
+                  {/* Black Petals */}
+                  <rect x="25" y="16" width="28" height="28" rx="8" transform="rotate(45 25 16)" fill="#1e293b" />
+                  <rect x="74" y="25" width="28" height="28" rx="8" transform="rotate(45 74 25)" fill="#1e293b" />
+                  <rect x="65" y="74" width="28" height="28" rx="8" transform="rotate(45 65 74)" fill="#1e293b" />
+                  <rect x="16" y="65" width="28" height="28" rx="8" transform="rotate(45 16 65)" fill="#1e293b" />
+                  {/* Pink Circle */}
+                  <circle cx="50" cy="50" r="38" fill="#ea1d5d" />
+                  {/* 4 White Dots and Center */}
+                  <circle cx="37" cy="37" r="8.5" fill="white" />
+                  <circle cx="63" cy="37" r="8.5" fill="white" />
+                  <circle cx="37" cy="63" r="8.5" fill="white" />
+                  <circle cx="63" cy="63" r="8.5" fill="white" />
+                  <circle cx="50" cy="50" r="4" fill="white" />
+                </svg>
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-slate-500">کانال آپارات</span>
+                <span className="font-bold text-rose-400 group-hover:text-rose-300 transition-colors" dir="ltr">aparat.com/KTETMU</span>
+              </div>
+            </motion.a>
+
             <div className="text-sm flex items-center gap-4 text-slate-400 border-t border-slate-800 pt-5 mt-5">
               <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-emerald-500 border border-slate-700 shrink-0">
                 <MapPin size={18} />

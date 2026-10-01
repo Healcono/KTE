@@ -88,6 +88,12 @@ const VIDEOS: VideoItem[] = [
     title: 'مستند فرآیند اجرایی پروژه‌ها',
     description: 'گزارش تصویری از مراحل پیاده‌سازی و عملیاتی کردن ایده‌های پژوهشی در محیط واقعی.',
     url: 'https://www.aparat.com/video/video/embed/videohash/vdu18i8/vt/frame'
+  },
+  {
+    id: 3,
+    title: 'آموزش و انتقال تجارب ترجمان دانش',
+    description: 'راهکارهای علمی و گام‌به‌گام برای برقراری ارتباط مؤثر با مخاطبان و سیاست‌گذاران سلامت.',
+    url: 'https://www.aparat.com/video/video/embed/videohash/tosjhz9/vt/frame'
   }
 ];
 
@@ -191,7 +197,7 @@ const ProjectsSection: React.FC = () => {
                 <h3 className="text-2xl md:text-3xl font-black text-slate-800">مستندات و گزارش‌های تصویری</h3>
             </FadeIn>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
                 {VIDEOS.map((video, idx) => (
                     <FadeIn key={video.id} delay={300 + (idx * 100)} direction="up">
                         <div className="bg-white p-4 rounded-[2.5rem] shadow-xl shadow-emerald-900/5 border border-slate-100 hover:shadow-2xl hover:shadow-emerald-900/10 hover:-translate-y-1 transition-all duration-500 group">
@@ -225,6 +231,33 @@ const ProjectsSection: React.FC = () => {
                     </FadeIn>
                 ))}
             </div>
+
+            {/* Aparat Channel Callout */}
+            <FadeIn delay={400} direction="up" className="mt-12 text-center">
+              <a
+                href="https://www.aparat.com/KTETMU"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 px-6 py-3.5 rounded-2xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 hover:border-rose-200 shadow-md hover:shadow-lg transition-all duration-300 font-bold text-xs group"
+              >
+                <div className="w-7 h-7 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 100 100" className="w-full h-full" fill="none">
+                    <rect x="25" y="16" width="28" height="28" rx="8" transform="rotate(45 25 16)" fill="#1e293b" />
+                    <rect x="74" y="25" width="28" height="28" rx="8" transform="rotate(45 74 25)" fill="#1e293b" />
+                    <rect x="65" y="74" width="28" height="28" rx="8" transform="rotate(45 65 74)" fill="#1e293b" />
+                    <rect x="16" y="65" width="28" height="28" rx="8" transform="rotate(45 16 65)" fill="#1e293b" />
+                    <circle cx="50" cy="50" r="38" fill="#ea1d5d" />
+                    <circle cx="37" cy="37" r="8.5" fill="white" />
+                    <circle cx="63" cy="37" r="8.5" fill="white" />
+                    <circle cx="37" cy="63" r="8.5" fill="white" />
+                    <circle cx="63" cy="63" r="8.5" fill="white" />
+                    <circle cx="50" cy="50" r="4" fill="white" />
+                  </svg>
+                </div>
+                <span>مشاهده و دنبال کردن کانال رسمی آپارات ترجمان دانش (KTETMU)</span>
+                <ExternalLink size={14} className="text-slate-400 group-hover:text-rose-500 transition-colors" />
+              </a>
+            </FadeIn>
         </div>
 
       </div>
