@@ -22,7 +22,7 @@ const Footer: React.FC = () => {
           >
             <div className="relative w-12 h-12 bg-white rounded-2xl overflow-hidden p-1 shadow-xl shadow-emerald-950/40 ring-1 ring-emerald-500/30 flex items-center justify-center">
               <img 
-                src="https://uploadkon.ir/uploads/c2ee29_26IMG-20260726-160533.jpg" 
+                src="https://hotimg.com/f/YheRD4Su.jpg" 
                 alt="لوگوی ترجمان دانش" 
                 className="w-full h-full object-contain rounded-xl"
               />

@@ -165,7 +165,7 @@ const Hero: React.FC = () => {
                         <div className="text-center flex flex-col items-center relative z-10">
                           <div className="w-24 h-24 md:w-28 md:h-28 bg-white/95 rounded-3xl p-3 shadow-xl shadow-emerald-950/60 ring-4 ring-emerald-500/20 mb-4 flex items-center justify-center">
                             <img 
-                              src="https://uploadkon.ir/uploads/c2ee29_26IMG-20260726-160533.jpg" 
+                              src="https://hotimg.com/f/YheRD4Su.jpg" 
                               alt="لوگوی ترجمان دانش" 
                               className="w-full h-full object-contain"
                             />

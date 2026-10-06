@@ -49,7 +49,7 @@ const Navbar: React.FC = () => {
               scrolled ? 'bg-white shadow-emerald-950/40 ring-1 ring-emerald-800/40' : 'bg-white/95 backdrop-blur-sm ring-2 ring-emerald-500/30'
             }`}>
               <img 
-                src="https://uploadkon.ir/uploads/c2ee29_26IMG-20260726-160533.jpg" 
+                src="https://hotimg.com/f/YheRD4Su.jpg" 
                 alt="لوگوی ترجمان دانش" 
                 className="w-full h-full object-contain rounded-xl group-hover:scale-105 transition-transform duration-300"
               />
