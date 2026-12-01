@@ -28,20 +28,6 @@ const AboutSection: React.FC = () => {
       desc: 'عضو هیئت علمی گروه بهداشت محیط، دانشکده علوم پزشکی.',
       icon: Users,
       featured: false
-    },
-    { 
-      name: 'دکتر ساجد خالدی', 
-      role: 'عضو واحد', 
-      desc: 'عضو هیئت علمی گروه علوم تشریح، دانشکده علوم پزشکی.',
-      icon: Users,
-      featured: false
-    },
-    { 
-      name: 'دکتر محمود سید خرمی', 
-      role: 'عضو واحد', 
-      desc: 'عضو هیئت علمی گروه ویروس شناسی ، دانشکده علوم پزشکی.',
-      icon: Users,
-      featured: false
     }
   ];
 
@@ -96,13 +82,13 @@ const AboutSection: React.FC = () => {
         {/* Council Members Area */}
         <div className="mb-24">
           <FadeIn className="flex items-center gap-4 mb-10">
-            <h3 className="text-2xl font-black text-slate-800">اعضای شورای مرکزی واحد</h3>
+            <h3 className="text-2xl font-black text-slate-800">اعضای کمیته</h3>
             <div className="h-px flex-grow bg-slate-100"></div>
           </FadeIn>
           
           <div className="flex flex-wrap justify-center gap-6">
             {councilMembers.map((member, idx) => (
-              <FadeIn key={idx} delay={idx * 100} direction="up" className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] xl:w-[calc(20%-20px)]">
+              <FadeIn key={idx} delay={idx * 100} direction="up" className="w-full md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] max-w-sm">
                 <div className={`p-8 rounded-[2.5rem] h-full border transition-all duration-500 group ${member.featured ? 'bg-slate-900 text-white border-slate-900 shadow-xl shadow-slate-200' : 'bg-white text-slate-800 border-slate-100 hover:border-emerald-200 hover:shadow-lg'}`}>
                   <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110 duration-500 ${member.featured ? 'bg-emerald-500 text-white' : 'bg-emerald-50 text-emerald-600'}`}>
                     <member.icon size={28} />

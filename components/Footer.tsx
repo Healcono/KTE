@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Mail, MapPin, ArrowLeft, MessageCircle, Phone } from 'lucide-react';
+import { Mail, MapPin, ArrowLeft, MessageCircle, Phone, Linkedin } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const Footer: React.FC = () => {
@@ -145,6 +145,22 @@ const Footer: React.FC = () => {
               <div className="flex flex-col">
                 <span className="text-xs text-slate-500">کانال آپارات</span>
                 <span className="font-bold text-rose-400 group-hover:text-rose-300 transition-colors" dir="ltr">aparat.com/KTETMU</span>
+              </div>
+            </motion.a>
+
+            <motion.a 
+              href="https://www.linkedin.com/notifications/" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm flex items-center gap-4 text-slate-400 hover:text-white transition-colors cursor-pointer group"
+              whileHover={{ x: 5 }}
+            >
+              <div className="w-10 h-10 rounded-xl bg-slate-800 flex items-center justify-center text-sky-400 border border-slate-700 group-hover:bg-[#0A66C2] group-hover:text-white group-hover:border-[#0A66C2] transition-all">
+                <Linkedin size={18} />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xs text-slate-500">لینکدین</span>
+                <span className="font-bold text-sky-400 group-hover:text-sky-300 transition-colors" dir="ltr">LinkedIn</span>
               </div>
             </motion.a>
 
