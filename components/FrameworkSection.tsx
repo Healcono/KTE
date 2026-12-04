@@ -1,9 +1,10 @@
 
 import React, { useState, useMemo } from 'react';
 import FadeIn from './ui/FadeIn';
+import ImpactEvaluationChecklist from './ImpactEvaluationChecklist';
 import { 
   CheckCircle2, Info, Lightbulb, ArrowLeft, 
-  Zap, Target, RotateCcw, Printer
+  Zap, Target, RotateCcw, Printer, ClipboardCheck, Compass
 } from 'lucide-react';
 
 interface Option {
@@ -123,6 +124,7 @@ const STRATEGIES = {
 };
 
 const FrameworkSection: React.FC = () => {
+  const [activeChecklist, setActiveChecklist] = useState<'evaluation' | 'strategy'>('evaluation');
   const [selections, setSelections] = useState<Record<string, boolean | string>>({});
   const [activeCategory, setActiveCategory] = useState<number | null>(1);
 
@@ -176,6 +178,49 @@ const FrameworkSection: React.FC = () => {
 
   return (
     <section id="framework" className="container mx-auto px-6 mb-24 py-12">
+      {/* Section Header & Segmented Switcher */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-slate-200 print-hide">
+        <div>
+          <p className="text-xs font-bold text-emerald-700 mb-2">
+            ابزارهای سنجش و تصمیم‌گیری · ترجمان دانش
+          </p>
+          <h2 className="text-2xl md:text-3xl font-black text-slate-900">
+            چک‌لیست‌های تخصصی ترجمان دانش
+          </h2>
+        </div>
+
+        <div className="inline-flex items-center gap-1.5 p-1.5 bg-slate-100 rounded-2xl border border-slate-200 self-start md:self-auto">
+          <button
+            type="button"
+            onClick={() => setActiveChecklist('evaluation')}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+              activeChecklist === 'evaluation'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+            }`}
+          >
+            <ClipboardCheck className="w-4 h-4" />
+            <span>ارزیابی اثر از منظر ترجمان دانش</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveChecklist('strategy')}
+            className={`px-4 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer ${
+              activeChecklist === 'strategy'
+                ? 'bg-emerald-700 text-white shadow-sm'
+                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
+            }`}
+          >
+            <Compass className="w-4 h-4" />
+            <span>انتخاب رویکرد ترجمان دانش</span>
+          </button>
+        </div>
+      </div>
+
+      {activeChecklist === 'evaluation' ? (
+        <ImpactEvaluationChecklist />
+      ) : (
       <div className="flex flex-col lg:flex-row gap-12">
         
         {/* Left Side: Content & Info */}
@@ -310,6 +355,7 @@ const FrameworkSection: React.FC = () => {
         </div>
 
       </div>
+      )}
     </section>
   );
 };

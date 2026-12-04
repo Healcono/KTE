@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چک‌لیست ارزیابی اثر از منظر ترجمان دانش</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #eef2f7 0%, #dfe9f3 100%);
+    min-height: 100vh;
+    padding: 24px 16px;
+    color: #1f2d3d;
+    line-height: 1.7;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(31, 45, 61, 0.12);
+    overflow: hidden;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e5f8a 0%, #2a7fb8 100%);
+    color: #fff;
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+  }
+
+  .progress-wrap {
+    padding: 18px 24px 0;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: #4a5a6a;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .progress-bar {
+    height: 10px;
+    background: #e3eaf2;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2a7fb8, #34c38f);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .table-wrap {
+    padding: 18px 24px 8px;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  thead th {
+    background: #f0f5fa;
+    color: #1e5f8a;
+    font-weight: 700;
+    padding: 12px 10px;
+    border-bottom: 2px solid #d3e0ec;
+    text-align: right;
+  }
+
+  thead th.center,
+  tbody td.center {
+    text-align: center;
+  }
+
+  tbody td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #eef2f6;
+    vertical-align: middle;
+  }
+
+  tbody tr:hover {
+    background: #f7fafd;
+  }
+
+  .row-num {
+    color: #7a8a99;
+    font-weight: 500;
+    width: 48px;
+    text-align: center;
+  }
+
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: #2a7fb8;
+    cursor: pointer;
+  }
+
+  .total-row td {
+    background: #f0f5fa;
+    font-weight: 700;
+    color: #1e5f8a;
+    border-top: 2px solid #d3e0ec;
+    border-bottom: none;
+    padding: 14px 10px;
+  }
+
+  .total-score {
+    font-size: 1.1rem;
+    color: #1e5f8a;
+  }
+
+  .actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 20px 24px 28px;
+  }
+
+  button {
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-reset {
+    background: #eef2f6;
+    color: #4a5a6a;
+  }
+
+  .btn-reset:hover {
+    background: #dde5ed;
+  }
+
+  .btn-print {
+    background: #2a7fb8;
+    color: #fff;
+  }
+
+  .btn-print:hover {
+    background: #1e5f8a;
+  }
+
+  .result-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+
+  .badge-good { background: #d6f5e3; color: #1a7f4e; }
+  .badge-mid { background: #fff3d6; color: #9a6b00; }
+  .badge-low { background: #fde2e2; color: #a83232; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.2rem; }
+    table { font-size: 0.82rem; }
+    thead th, tbody td { padding: 9px 6px; }
+    .table-wrap { padding: 14px 12px 6px; }
+    .progress-wrap { padding: 14px 12px 0; }
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; border-radius: 0; }
+    .actions, .progress-wrap { display: none; }
+    header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>چک‌لیست ارزیابی اثر از منظر ترجمان دانش</h1>
+    <p>هر معیار را با دقت بررسی و گزینه «بله» یا «خیر» را علامت بزنید.</p>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span>پیشرفت تکمیل: <strong id="answeredCount">۰</strong> از ۱۵</span>
+      <span>امتیاز: <strong id="scoreCount">۰</strong> / ۱۵</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="center">ردیف</th>
+          <th>معیار ارزیابی</th>
+          <th class="center">بله</th>
+          <th class="center">خیر</th>
+        </tr>
+      </thead>
+      <tbody id="checklistBody">
+        <!-- ردیف‌ها با جاوااسکریپت ساخته می‌شوند -->
+      </tbody>
+      <tfoot>
+        <tr class="total-row">
+          <td colspan="2">مجموع امتیاز (هر بله = ۱ امتیاز)</td>
+          <td colspan="2" class="center">
+            <span class="total-score" id="totalScore">۰</span>
+            <span id="resultBadge"></span>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="actions">
+    <button class="btn-reset" id="resetBtn">پاک‌کردن همه</button>
+    <button class="btn-print" id="printBtn">چاپ / ذخیره PDF</button>
+  </div>
+</div>
+
+<script>
+  const criteria = [
+    "مسئله یا نیاز اصلی به‌روشنی مشخص شده است.",
+    "اثر به یک اولویت واقعی سلامت یا جامعه پاسخ می‌دهد.",
+    "شواهد علمی و منابع معتبر برای ادعاها ارائه شده‌اند.",
+    "روش پژوهش و محدودیت‌های اثر شفاف بیان شده‌اند.",
+    "پیام اصلی اثر روشن، دقیق و قابل‌فهم است.",
+    "از اصطلاحات تخصصی غیرضروری پرهیز شده است.",
+    "مخاطب هدف اثر به‌طور مشخص تعیین شده است.",
+    "زبان، لحن و قالب اثر با نیاز مخاطب هماهنگ است.",
+    "توصیه‌ها یا راهکارهای عملی و قابل‌اجرا ارائه شده‌اند.",
+    "کانال مناسب برای انتقال اثر انتخاب شده است.",
+    "ذی‌نفعان در تولید یا بازبینی اثر مشارکت داشته‌اند.",
+    "بازخورد مخاطبان یا ذی‌نفعان لحاظ شده است.",
+    "اثر از نظر اخلاقی، فرهنگی و بدون تبعیض ارزیابی می‌شود.",
+    "اثر به‌سادگی در دسترس مخاطب هدف قرار دارد.",
+    "شاخصی برای سنجش استفاده یا اثرگذاری اثر وجود دارد."
+  ];
+
+  const total = criteria.length;
+  const body = document.getElementById("checklistBody");
+  const answeredEl = document.getElementById("answeredCount");
+  const scoreEl = document.getElementById("scoreCount");
+  const totalScoreEl = document.getElementById("totalScore");
+  const progressFill = document.getElementById("progressFill");
+  const resultBadge = document.getElementById("resultBadge");
+  const resetBtn = document.getElementById("resetBtn");
+  const printBtn = document.getElementById("printBtn");
+
+  const toFa = (n) => n.toLocaleString("fa-IR");
+
+  // ساخت ردیف‌ها
+  criteria.forEach((text, i) => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td class="row-num">${toFa(i + 1)}</td>
+      <td>${text}</td>
+      <td class="center"><input type="checkbox" class="yes" data-index="${i}" aria-label="بله - ردیف ${i + 1}"></td>
+      <td class="center"><input type="checkbox" class="no" data-index="${i}" aria-label="خیر - ردیف ${i + 1}"></td>
+    `;
+    body.appendChild(tr);
+  });
+
+  const yesBoxes = [...document.querySelectorAll("input.yes")];
+  const noBoxes = [...document.querySelectorAll("input.no")];
+
+  // مدیریت انتخاب متقابل بله/خیر
+  function handleChange(e) {
+    const box = e.target;
+    const idx = box.dataset.index;
+    const isYes = box.classList.contains("yes");
+    const pair = isYes ? noBoxes[idx] : yesBoxes[idx];
+
+    if (box.checked) pair.checked = false;
+    update();
+  }
+
+  yesBoxes.forEach((b) => b.addEventListener("change", handleChange));
+  noBoxes.forEach((b) => b.addEventListener("change", handleChange));
+
+  function update() {
+    let answered = 0;
+    let score = 0;
+
+    yesBoxes.forEach((b, i) => {
+      const isAnswered = b.checked || noBoxes[i].checked;
+      if (isAnswered) answered++;
+      if (b.checked) score++;
+    });
+
+    answeredEl.textContent = toFa(answered);
+    scoreEl.textContent = toFa(score);
+    totalScoreEl.textContent = toFa(score);
+    progressFill.style.width = (answered / total * 100) + "%";
+
+    // نشان نتیجه
+    resultBadge.className = "result-badge";
+    resultBadge.textContent = "";
+    if (answered === total) {
+      if (score >= 12) {
+        resultBadge.classList.add("badge-good");
+        resultBadge.textContent = "قابل‌قبول";
+      } else if (score >= 8) {
+        resultBadge.classList.add("badge-mid");
+        resultBadge.textContent = "نیازمند بهبود";
+      } else {
+        resultBadge.classList.add("badge-low");
+        resultBadge.textContent = "ضعیف";
+      }
+    }
+  }
+
+  resetBtn.addEventListener("click", () => {
+    [...yesBoxes, ...noBoxes].forEach((b) => (b.checked = false));
+    update();
+  });
+
+  printBtn.addEventListener("click", () => window.print());
+
+  update();
+</script>
+
+</body>
+</html>
