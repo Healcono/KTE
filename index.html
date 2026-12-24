@@ -3,102 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ترجمان دانش | سامانه تخصصی KTE</title>
+    <meta name="theme-color" content="#065f46" />
+    <title>ترجمان دانش | دانشگاه تربیت مدرس</title>
     <meta name="description" content="مرجع علمی ترجمان دانش در علوم پزشکی - دانشگاه تربیت مدرس" />
     <link rel="icon" type="image/jpeg" href="https://hotimg.com/f/YheRD4Su.jpg" />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
-    <style>
-      body {
-        font-family: 'Vazirmatn', sans-serif;
-        scroll-behavior: smooth;
-        line-height: 1.8;
-      }
-      
-      h1, h2, h3, h4, h5, h6 {
-        line-height: 1.4;
-      }
-
-      /* Custom scrollbar for better aesthetics */
-      ::-webkit-scrollbar {
-        width: 8px;
-      }
-      ::-webkit-scrollbar-track {
-        background: #f1f1f1;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #059669; 
-        border-radius: 4px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #047857; 
-      }
-
-      /* Animation for smooth fade in */
-      @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-      }
-      .animate-fadeIn {
-        animation: fadeIn 0.7s ease-in-out;
-      }
-
-      @keyframes slideUp {
-        from { transform: translateY(20px); opacity: 0; }
-        to { transform: translateY(0); opacity: 1; }
-      }
-      .animate-slideUp {
-        animation: slideUp 0.5s ease-out;
-      }
-
-      /* Print Styles */
-      @media print {
-        nav, footer, .no-print, button, .print-hide {
-          display: none !important;
-        }
-        body {
-          background: white !important;
-          padding: 0 !important;
-          margin: 0 !important;
-        }
-        .container {
-          width: 100% !important;
-          max-width: none !important;
-          padding: 0 !important;
-        }
-        #framework {
-          padding: 0 !important;
-          margin: 0 !important;
-        }
-        .print-area {
-          border: none !important;
-          box-shadow: none !important;
-          display: block !important;
-        }
-        .custom-scrollbar {
-          max-height: none !important;
-          overflow: visible !important;
-        }
-        .accordion-content {
-          display: block !important;
-        }
-      }
-    </style>
-    <script type="importmap">
-{
-  "imports": {
-    "react": "https://esm.sh/react@18.3.1",
-    "react/": "https://esm.sh/react@18.3.1/",
-    "react-dom": "https://esm.sh/react-dom@18.3.1",
-    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
-    "react/jsx-runtime": "https://esm.sh/react@18.3.1/jsx-runtime",
-    "lucide-react": "https://esm.sh/lucide-react@0.344.0?external=react",
-    "react-dom/": "https://esm.sh/react-dom@18.3.1/"
-  }
-}
-</script>
   </head>
-  <body class="bg-slate-50 text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
+  <body class="bg-paper font-sans text-stone-800 antialiased">
     <div id="root"></div>
     <script type="module" src="./index.tsx"></script>
   </body>
