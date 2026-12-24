@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('./fonts/vazirmatn.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  body { line-height: 1.8; }
+  h1, h2, h3, h4 { line-height: 1.5; }
+  button, a, summary, input, select, textarea { outline-offset: 2px; }
+  :focus-visible { outline: 2px solid #065f46; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line bg-white; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-900 disabled:opacity-40; }
+  .btn-quiet { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-line bg-white px-5 py-2.5 text-sm font-bold text-stone-700 transition-colors hover:border-brand hover:text-brand disabled:opacity-40; }
+  .field { @apply w-full rounded-xl border border-stone-300 bg-white px-4 py-3 text-base text-stone-800 placeholder:text-stone-400; }
+}
+
+/* متن درس‌نامه‌ها با اندازهٔ خوانا در گوشی */
+.reader { overflow-wrap: break-word; }
+.reader > div > .flex.items-center:first-child { flex-wrap: wrap; gap: 0.5rem 1rem; }
+.reader .text-justify { text-align: right; }
+.reader .text-xs, .reader [class*='text-[1'] { font-size: 0.875rem; line-height: 1.9; }
+.reader .text-sm { font-size: 0.95rem; line-height: 1.95; }
+.reader table { min-width: 100%; }
+.reader div:has(> table) { overflow-x: auto; }
+@media (max-width: 640px) {
+  .reader .p-6, .reader .p-8 { padding: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+  .card { break-inside: avoid; }
+}
